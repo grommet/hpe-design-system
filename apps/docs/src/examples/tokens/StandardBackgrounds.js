@@ -8,48 +8,24 @@ export const StandardBackgrounds = () => {
   return (
     <Grid columns="medium" gap="medium">
       <ContentPane background="background-contrast" gap="xsmall">
-        <Box
-          pad="xsmall"
-          round="medium"
-          background="background-back"
-          width="xlarge"
-        >
-          <Text>color.background.back</Text>
+        <Text weight="bold">Surfaces</Text>
+        {/* TODO: Replace these placeholder values with surface tokens
+        when available. */}
+        <Box pad="xsmall" round="medium" background="#ffffff" width="xlarge">
+          <Text>color.background.surface.base</Text>
         </Box>
-        <Box
-          pad="xsmall"
-          round="medium"
-          background="background-default"
-          width="xlarge"
-        >
-          <Text>color.background.default</Text>
+        <Box pad="xsmall" round="medium" background="#f5f5f5" width="xlarge">
+          <Text>color.background.surface.tone.1</Text>
         </Box>
-        <Box
-          pad="xsmall"
-          round="medium"
-          background="background-front"
-          width="xlarge"
-        >
-          <Text>color.background.front</Text>
+        <Box pad="xsmall" round="medium" background="#ffffff" width="xlarge">
+          <Text>color.background.surface.tone.2</Text>
         </Box>
-        <Box
-          pad="xsmall"
-          round="medium"
-          background="background-contrast"
-          width="xlarge"
-        >
-          <Text>color.background.contrast</Text>
-        </Box>
-        <Box
-          pad="xsmall"
-          round="medium"
-          background="background-floating"
-          width="xlarge"
-        >
-          <Text>color.background.floating</Text>
+        <Box pad="xsmall" round="medium" background="#ffffff" width="xlarge">
+          <Text>color.background.surface.floating</Text>
         </Box>
       </ContentPane>
       <ContentPane background="background-contrast" gap="xsmall">
+        <Text weight="bold">Accent backgrounds</Text>
         <Box
           pad="xsmall"
           round="medium"
