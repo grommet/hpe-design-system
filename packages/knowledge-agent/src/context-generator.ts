@@ -1,0 +1,343 @@
+// SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
+// SPDX-License-Identifier: Apache-2.0
+import { buildSearchEntities, querySearchEntities } from './vector-search.js';
+import { renderRules, type RuleDetail } from './rules.js';
+import type {
+  Instruction,
+  KnowledgeSnapshot,
+  QueryResult,
+} from './knowledge.js';
+import type { FrameworkTarget, PatternGraph, PatternNode } from './types.js';
+
+function normalizeSearchText(value: string): string {
+  return value
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .replace(/\s+/g, ' ');
+}
+
+function formatTargetValidationNotice(
+  targetFramework: FrameworkTarget,
+): string {
+  return [
+    `Requested framework: ${targetFramework}.`,
+    'This response is conceptual guidance derived from the',
+    'current React/Grommet design-system source of truth and is',
+    'not yet fully validated for this target.',
+    'Framework-specific imports, template code, and implementation details',
+    'may require adaptation before use.',
+  ].join(' ');
+}
+
+function findRelevantInstructions(
+  query: string,
+  instructions: Instruction[],
+): Instruction[] {
+  const normalizedQuery = normalizeSearchText(query);
+
+  return instructions.filter(instruction =>
+    instruction.keywords.some(keyword =>
+      normalizedQuery.includes(normalizeSearchText(keyword)),
+    ),
+  );
+}
+
+function describePatternGraph(graph: PatternGraph): string {
+  const nodeMap = new Map<string, PatternNode>(
+    graph.nodes.map(node => [node.id, node]),
+  );
+
+  const nodeLabel = (node: PatternNode): string =>
+    node.role ? `${node.role} (${node.componentId})` : node.componentId;
+
+  const sentences: string[] = [];
+  const visited = new Set<string>();
+
+  function dfs(id: string): void {
+    if (visited.has(id)) return;
+    visited.add(id);
+
+    const node = nodeMap.get(id);
+    if (!node) return;
+
+    if (node.children.length > 0) {
+      const childList = node.children
+        .map(childId =>
+          nodeMap.get(childId) ? nodeLabel(nodeMap.get(childId)!) : childId,
+        )
+        .join(', ');
+
+      let sentence = `The ${nodeLabel(node)} contains: ${childList}.`;
+      if (node.binding && node.binding !== 'static') {
+        sentence += ` [${node.binding} — ${node.notes ?? 'varies at runtime'}]`;
+      } else if (node.notes) {
+        sentence += ` ${node.notes}`;
+      }
+
+      const tokenProps = Object.entries(node.props)
+        .filter(([, value]) => typeof value === 'string')
+        .map(([key, value]) => `${key}="${String(value)}"`)
+        .join(', ');
+      if (tokenProps) sentence += ` Props: ${tokenProps}.`;
+
+      sentences.push(sentence);
+    } else if (node.binding === 'slot' || node.binding === 'state') {
+      const note = node.notes ?? 'content provided by the consumer';
+      sentences.push(`The ${nodeLabel(node)} is a ${node.binding}: ${note}`);
+    }
+
+    node.children.forEach(dfs);
+  }
+
+  dfs(graph.rootId);
+  return sentences.join(' ');
+}
+
+export function searchKnowledge(
+  snapshot: KnowledgeSnapshot,
+  mode: 'source' | 'bundled',
+  userQuery: string,
+  targetFramework: FrameworkTarget = 'react',
+): QueryResult {
+  if (typeof userQuery !== 'string' || !userQuery.trim()) {
+    throw new TypeError('Query must be a non-empty string.');
+  }
+  if (
+    !['react', 'vue', 'angular', 'web-components', 'agnostic'].includes(
+      targetFramework,
+    )
+  ) {
+    throw new TypeError(`Unknown framework target: ${targetFramework}`);
+  }
+  const ds = { ...snapshot.content, tokens: {} };
+  const query = normalizeSearchText(userQuery);
+
+  const vectorResults = querySearchEntities(buildSearchEntities(ds), userQuery);
+
+  const relevantComponents = ds.components.filter(component => {
+    return (
+      (query !== '' && query.includes(normalizeSearchText(component.name))) ||
+      (query !== '' && query.includes(normalizeSearchText(component.id))) ||
+      (query !== '' &&
+        normalizeSearchText(component.description).includes(query))
+    );
+  });
+
+  const relevantPatterns = ds.patterns.filter(pattern => {
+    const aliasMatch = (pattern.aliases ?? []).some(alias =>
+      query.includes(normalizeSearchText(alias)),
+    );
+    return (
+      (query !== '' && query.includes(normalizeSearchText(pattern.name))) ||
+      (query !== '' &&
+        normalizeSearchText(pattern.description).includes(query)) ||
+      aliasMatch
+    );
+  });
+
+  vectorResults.forEach(({ entity }) => {
+    if (entity.type === 'component') {
+      const component = ds.components.find(
+        candidate => candidate.id === entity.id,
+      );
+      if (component && !relevantComponents.includes(component))
+        relevantComponents.push(component);
+    }
+
+    if (entity.type === 'pattern') {
+      const pattern = ds.patterns.find(candidate => candidate.id === entity.id);
+      if (pattern && !relevantPatterns.includes(pattern))
+        relevantPatterns.push(pattern);
+    }
+  });
+
+  relevantPatterns.forEach(pattern => {
+    pattern.relatedComponents?.forEach(componentId => {
+      const component = ds.components.find(
+        candidate => candidate.id === componentId,
+      );
+      if (component && !relevantComponents.includes(component))
+        relevantComponents.push(component);
+    });
+    (pattern.relatedPatterns ?? []).forEach(patternId => {
+      const related = ds.patterns.find(candidate => candidate.id === patternId);
+      if (related && !relevantPatterns.includes(related))
+        relevantPatterns.push(related);
+    });
+  });
+
+  const baseComponents = [...relevantComponents];
+  baseComponents.forEach(component => {
+    component.relatedComponents?.forEach(componentId => {
+      const related = ds.components.find(
+        candidate => candidate.id === componentId,
+      );
+      if (related && !relevantComponents.includes(related))
+        relevantComponents.push(related);
+    });
+  });
+
+  const relevantInstructions = findRelevantInstructions(
+    query,
+    snapshot.content.instructions,
+  );
+
+  return {
+    schemaVersion: 1,
+    packageVersion: snapshot.packageVersion,
+    knowledge: {
+      version: snapshot.packageVersion,
+      schemaVersion: snapshot.schemaVersion,
+      contentDigest: snapshot.contentDigest,
+      sourceRevision: snapshot.sourceRevision,
+      dirty: snapshot.dirty,
+      mode,
+    },
+    query: userQuery,
+    framework: targetFramework,
+    frameworkStatus:
+      targetFramework === 'react' ? 'react-grommet' : 'conceptual',
+    status:
+      relevantComponents.length || relevantPatterns.length
+        ? 'matched'
+        : 'no-match',
+    components: relevantComponents,
+    patterns: relevantPatterns,
+    instructions: relevantInstructions,
+    foundations: ds.foundations,
+    glossary: ds.glossary,
+    sources: [
+      ...relevantComponents.map(component => ({
+        id: `knowledge:component/${component.id}`,
+        type: 'component' as const,
+      })),
+      ...relevantPatterns.map(pattern => ({
+        id: `knowledge:pattern/${pattern.id}`,
+        type: 'pattern' as const,
+      })),
+      ...relevantInstructions.map(instruction => ({
+        id: instruction.id,
+        type: 'instruction' as const,
+      })),
+      ...ds.foundations.map(foundation => ({
+        id: `knowledge:foundation/${foundation.id}`,
+        type: 'foundation' as const,
+      })),
+      ...ds.glossary.map(term => ({
+        id: `knowledge:glossary/${term.id}`,
+        type: 'glossary' as const,
+      })),
+    ],
+    diagnostics:
+      targetFramework === 'react'
+        ? []
+        : [
+            {
+              code: 'conceptual-framework',
+              message: formatTargetValidationNotice(targetFramework),
+            },
+          ],
+  };
+}
+
+export function formatContext(
+  result: QueryResult,
+  ruleDetail: RuleDetail | 'none' = 'checklist',
+): string {
+  const {
+    query: userQuery,
+    framework: targetFramework,
+    components: relevantComponents,
+    patterns: relevantPatterns,
+    instructions: relevantInstructions,
+  } = result;
+  /* eslint-disable max-len */
+  let prompt =
+    'You are an expert UI developer using the HPE Design System.\n\n';
+  prompt += `Here are the relevant design system definitions based on the user's query: "${userQuery}"\n\n`;
+
+  if (targetFramework !== 'react') {
+    prompt += `${formatTargetValidationNotice(targetFramework)}\n\n`;
+  }
+
+  if (relevantComponents.length === 0 && relevantPatterns.length === 0) {
+    prompt += '### No Direct Matches Found\n\n';
+    prompt += `No components or patterns directly matched the query "${userQuery}".\n`;
+    prompt +=
+      'Consider breaking the request into smaller component names and design-system patterns.\n\n';
+  }
+
+  if (relevantInstructions.length > 0) {
+    prompt += '### Implementation Guidelines\n\n';
+    prompt += 'The following repository guidance is relevant to the query:\n\n';
+    relevantInstructions.forEach(instruction => {
+      prompt += `#### From ${instruction.name.replace('.instructions.md', '')}:\n\n`;
+      prompt += `${instruction.content}\n\n---\n\n`;
+    });
+  }
+
+  if (relevantComponents.length > 0) {
+    prompt += '### Available Components\n\n';
+    relevantComponents.forEach(component => {
+      prompt += `#### ${component.name}\n`;
+      prompt += `- Description: ${component.description}\n`;
+
+      if (targetFramework === 'react') {
+        const resolvedImportPath =
+          component.implementations?.[targetFramework]?.importPath ??
+          component.importPath;
+        prompt += `- Import: ${resolvedImportPath}\n`;
+      } else {
+        prompt += `- Import guidance: framework-specific imports are not yet validated for ${targetFramework}; use the component semantics as conceptual guidance only.\n`;
+      }
+
+      if (component.usage.whenToUse?.length) {
+        prompt += `- When to use: ${component.usage.whenToUse.join(' | ')}\n`;
+      }
+      if (component.usage.whenToAvoid?.length) {
+        prompt += `- When to avoid: ${component.usage.whenToAvoid.join(' | ')}\n`;
+      }
+      if (component.variants?.length) {
+        prompt += `- Variants: ${component.variants.map(variant => `${variant.name} — ${variant.description} (${variant.when})`).join(' | ')}\n`;
+      }
+      prompt += '\n';
+    });
+  }
+
+  if (relevantPatterns.length > 0) {
+    prompt += '### Recommended Patterns\n\n';
+    relevantPatterns.forEach(pattern => {
+      prompt += `#### ${pattern.name}\n`;
+      prompt += `- Problem: ${pattern.problem}\n`;
+      prompt += `- Solution: ${pattern.solution}\n`;
+      if (pattern.graph) {
+        prompt += `- Composition: ${describePatternGraph(pattern.graph)}\n`;
+      }
+      if (pattern.usage?.whenToUse?.length) {
+        prompt += `- When to use:\n${pattern.usage.whenToUse.map(item => `  - ${item}`).join('\n')}\n`;
+      }
+      if (targetFramework === 'react' && pattern.templateCode) {
+        prompt += `- Template:\n\n\`\`\`tsx\n${pattern.templateCode}\n\`\`\`\n`;
+      } else if (targetFramework !== 'react' && pattern.templateCode) {
+        prompt += `- Template guidance: a framework-specific implementation template is not yet validated for ${targetFramework}; treat the pattern structure as conceptual guidance only.\n`;
+      }
+    });
+    prompt += '\n';
+  }
+
+  if (ruleDetail !== 'none') {
+    prompt += '### Foundation Rules\n\n';
+    if (ruleDetail === 'checklist') {
+      prompt +=
+        'Treat each statement as a constraint on the build. If you need the reason behind a rule, request it by id.\n\n';
+    } else {
+      prompt += 'Here are the foundation rules in full detail.\n\n';
+    }
+    prompt += `${renderRules(result.foundations, ruleDetail, result.glossary)}\n\n`;
+  }
+
+  /* eslint-enable max-len */
+
+  return prompt;
+}

@@ -24,12 +24,18 @@ for component-level React and Figma details.
       and identify the difference between source tokens, generated outputs, and the
       Grommet export.
 - [ ] Read [the Code Connect guide](../code-connect/README.md), then trace one
-      existing `.figma.jsx` mapping from its Figma component URL through its mapped
-      JSX example.
+      existing `.figma.ts` template from its Figma component URL through its
+      `figma.code` example.
 - [ ] Read [the skills index](../core/skills/README.md), then inspect the active
       [docs-refactor manifest](../capabilities/docs-refactor/manifest.yaml) as an
       example of a capability composed from data, skills, agents, stages, and
       verification.
+- [ ] Run `pnpm --filter @hpe-design/knowledge-agent generate -- "build a login form"`
+      to see how the [knowledge-agent](../../packages/knowledge-agent/)
+      package turns `knowledge/core/data/components` and `knowledge/core/data/patterns`
+      into agent-ready context, then run `pnpm --filter @hpe-design/knowledge-agent test`.
+      Read that package's README for its core/adapter architecture and future
+      distribution plans (MCP, cross-repo use).
 - [ ] Inspect a component or pattern in the docs application and identify the
       Grommet primitive, HPE theme/token usage, and HPE icon choice it teaches.
 - [ ] Review the [icon package README](../../packages/icons-grommet/README.md)

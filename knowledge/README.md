@@ -34,13 +34,29 @@ New AI workflow contributors should begin with the
 ## Core
 
 - `agents/`:
-- `data/`: structured data defining HPE Design System components and patterns
+- `data/`: structured components, patterns, foundation rules, and glossary terms
 - `instructions/`:
 - `prompts/`:
 - `skills/`:
 
+The [knowledge-agent](../packages/knowledge-agent/) package reads
+`core/data` and selected canonical standards to answer natural-language
+implementation queries. Query live authoring sources with
+`pnpm --filter @hpe-design/knowledge-agent generate -- "<query>"`.
+The package also builds a self-contained snapshot for its compiled CLI and
+typed library. Registry publication remains gated; see its README for local
+tarball consumption and packed-consumer validation.
+It also renders the foundation rules as a checklist (`--checklist`) or one rule
+in full (`--rule <id>`); see the
+[foundation-rules skill](core/skills/foundation-rules/SKILL.md).
+
 ## Capability Index
 
+- `docs-creation` (status: active)
+  - Entry point: `@docs-creation-orchestrator <component-name>`
+  - Manifest: `knowledge/capabilities/docs-creation/manifest.yaml`
+  - Creates new component pages through context intake, website integration,
+    human-approved YAML, example generation, and publication-readiness review.
 - `docs-refactor` (status: active)
   - Entry point: `@docs-refactor-orchestrator <component-name>`
   - Manifest: `knowledge/capabilities/docs-refactor/manifest.yaml`
@@ -53,10 +69,10 @@ New AI workflow contributors should begin with the
 - `design-tokens-publishing` (status: planned)
   - Entry point: `@design-tokens-publishing-orchestrator <token-scope>`
   - Manifest: `knowledge/capabilities/design-tokens-publishing/manifest.yaml`
-- `package-release` (status: planned)
+- `package-release` (status: active; verify GitHub/NPM protections before publication)
   - Entry point: `@package-release-orchestrator <package-name>`
   - Manifest: `knowledge/capabilities/package-release/manifest.yaml`
-- `alignment-audit` (status: planned)
+- `alignment-audit` (status: active)
   - Entry point: `@alignment-audit-orchestrator <scope>`
   - Manifest: `knowledge/capabilities/alignment-audit/manifest.yaml`
 
