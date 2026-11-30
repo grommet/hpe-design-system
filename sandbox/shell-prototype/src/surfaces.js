@@ -20,19 +20,21 @@ import { createContext, useContext } from 'react';
 //   raised      small raised target on the rail
 //
 // The tables below describe the framed shell, where chrome wraps the page.
-// The beside shell re-assigns three roles; see BESIDE_TOKENS.
+// The beside shell re-assigns three roles and labels the page with the
+// root's token; see BESIDE_TOKENS and BESIDE_VARIANTS.
 
 const T = name => `background-surface-${name}`;
 
-// Tonal with roles: the page keeps base whether or not chrome surrounds it.
-// The chrome is a tone-1 container on the root; the sheet (and the
-// contextual panel, as a second sheet) are base inside it; cards and inner
-// panels alternate from base exactly as on a page beside the shell.
+// Tonal with roles: the shell is a container, not a ground (#5969,
+// decision 13). The chrome is a tone-1 container on the root, and the sheet
+// and the contextual panel are containers on the chrome, so they take
+// tone-2. Cards and inner panels alternate on from there. base is on the
+// Grommet root, which the chrome covers.
 const ROLES_TOKENS = {
   root: T('base'),
   chrome: T('tone-1'),
-  sheet: T('base'),
-  panel: T('base'),
+  sheet: T('tone-2'),
+  panel: T('tone-2'),
   panelCard: T('tone-1'),
   card: T('tone-1'),
   inner: T('tone-2'),
@@ -54,9 +56,13 @@ const SCALE_TOKENS = {
 };
 
 // Tonal + frame: Tonal with roles, with the chrome on its own frame root.
+// A root is not a container, so the page inside it, and the contextual
+// panel beside the page, are roots too and keep base.
 const FRAME_TOKENS = {
   ...ROLES_TOKENS,
   chrome: T('frame'),
+  sheet: T('base'),
+  panel: T('base'),
 };
 
 export const SURFACE_ROLES = Object.keys(ROLES_TOKENS);
@@ -118,15 +124,14 @@ export const SURFACE_VARIANTS = {
     label: 'Tonal with roles · white page',
     tokens: ROLES_TOKENS,
     notes: {
-      root: 'Grommet root; same value as the sheet',
-      chrome:
-        'shell chrome · a tone-1 container on the root · the page is not its child in the surface model',
+      root: 'Grommet root (base) · hidden behind the chrome',
+      chrome: 'shell chrome · a tone-1 container on the root (decision 13)',
       sheet:
-        'page root (base) · the workspace is base whether or not chrome surrounds it',
-      panel: 'contextual panel as a second page sheet (base)',
-      panelCard: 'card on the panel',
-      card: 'card on base',
-      inner: 'panel inside a tone-1 card',
+        'content sheet · a container on the tone-1 chrome, so it takes tone-2 · base is not seen in the framed shell',
+      panel: 'contextual panel · tone-2, sibling of the sheet on the chrome',
+      panelCard: 'card on the tone-2 panel',
+      card: 'card on the tone-2 sheet',
+      inner: 'panel inside a tone-1 card · tone-2, same value as the sheet',
       overlayNav: 'local nav inside a Layer: a floating root',
     },
     besideNotes: {
@@ -138,11 +143,11 @@ export const SURFACE_VARIANTS = {
     label: 'Tonal with roles · grey page (peer surface theme)',
     tokens: ROLES_TOKENS,
     notes: {
-      root: 'Grommet root; base is grey.50 in this theme',
+      root: 'Grommet root (base, grey.50 in this theme) · hidden behind the chrome',
       chrome:
         'shell chrome · tone-1 is white in the grey theme, so the frame inverts with the cards and stays distinct from the page',
-      sheet: 'page root · base is grey.50 in this theme · dark unchanged',
-      panel: 'contextual panel · base, grey in this theme',
+      sheet: 'content sheet · tone-2 is grey.50 in this theme · dark unchanged',
+      panel: 'contextual panel · tone-2, grey in this theme',
       panelCard: 'card on the panel · tone-1, white in this theme',
       card: 'card · tone-1, white in this theme',
       inner: 'panel inside a card · tone-2, grey in this theme',
@@ -284,7 +289,7 @@ export const ARCHITECTURES = [
     label: 'Tonal with roles',
     variants: { white: 'roles', grey: 'rolesGrey' },
     explanation:
-      'Four tokens. Two are roots that say where a surface sits: base is the page, and floating is anything over the page, such as a layer or a menu. Two are tones for containers, tone-1 and tone-2. The tones have no order: a container takes whichever tone its parent is not, starting with tone-1 on a root. These are the tokens decided in #5969. The previews read them so that the page stays base even when shell chrome wraps it, which would amend decisions 13 and 23. The chrome is then a tone-1 container, as a card is.',
+      'Four tokens. Two are roots that say where a surface sits: base is the page, and floating is anything over the page, such as a layer or a menu. Two are tones for containers, tone-1 and tone-2. The tones have no order: a container takes whichever tone its parent is not, starting with tone-1 on a root. These are the tokens decided in #5969. Shell chrome is a tone-1 container, as a card is (decision 13). Where chrome wraps the page, as in the framed shell, the previews apply the same rule to what is inside it: the content sheet is a container on the chrome and takes tone-2, so base is not seen there. Where chrome sits beside the page, the page is base.',
   },
   {
     id: 'scale',
@@ -298,7 +303,7 @@ export const ARCHITECTURES = [
     label: 'Tonal + frame',
     variants: { white: 'frame', grey: 'frameGrey' },
     explanation:
-      'Five tokens. This is Tonal with roles plus one more root, frame, for chrome that surrounds the page. The three roots are named by their relationship to the page: base is the page, frame is around it, and floating is over it. Containers alternate tone-1 and tone-2 as before. In these previews frame takes tone-1’s values, so it looks the same as Tonal with roles; the difference is that a theme can re-colour the frame without touching the cards. Where nothing surrounds the page, as in the beside shell, frame is unused.',
+      'Five tokens. This is Tonal with roles plus one more root, frame, for chrome that surrounds the page. The three roots are named by their relationship to the page: base is the page, frame is around it, and floating is over it. Because the frame is a root and not a container, the page inside it stays base, where Tonal with roles makes it tone-2. Containers alternate tone-1 and tone-2 as before. In these previews frame takes tone-1’s values, so the chrome looks the same as under Tonal with roles; the page and the contextual panel differ, and only in dark (grey.1300 here, grey.1200 there). A theme can also re-colour the frame without touching the cards. Where nothing surrounds the page, as in the beside shell, frame is unused.',
   },
 ];
 
@@ -308,13 +313,19 @@ export const variantFor = (archId, grey = false) => {
   return architecture.variants[grey ? 'grey' : 'white'];
 };
 
-// The same variants as the beside shell assigns and annotates them.
+// The same variants as the beside shell assigns and annotates them. Beside,
+// the sheet paints nothing and the page is the root, so the page's label
+// reads the root's token.
 const BESIDE_VARIANTS = Object.fromEntries(
   Object.entries(SURFACE_VARIANTS).map(([id, variant]) => [
     id,
     {
       ...variant,
-      tokens: { ...variant.tokens, ...BESIDE_TOKENS },
+      tokens: {
+        ...variant.tokens,
+        ...BESIDE_TOKENS,
+        sheet: variant.tokens.root,
+      },
       notes: { ...variant.notes, ...BESIDE_NOTES, ...variant.besideNotes },
     },
   ]),

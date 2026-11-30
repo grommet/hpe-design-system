@@ -44,18 +44,18 @@ const ROLE_LABELS = {
 // architectures.
 const DETAILS = {
   roles: {
-    formerly: 'A′',
+    formerly: 'A',
     brief:
-      'Two unordered tones for containers, plus two architectural roots: base (the page) and floating (over the page). The token set decided in #5969, read with the workspace kept base even when shell chrome wraps it, which would amend decisions 13 and 23.',
+      'Two unordered tones for containers, plus two architectural roots: base (the page) and floating (over the page). The token set decided in #5969. The shell is a container (decision 13), so a page that chrome wraps is a tone-2 container on it, and base is the page only where nothing wraps it.',
     tokens: [T('base'), T('tone-1'), T('tone-2'), T('floating')],
     summary:
-      'Four tokens. A container takes whichever tone its parent is not; roots start a chain. The shell chrome is a tone-1 container on the root, and the workspace sheet inside it is base whether or not chrome surrounds it: the alternation rule applies to containers, and the page is not a container. Cards and inner panels alternate from base exactly as on a page beside the shell; the contextual panel is a second sheet (base).',
+      'Four tokens. A container takes whichever tone its parent is not; roots start a chain. The shell chrome is a tone-1 container on the root. In the framed shell the content sheet and the contextual panel sit on the chrome, so they take tone-2, and cards on them take tone-1, as they would on a base page. base is on the Grommet root, which the chrome covers, so it is not seen there. In the beside shell nothing wraps the page, and the page is base.',
     tradeoff:
-      'No token change from #5969, base stays on the page, and dark reaches all three steps. Costs: this is a proposed reading of decisions 13 and 23 for chrome that wraps the workspace, not their literal text; base becomes legal inside a tone-1 container, and one misuse (base on a white card inside a shell panel) is invisible in light mode; the frame shares tone-1 with the cards, so a theme cannot colour one without the other.',
+      'No token change from #5969 and no new rule: decision 13 applies as written, and what is inside the shell alternates. Costs, all in the framed shell: the page is tone-2, so base is not seen, and decision 23 (the header takes base to match the page) assumes chrome beside the page and would need a line for a wrapped one; dark uses two values, so a panel inside a card repeats the page (grey.1200), and floating has that value too, so in dark a menu over the page is separated by its shadow alone, as it already is in light; and anything that must match the page with a fill is tone-2 here but base in the beside shell. In both shells the frame shares tone-1 with the cards, so a theme cannot colour one without the other.',
     notes: [
       [
         'Framed shell',
-        'Chrome tone-1, content sheet and AI panel base, cards tone-1, panels inside cards tone-2.',
+        'Chrome tone-1, content sheet and AI panel tone-2, cards tone-1, panels inside cards tone-2. base is only on the Grommet root, which the chrome hides.',
       ],
       [
         'Grey page',
@@ -63,7 +63,7 @@ const DETAILS = {
       ],
       [
         'Beside shell',
-        'Page base. The rail, local nav and contextual panel are tone-1 containers on it, as the cards are; cards inside the contextual panel take tone-2. Nothing else changes when there is no frame.',
+        'Page base. The rail, local nav and contextual panel are tone-1 containers on it, as the cards are; cards inside the contextual panel take tone-2. Against the framed shell, the page, the contextual panel and the cards in it each take a different token.',
       ],
     ],
   },
@@ -79,7 +79,7 @@ const DETAILS = {
     notes: [
       [
         'Framed shell',
-        'Chrome tone-1, sheet and AI panel tone-2 (grey.1300 in dark), cards tone-1, panels inside cards tone-2.',
+        'Chrome tone-1, sheet and AI panel tone-2 (grey.1300 in dark), cards tone-1, panels inside cards tone-2. The same tokens as Tonal with roles; only tone-2’s dark value differs.',
       ],
       [
         'Grey page',
@@ -97,9 +97,9 @@ const DETAILS = {
       'Tonal with roles plus one more root, frame, for chrome that surrounds the page. Three roots named by their relationship to the page: base (in), frame (around), floating (over).',
     tokens: [T('base'), T('frame'), T('floating'), T('tone-1'), T('tone-2')],
     summary:
-      'Five tokens. frame is a surface root for chrome that wraps the workspace; the page inside it is base and tones restart from there. In this prototype frame takes tone-1’s values (grey.50 / grey.1000), so it needs no new reference value and paints exactly as Tonal with roles; the difference is that it is its own token.',
+      'Five tokens. frame is a surface root for chrome that wraps the workspace; the page inside it is base and tones restart from there. In this prototype frame takes tone-1’s values (grey.50 / grey.1000), so it needs no new reference value and the chrome paints exactly as under Tonal with roles. The page does not: inside a frame root it stays base (grey.1300 in dark), where Tonal with roles makes it a tone-2 container (grey.1200).',
     tradeoff:
-      'The same picture as Tonal with roles, with a name for the frame and a separate handle on it: a theme can re-value the frame without touching the cards. Costs: a fifth consumer token; decision 13 (“shell is a container, not a ground”) changes for chrome that wraps the workspace; and the first tone on a frame (tone-2) has to be stated as policy, because it cannot be derived from values.',
+      'The page is base in both shells, dark reaches all three steps, and the frame has a name and a separate handle: a theme can re-value it without touching the cards. Costs: a fifth consumer token; decision 13 (“shell is a container, not a ground”) changes for chrome that wraps the workspace; and the first tone on a frame (tone-2) has to be stated as policy, because it cannot be derived from values.',
     notes: [
       [
         'Framed shell',
@@ -123,13 +123,17 @@ const COMPARE = [
     values: ['4', '3 (no base)', '5 (adds frame)'],
   },
   {
-    label: 'Framed shell: page is base?',
-    values: ['Yes', 'No: base is unused', 'Yes'],
+    label: 'Framed shell: the page',
+    values: [
+      'tone-2, a container on the chrome; base is not seen',
+      'tone-2, a container on the chrome; there is no base',
+      'base, a root inside the frame',
+    ],
   },
   {
     label: 'Framed shell, dark: chrome → sheet → card → inner',
     values: [
-      '1000 → 1300 → 1000 → 1200',
+      '1000 → 1200 → 1000 → 1200',
       '1000 → 1300 → 1000 → 1300',
       '1000 → 1300 → 1000 → 1200',
     ],
@@ -151,11 +155,11 @@ const COMPARE = [
     ],
   },
   {
-    label: 'floating in dark',
+    label: 'floating in dark (grey.1200)',
     values: [
-      'Shares tone-2’s value',
-      'Differs from tone-2 (1200 vs 1300)',
-      'Shares tone-2’s value',
+      'Same value as tone-2, and so as the framed page',
+      'A step from tone-2 and the page (grey.1300)',
+      'Same value as tone-2; a step from the page (grey.1300)',
     ],
   },
   {
@@ -173,7 +177,7 @@ const COMPARE = [
   {
     label: 'Change to #5969 if adopted',
     values: [
-      'None in tokens; amend decisions 13 and 23',
+      'None in tokens; decision 23 needs a line for a page that chrome wraps',
       'Drop base; re-value tone-2',
       'Add a frame root; amend decisions 13 and 23',
     ],
