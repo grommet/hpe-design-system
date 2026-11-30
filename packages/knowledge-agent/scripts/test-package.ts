@@ -43,12 +43,20 @@ try {
     expectedCommit: process.env.EXPECTED_COMMIT,
   };
   if (candidateDirectory) validateCandidateSource(candidateSource);
-  const [packed]: {
+  const packOutput: {
     filename: string;
     files: { path: string }[];
-  }[] = JSON.parse(
+  }[] | Record<
+    string,
+    { filename: string; files: { path: string }[] }
+  > = JSON.parse(
     npm('pack', '--ignore-scripts', '--json', '--pack-destination', temporary),
   );
+  const packedPackages = Array.isArray(packOutput)
+    ? packOutput
+    : Object.values(packOutput);
+  assert.equal(packedPackages.length, 1);
+  const [packed] = packedPackages;
   const runtimeModules = [
     'bin',
     'bundled-knowledge',
