@@ -43,12 +43,20 @@ try {
     expectedCommit: process.env.EXPECTED_COMMIT,
   };
   if (candidateDirectory) validateCandidateSource(candidateSource);
-  const [packed]: {
+  const packOutput: {
     filename: string;
     files: { path: string }[];
-  }[] = JSON.parse(
+  }[] | Record<
+    string,
+    { filename: string; files: { path: string }[] }
+  > = JSON.parse(
     npm('pack', '--ignore-scripts', '--json', '--pack-destination', temporary),
   );
+  const packedPackages = Array.isArray(packOutput)
+    ? packOutput
+    : Object.values(packOutput);
+  assert.equal(packedPackages.length, 1);
+  const [packed] = packedPackages;
   const runtimeModules = [
     'bin',
     'bundled-knowledge',
@@ -137,6 +145,26 @@ require('node:module').syncBuiltinESMExports();
       env: { ...process.env, NODE_PATH: '' },
     });
   const cli = path.join(installed, 'bin/cli.js');
+  const componentRule = node(cli, '--rule', 'select-explain-validation-errors');
+  assert.equal(componentRule.status, 0, componentRule.stderr);
+  assert(componentRule.stdout.includes('Styling draws attention to an error'));
+  const componentChecklist = node(cli, '--checklist', '--component', 'select');
+  assert.equal(componentChecklist.status, 0, componentChecklist.stderr);
+  assert(
+    componentChecklist.stdout.includes('[select-explain-validation-errors]'),
+  );
+  assert(
+    !componentChecklist.stdout.includes('Styling draws attention to an error'),
+  );
+  const componentJson = node(cli, 'select', '--json');
+  assert.equal(componentJson.status, 0, componentJson.stderr);
+  const select = JSON.parse(componentJson.stdout).components.find(
+    (component: { id: string }) => component.id === 'select',
+  );
+  const selectRule = select.rules.find(
+    (item: { id: string }) => item.id === 'select-explain-validation-errors',
+  );
+  assert(selectRule.rationale.includes('Styling draws attention to an error'));
   [
     ['Build a login form', 'login-form'],
     ['Create an app shell with navigation', 'application-shell'],
