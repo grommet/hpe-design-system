@@ -99,54 +99,51 @@ variants:
     description: Steps communicate progress without offering step navigation.
     when: Use when users should review status but must not select another step.
 anatomy:
-  - label: step list
+  - label: container
     region: root
-    purpose: Ordered list containing the step sequence.
-    availability: always when default step rendering is used
-  - label: step item
-    region: list item
-    purpose:
-      Contains a status indicator, title, optional description, and any applicable
-      error or disabled-reason text.
-    availability: one per step when default step rendering is used
+    purpose: Organizes the progress sequence.
+    availability: required
+    notes: Ordered list containing the step sequence and establishes horizontal or vertical layout.
+  - label: step
+    region: Stepper
+    purpose: Represents one stage in the sequence.
+    availability: always
   - label: step control
-    region: step item
-    purpose:
-      Button for clickable steps or a group when clickableSteps is false; disabled
-      steps expose aria-disabled.
-    availability: always when default step rendering is used
-  - label: status indicator
-    region: step control
-    purpose: Visual indicator of the step's current, pending, completed, error, or disabled state.
-    availability: always when default step rendering is used
-  - label: step title
-    region: step control
-    purpose: Names the step and contributes to its default accessible label.
-    availability: always when default step rendering is used
-  - label: step description
-    region: step control
-    purpose: Optional supporting text for the step.
+    region: step
+    purpose: Allows users to navigate to a step.
     availability: conditional
-    notes: Requires a description and showDescription=true.
+    notes: The step’s primary interactive area, containing its indicator and label. In non-clickable mode, it serves as a group rather than a button.
+  - label: indicator
+    region: step control
+    purpose: Communicates the step's position and status.
+    availability: required
+  - label: label
+    region: step control
+    purpose: Identifies the step.
+    availability: required
+  - label: description
+    region: step
+    purpose: Provides supporting context about the step.
+    availability: optional
   - label: connector
-    region: between steps
-    purpose: Visually connects adjacent steps.
+    region: step
+    purpose: Shows sequence and progression between adjacent steps.
     availability: conditional
-    notes: Omitted after the last step; connectors are hidden from assistive technology.
+    notes: Omitted after the last step; connectors are non-interactive and hidden from assistive technology.
   - label: error message
-    region: step item
-    purpose: Displays the step's errorMessage and may expose a live-region role.
+    region: step
+    purpose: Explains a step-level error.
     availability: conditional
     notes: Rendered only when status is error and errorMessage is provided.
   - label: disabled reason
-    region: step item
-    purpose: Explains why the step cannot be selected.
+    region: step
+    purpose: Explains why a step is unavailable.
     availability: conditional
     notes: Rendered only when status is disabled and disabledReason is provided.
-  - label: substep list
-    region: nested under a parent step
-    purpose: Ordered list of the parent's child steps.
-    availability: conditional
+  - label: sub steps
+    region: step
+    purpose: Organizes nested stages.
+    availability: optional
     notes: Only one level of child steps is supported.
 behaviors:
   interactiveStates:
