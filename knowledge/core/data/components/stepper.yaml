@@ -203,8 +203,9 @@ accessibility:
       value: supplied label or localized Stepper progress label
       condition: Names the root ordered list.
     - attribute: aria-label
-      value: supplied step label or localized default; parent steps use their title, while leaf
-       steps include position and title. Substep labels include parent context.
+      value:
+        supplied step label or localized default; parent steps use their title, while leaf
+        steps include position and title. Substep labels include parent context.
       condition: Names each step control.
     - attribute: aria-current
       value: step
