@@ -46,7 +46,9 @@ const createStep = (
     Disabled: 'disabled',
   } as const);
   if (status === undefined) {
-    throw new Error(`Stepper item "${instance.name}" has an unsupported status.`);
+    throw new Error(
+      `Stepper item "${instance.name}" has an unsupported status.`,
+    );
   }
 
   const disabledByState = instance.getEnum('State', {
@@ -81,7 +83,11 @@ const createStep = (
     ...(errorMessage !== undefined ? { errorMessage } : {}),
     ...(disabledReason !== undefined ? { disabledReason } : {}),
     ...(children.length > 0
-      ? { children: figma.helpers.react.array(children.map(child => child.value)) }
+      ? {
+          children: figma.helpers.react.array(
+            children.map(child => child.value),
+          ),
+        }
       : {}),
   });
 
@@ -126,6 +132,9 @@ if (
 }
 
 const steps = figma.helpers.react.array(stepModels.map(step => step.value));
+const hasSubSteps = stepModels.some(step => step.children.length > 0);
+const resolvedDirection =
+  hasSubSteps && direction === 'horizontal' ? 'vertical' : direction;
 const orderedSteps = stepModels.flatMap(step => [step, ...step.children]);
 const currentStep =
   selectedSubStep?.id ??
@@ -145,6 +154,9 @@ export default {
   )}${figma.helpers.react.renderProp(
     'currentStep',
     currentStep,
-  )}${figma.helpers.react.renderProp('direction', direction)}/>`,
+  )}${figma.helpers.react.renderProp(
+    'direction',
+    resolvedDirection,
+  )}/>`,
   metadata: { nestable: true },
 };
