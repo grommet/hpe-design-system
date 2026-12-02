@@ -19,7 +19,7 @@ A floating layer sits over the page rather than in it, so that a menu, a dialog,
 
 **Root surfaces** are the starting surfaces upon which content and other surfaces sit. `background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips.
 
-**Surface tones** are used on containers needing grouping, separation, or emphasis. These are `background.surface.tone.1` and `background.surface.tone.2`.
+**Surface tones** are used on containers needing grouping, separation, or emphasis. There are two: `background.surface.tone.1` and `background.surface.tone.2`.
 
 | Role | Design token | Example light | Example dark | Definition |
 | --- | --- | --- | --- | --- |
@@ -52,11 +52,11 @@ Surfaces are chosen by asking what the content needs: "Does this need grouping, 
 
 A floating element appears over the page rather than in it. A menu opens on top of whatever is beneath it. A modal covers the page until you deal with it. A tooltip sits over the content it describes.
 
-The clearest test is whether it fits the layout. A container has to fit the space its layout gives it. A floating layer does not. It can be larger than the thing that opened it, and can sit over content it has nothing to do with. If it stays inside the area it belongs to and moves and scrolls with the content around it, it is a container: give it a tone. If it breaks out over the top of everything else, it is floating.
+The clearest test is whether it fits the layout. A container has to fit the space its layout gives it. A floating layer does not. It can be larger than the thing that opened it, and can sit over content it has nothing to do with. If it stays inside the area it belongs to and moves and scrolls with the content around it, it is a container. If it breaks out over the top of everything else, it is floating.
 
-A navigation rail, a contextual side panel, and an inspector all take up space in the layout: content sits alongside them, not underneath. They take a tone, however panel-like they look.
+A navigation rail, a contextual side panel, and an inspector all take up space in the layout: content sits alongside them, not underneath. That makes them containers, not floating layers.
 
-Because a floating layer is a root surface, the tones start again from it. A container inside a modal takes `background.surface.tone.1`, exactly as it would on the page. The same component works in both places without knowing where it is.
+Because a floating layer is a root surface, the tones start again from it. A container inside a modal takes `background.surface.tone.1`, exactly as it would on the page. For a component used in more than one place, see [reusable components](/foundation/designing-with-surfaces#reusable-components).
 
 ## What is not a surface
 
@@ -67,7 +67,7 @@ A surface is a structural fill: the page, a container, or a floating layer. It t
 | A fill that carries meaning, such as a status banner or alert region | A status background such as `background.info` or `background.critical` | It signals a state, not a boundary. |
 | An emphasis or promotional panel | An accent background such as `background.accent.blue.weak`, used sparingly | It draws attention. It does not group or separate. |
 | A small fill inside a component, such as a table header band, a card footer, or a chip | `background.contrast` | It is local to the component and takes no part in the page's layering. |
-| Chrome that must stand apart from a `background.surface.tone.1` panel | A named background design token outside the surface set. Raise it with the design system team rather than improvising a third tone. | It is a deliberate exception, not a third tone. |
+| A container that must stand apart from both tones | A named background design token outside the surface set. Raise it with the design system team. | It is a deliberate exception, not a third tone. |
 
 None of these alternate, and none is affected by a change to the surface values.
 
@@ -75,7 +75,7 @@ None of these alternate, and none is affected by a change to the surface values.
 
 ### Fills inside a component
 
-A band, footer, or header inside a component is usually a small fill doing local work, so it takes a standard background design token such as `background.contrast`. Only where a region inside a component genuinely reads as a container in its own right does it take a surface tone, whichever tone the component is not. The component resolves this itself: apply a surface tone to the component, never to its parts.
+A band, footer, or header inside a component is usually a small fill doing local work, so it takes a standard background design token such as `background.contrast`. Only where a region inside a component genuinely reads as a container in its own right does it take a surface tone, whichever tone the component is not.
 
 ## Existing designs
 
