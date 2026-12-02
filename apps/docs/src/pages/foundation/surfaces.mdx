@@ -23,24 +23,26 @@ A floating layer sits over the page rather than in it, so that a menu, a dialog,
 
 | Role | Design token | Example light | Example dark | Definition |
 | --- | --- | --- | --- | --- |
-| Page (root surface) | `background.surface.base` | placeholder image | placeholder image | The surface a page or canvas is built on. Content and containers sit on it. A container placed directly on it takes `background.surface.tone.1`, or no surface at all if it should read as part of the page. |
-| Tone | `background.surface.tone.1` | placeholder image | placeholder image | A surface used to group, separate, or emphasise. Use it for a container that sits directly on `background.surface.base`, on `background.surface.floating`, or on `background.surface.tone.2`. |
-| Tone | `background.surface.tone.2` | placeholder image | placeholder image | A surface used to group, separate, or emphasise. Use it for a container that sits on `background.surface.tone.1`. Not for use directly on the page or on a floating surface. |
+| Page (root surface) | `background.surface.base` | placeholder image | placeholder image | The surface a page or canvas is built on. Content and containers sit on it. |
+| Tone | `background.surface.tone.1` | placeholder image | placeholder image | A surface used to group, separate, or emphasise. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`. |
+| Tone | `background.surface.tone.2` | placeholder image | placeholder image | A surface used to group, separate, or emphasise. Use it for a container that sits on `background.surface.tone.1`. |
 | Floating (root surface) | `background.surface.floating` | placeholder image | placeholder image | The root surface for floating UI. See [what counts as floating](#what-counts-as-floating). |
+
+`background.surface.tone.2` can be the same color as the page or a floating layer, which is why it is used on `background.surface.tone.1`. A container that should match what is behind it takes no surface.
 
 ## Nesting tones
 
-Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`. Tone 1, then tone 2, then tone 1 again, as deep as the content goes: the pair works indefinitely, and nothing runs out.
+Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
 
 <Example width="100%">
 	<NestingTonesExample />
 </Example>
 
-*Tones can be used on `background.surface.base` or `background.surface.floating` and alternate and nest indefinitely. The first container on either takes `background.surface.tone.1`. There is no ceiling: the two tones keep alternating.*
+_The tones alternate in the same way on the page and on a floating layer._
 
 ### A note on the numbers
 
-The tones are peers. Neither is deeper than the other, and the numbers are labels rather than levels. `background.surface.tone.2` is not "level two". What decides which tone applies is what the container is sitting on, not how far down it is. The one fixed point is the start: the first container on the page or on a floating layer always takes `background.surface.tone.1`, so `background.surface.tone.2` never sits directly on either.
+The tones are peers. Neither is deeper than the other, and the numbers are labels rather than levels. `background.surface.tone.2` is not "level two". What decides which tone applies is what the container is sitting on, not how far down it is.
 
 Surfaces are chosen by asking what the content needs: "Does this need grouping, separation, or emphasis?" not by asking "How far down the tree does it sit?"
 
