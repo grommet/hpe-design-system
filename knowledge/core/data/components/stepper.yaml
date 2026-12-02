@@ -213,7 +213,7 @@ accessibility:
       value: 'true'
       condition: Applied to steps with status disabled.
     - attribute: aria-describedby
-      value: generated error or disabled-reason element id
+      value: generated description, error, and disabled-reason element IDs
       condition: Applied when the corresponding message is present.
     - attribute: role
       value: group
