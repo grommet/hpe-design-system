@@ -163,11 +163,13 @@ placeholder image
 
 ### Multi-section form
 
-**Page background:** `background.surface.base`
+**Page background:** `background.surface.base`. The wizard fills the viewport, so it acts as the page.
 
-**Page header:** Uncontained. Spacing and typography already group the title, any step indicator, and supporting text.
+**Step header:** Uncontained. Spacing and typography already group the step count, the title, and the description.
 
 **Form sections:** Each section takes its own container using `background.surface.tone.1`. The form has several sections, and each carries its own heading and set of inputs, so the container binds the heading to the fields it governs.
+
+**Options and inputs inside a section:** Uncontained on the section's surface. Each is a form control with its own border, so it takes no tone. See [forms](#forms).
 
 placeholder image
 
