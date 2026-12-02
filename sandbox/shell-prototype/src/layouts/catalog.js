@@ -110,15 +110,15 @@ export const LAYOUTS = [
       {
         label: 'Paper',
         role: framedRoot,
-        note: 'The workspace. A container on it takes tone-1 under all three.',
+        note: 'The workspace. Tones start again from here.',
       },
     ],
     stress:
-      'A paper on a desk: the desk frames the workspace exactly as shell chrome does, but it is content, not chrome. Is the paper a container on the desk (Tonal with roles, Tonal scale) or base, a root inside a frame (Tonal + frame)? The desk also tests the name “frame” on something that is not a shell.',
+      'A paper on a desk: the desk frames the workspace exactly as shell chrome does, but it is content, not chrome. Is the paper base (Tonal with roles, Tonal + frame) or a container on the desk (Tonal scale)? The desk also tests the name “frame” on something that is not a shell.',
     extensions: [
       'The paper’s shadow is elevation, a component property (decision 26); no token.',
-      'Under Tonal with roles and Tonal scale the paper needs no rule of its own: it is a container on the desk and takes the other tone. Under Tonal + frame the guidance must say that a desk counts as a frame, so that the paper is base, and the frame token is then applied to a desk, which is content and not shell chrome.',
-      'In dark the paper is darker than its desk (grey.1000) under all three: grey.1200 under Tonal with roles, grey.1300 under the other two. A paper lighter than its desk, the word-processor convention, needs a desk darker than the paper: darker than grey.1300, which the ramp does not have, or under Tonal with roles grey.1300, which only base carries. No architecture gives it today.',
+      'Under Tonal with roles the guidance must say that a desk counts as a frame around the workspace, so the paper is base. Under Tonal + frame the frame token is applied to a desk, which is content and not shell chrome.',
+      'In dark the paper (grey.1300) is darker than its desk (grey.1000) under all three. A paper lighter than its desk, the word-processor convention, needs a desk darker than grey.1300, and the ramp has no such value, so no architecture gives it today.',
     ],
   },
   {

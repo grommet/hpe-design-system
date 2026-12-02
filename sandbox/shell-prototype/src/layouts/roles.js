@@ -5,11 +5,8 @@
 // for whichever architecture is selected in the preview bar.
 //
 //   { kind: 'root' }                 the page / workspace
-//   { kind: 'frame' }                chrome or a desk that surrounds the
-//                                    workspace
-//   { kind: 'framedRoot' }           the workspace inside it (sheet, paper):
-//                                    a root under Tonal + frame, a container
-//                                    on the frame under the other two
+//   { kind: 'frame' }                chrome or a desk that surrounds a root
+//   { kind: 'framedRoot' }           a root inside a frame (sheet, paper)
 //   { kind: 'container', depth: k }  k-th nested container from its root
 //   { kind: 'floating' }             UI over the page (Layer, Drop, popover)
 //   { kind: 'fixed', token }         not a surface: contrast, status, accent,
@@ -35,11 +32,8 @@ const FRAME = {
   frame: T('frame'),
 };
 
-// The workspace inside a frame, as the framed shell's sheet is assigned in
-// surfaces.js: the other tone where the frame is a tone-1 container, base
-// where the frame is a root.
 const FRAMED_ROOT = {
-  roles: T('tone-2'),
+  roles: T('base'),
   scale: T('tone-2'),
   frame: T('base'),
 };

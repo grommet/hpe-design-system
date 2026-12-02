@@ -158,41 +158,40 @@ The view is kept in the URL hash so it can be linked, for example
 
 | Architecture | Tokens | Idea |
 | --- | --- | --- |
-| Tonal with roles | `base`, `tone-1`, `tone-2`, `floating` | Two unordered tones for containers plus two roots. The token set decided in #5969. The shell is a container (decision 13), so a page that chrome wraps is a `tone-2` container on it; `base` is the page only where nothing wraps it. |
+| Tonal with roles | `base`, `tone-1`, `tone-2`, `floating` | Two unordered tones for containers plus two roots. The token set decided in #5969, read with the workspace kept `base` even when chrome wraps it, which would amend decisions 13 and 23. |
 | Tonal scale | `tone-1`, `tone-2`, `floating` | Tones only; the page is a tone too. `tone-2` dark is re-valued to grey.1300. |
-| Tonal + frame | `base`, `frame`, `floating`, `tone-1`, `tone-2` | Tonal with roles plus a `frame` root for chrome that surrounds the page, so the page inside it stays `base`. |
+| Tonal + frame | `base`, `frame`, `floating`, `tone-1`, `tone-2` | Tonal with roles plus a `frame` root for chrome that surrounds the page. |
 
-They were A, C and D in an earlier exploration of eight architectures.
+They were A′, C and D in an earlier exploration of eight architectures.
 
 | Role | Tonal with roles | Tonal scale | Tonal + frame |
 | --- | --- | --- | --- |
 | Grommet root (hidden) | `base` | `tone-2` | `base` |
 | Shell chrome (rail + local nav sit on it) | `tone-1` | `tone-1` | `frame` |
-| Content sheet | `tone-2` | `tone-2` | `base` |
-| Contextual panel | `tone-2` | `tone-2` | `base` |
+| Content sheet | `base` | `tone-2` | `base` |
+| Contextual panel (GreenLake AI, hub) | `tone-2` | `tone-2` | `base` |
 | Cards, chat bubbles | `tone-1` | `tone-1` | `tone-1` |
 | Panels inside a card | `tone-2` | `tone-2` | `tone-2` |
 | Local nav inside a `Layer` | `floating` | `floating` | `floating` |
 
 Light mode is the same picture under all three. In dark, chrome → sheet →
-card → inner is grey 1000 → 1200 → 1000 → 1200 for Tonal with roles,
-1000 → 1300 → 1000 → 1300 for Tonal scale, and 1000 → 1300 → 1000 → 1200
-for Tonal + frame. Tonal with roles and Tonal scale assign the same tokens
-here; they differ in `tone-2`'s dark value.
+card → inner is grey 1000 → 1300 → 1000 → 1200 for Tonal with roles and
+Tonal + frame, and 1000 → 1300 → 1000 → 1300 for Tonal scale. The
+contextual panel is a container on the chrome under Tonal with roles, so it
+is `tone-2` (grey.1200 in dark) beside a `base` sheet.
 
 The table above is the framed shell, where chrome wraps the page (#6708).
 The Beside shell tab keeps the same anatomy and puts the chrome on the page
 instead, as the examples in #6635 and #6660 do: the page is the root and
 stays visible, and the rail, the local nav and the contextual panel are
 rounded containers on it. Two roles change in every architecture (the
-contextual panel and the cards in it). Under Tonal with roles the page
-changes as well, and under Tonal + frame the rail and local nav do:
+contextual panel and the cards in it), and under Tonal + frame the rail and
+local nav change as well:
 
 | Role | Framed shell | Beside shell |
 | --- | --- | --- |
-| Page | `tone-2` (`base` in Tonal + frame) | `base` (`tone-2` in Tonal scale) |
 | Rail and local nav | `tone-1` (`frame` in Tonal + frame) | `tone-1` |
-| Contextual panel | the page's token | `tone-1` |
+| Contextual panel | `tone-2` (`base` in Tonal + frame) | `tone-1` |
 | Cards in the contextual panel | `tone-1` | `tone-2` |
 
 So a card takes a different tone in the contextual panel than on the page,
