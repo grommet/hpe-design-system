@@ -163,6 +163,26 @@ function adaptAgentForConsumer(
       'the installed package and bundled knowledge (report-only)',
     )
     .replaceAll(
+      'Read the relevant `.github/instructions/*.instructions.md` files: ' +
+        '`coding-guidelines`, `grommet-layouts`, `grommet-responsive`, ' +
+        '`grommet-data` (only load the ones relevant to `EVAL_FEATURES`).',
+      'Retrieve relevant bundled instructions as described in ' +
+        'Consumer installation constraints.',
+    )
+    .replaceAll(
+      '`.github/instructions/*.instructions.md`',
+      'Bundled instructions from the CLI',
+    )
+    .replaceAll(
+      'a reference to the relevant instruction file',
+      'the relevant bundled instruction identifier',
+    )
+    .replaceAll(
+      '[coding-guidelines.instructions.md]' +
+        '(../../../../.github/instructions/coding-guidelines.instructions.md)',
+      'bundled coding guidelines (knowledge:instruction/coding-guidelines)',
+    )
+    .replaceAll(
       'design-system-maintainer',
       'HPE Design System maintainers (report-only)',
     );
@@ -176,6 +196,17 @@ consumer repository. Use \`hpe-design-agent "<focused query>" --json\`,
 monorepo-only \`pnpm --filter\` commands or edit
 knowledge-agent, canonical knowledge, or other files outside the user's
 consumer-project scope. Track B recommendations are report-only.
+
+For relevant design-system instructions, use the JSON \`instructions\` array.
+Query \`hpe-design-agent "component" --json\` for
+\`knowledge:instruction/coding-guidelines\`, \`"layout"\` for
+\`knowledge:instruction/grommet-layouts\`, \`"responsive"\` for
+\`knowledge:instruction/grommet-responsive\`, and \`"data"\` for
+\`knowledge:instruction/grommet-data\`. Use the same command with each query.
+Read the returned content and cite its instruction identifier. Check that each
+relevant identifier was returned; if it is missing, report that guidance as
+unavailable rather than assuming it. Consumer-project guidance may also be
+considered when present, but is not a substitute for the bundled guidance.
 
 `;
   const formattedFrontmatter = stringifyYaml(metadata).trimEnd();

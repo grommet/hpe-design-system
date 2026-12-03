@@ -98,6 +98,8 @@ discoverable or bundled. `alignment-audit` is the first consumer capability.
 Its external bundle includes evaluation and app-remediation helpers; design
 system data changes remain report-only. The installed agent pauses for user
 approval before planning and again before executing app changes.
+Helpers retrieve relevant design-system instructions from the bundled CLI
+output; consumer-local instruction files are not required.
 
 Node.js 22 and 24 on Linux, macOS, and Windows are the proposed compatibility
 matrix exercised by packed-consumer CI. Do not treat an unexecuted CI matrix as

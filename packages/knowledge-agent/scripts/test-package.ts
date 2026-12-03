@@ -324,6 +324,41 @@ process.stdout.write('consumer checks passed\\n');
   installedAgentFiles.forEach(fileName =>
     assert(existsSync(path.join(agentsDirectory, fileName)), fileName),
   );
+  assert(!existsSync(path.join(consumerWorkspace, '.github/instructions')));
+  const expectedInstructions = [
+    ['component', 'coding-guidelines'],
+    ['layout', 'grommet-layouts'],
+    ['responsive', 'grommet-responsive'],
+    ['data', 'grommet-data'],
+  ];
+  expectedInstructions.forEach(([query, instruction]) => {
+    const result = spawnSync(
+      process.execPath,
+      ['--require', blocker, cli, query, '--json'],
+      {
+        cwd: consumerWorkspace,
+        encoding: 'utf8',
+        env: { ...process.env, NODE_PATH: '' },
+      },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const output = JSON.parse(result.stdout);
+    assert.equal(output.knowledge.mode, 'bundled');
+    assert(
+      output.instructions.some(
+        (item: { id: string; content: string }) =>
+          item.id === `knowledge:instruction/${instruction}` &&
+          item.content.trim().length > 0,
+      ),
+      `Missing bundled instruction for ${query}: ${instruction}`,
+    );
+  });
+  installedAgentFiles.slice(1).forEach(fileName => {
+    const profile = readFileSync(path.join(agentsDirectory, fileName), 'utf8');
+    assert(!profile.includes('.github/instructions'), fileName);
+    assert(profile.includes('knowledge:instruction/coding-guidelines'));
+    assert(profile.includes('report that guidance as'));
+  });
   const helper = readFileSync(
     path.join(agentsDirectory, installedAgentFiles[1]),
     'utf8',
