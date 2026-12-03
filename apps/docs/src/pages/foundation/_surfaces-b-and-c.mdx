@@ -2,11 +2,21 @@ import {
   NestingTonesBuilderExample,
   NestingTonesSceneExample,
 } from '../../examples';
-import { Example } from '../../layouts';
+import { DocsPageHeader, Example } from '../../layouts';
+import { getPrimaryPageByName, structureIndexes } from '../../data';
 
-<div style={{ maxWidth: 770 }}>
+<div
+  data-review-page
+  style={{ display: 'flex', flexDirection: 'column', maxWidth: 770 }}
+>
 
-_Review copy of Understanding surfaces, with two examples in place: In context under Nesting tones, and Build it under A note on the numbers. It is removed before the page is published. The page title and the On this page list are not shown on a review copy._
+<style>{`header:has(+ [data-review-page]) { display: none; }`}</style>
+
+<DocsPageHeader
+  title="Surfaces"
+  topic="foundation"
+  render={getPrimaryPageByName('Surfaces', structureIndexes).render}
+/>
 
 Surfaces are the layers of a page, from the page itself to containers such as cards and panels, and temporary elements that appear above them. Each surface holds content or sets it apart from its surroundings. By separating sections and grouping related content, surfaces make pages cleaner, easier to read, and easier to navigate.
 
