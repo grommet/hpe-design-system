@@ -29,9 +29,7 @@ Bar.propTypes = {
 
 const ButtonShape = () => <Bar width="72px" height="24px" round="xsmall" />;
 
-const Label = ({ surface }) => (
-  <TokenName surface={surface} prefix={false} size="xsmall" color="text-weak" />
-);
+const Label = ({ surface }) => <TokenName surface={surface} prefix={false} />;
 
 Label.propTypes = {
   surface: PropTypes.string.isRequired,
