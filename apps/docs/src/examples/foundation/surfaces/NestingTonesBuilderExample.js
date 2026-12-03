@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { Box, Button, Grid, RadioButtonGroup } from 'grommet';
 import { Add, Close, Undo } from '@hpe-design/icons-grommet';
@@ -21,7 +21,15 @@ const INITIAL = [
 
 const ROUNDS = ['xlarge', 'large', 'medium', 'small', 'small', 'small'];
 
-const Surface = ({ id, surface, depth, nodes, onAdd, onRemove }) => {
+const Surface = ({
+  id,
+  surface,
+  depth,
+  nodes,
+  addButtons,
+  onAdd,
+  onRemove,
+}) => {
   const children = nodes.filter(node => node.parent === id);
   const isRoot = depth === 0;
   const full = `background.surface.${NAMES[surface]}`;
@@ -42,6 +50,10 @@ const Surface = ({ id, surface, depth, nodes, onAdd, onRemove }) => {
         <Box direction="row" gap="3xsmall" flex={false}>
           {depth < MAX_DEPTH && (
             <Button
+              ref={node => {
+                if (node) addButtons.current.set(id, node);
+                else addButtons.current.delete(id);
+              }}
               icon={<Add aria-hidden="true" />}
               a11yTitle={`Add a container inside ${full}`}
               size="small"
@@ -71,6 +83,7 @@ const Surface = ({ id, surface, depth, nodes, onAdd, onRemove }) => {
               surface={toneOn(surface)}
               depth={depth + 1}
               nodes={nodes}
+              addButtons={addButtons}
               onAdd={onAdd}
               onRemove={onRemove}
             />
@@ -86,6 +99,8 @@ Surface.propTypes = {
   surface: PropTypes.string.isRequired,
   depth: PropTypes.number.isRequired,
   nodes: PropTypes.arrayOf(PropTypes.shape({})).isRequired,
+  addButtons: PropTypes.shape({ current: PropTypes.instanceOf(Map) })
+    .isRequired,
   onAdd: PropTypes.func.isRequired,
   onRemove: PropTypes.func.isRequired,
 };
@@ -93,6 +108,7 @@ Surface.propTypes = {
 export const NestingTonesBuilderExample = () => {
   const [root, setRoot] = useState('base');
   const [nodes, setNodes] = useState(INITIAL);
+  const addButtons = useRef(new Map());
 
   const add = parent =>
     setNodes(current => [
@@ -100,8 +116,11 @@ export const NestingTonesBuilderExample = () => {
       { id: Math.max(...current.map(node => node.id)) + 1, parent },
     ]);
 
-  // A removed container takes everything inside it along with it.
-  const remove = id =>
+  // A removed container takes everything inside it along with it. Focus
+  // moves to the surface it was in, so that it is not lost with the button.
+  const remove = id => {
+    const { parent } = nodes.find(node => node.id === id);
+    addButtons.current.get(parent)?.focus();
     setNodes(current => {
       const gone = new Set([id]);
       let size = 0;
@@ -113,6 +132,7 @@ export const NestingTonesBuilderExample = () => {
       }
       return current.filter(node => !gone.has(node.id));
     });
+  };
 
   return (
     <Stage gap="medium">
@@ -139,6 +159,7 @@ export const NestingTonesBuilderExample = () => {
         surface={root}
         depth={0}
         nodes={nodes}
+        addButtons={addButtons}
         onAdd={add}
         onRemove={remove}
       />

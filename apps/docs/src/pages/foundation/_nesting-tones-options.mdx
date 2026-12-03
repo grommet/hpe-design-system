@@ -1,14 +1,13 @@
 import {
   NestingTonesBuilderExample,
   NestingTonesExample,
-  NestingTonesRulesExample,
   NestingTonesSceneExample,
 } from '../../examples';
 import { Example } from '../../layouts';
 
-Preview page for the Nesting tones options. Not part of the site: delete it before merging.
+Three options for the example under [Nesting tones](/foundation/surfaces#nesting-tones) on Understanding surfaces. This page is for review only. It is removed before the page is published.
 
-## Current
+## Option A. Current
 
 Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
 
@@ -22,19 +21,7 @@ Nested containers alternate between `background.surface.tone.1` and `background.
 
 _The tones alternate in the same way on the page and on a floating layer._
 
-## Option A. Rules
-
-Each container takes the tone that is not the one it sits on. On a page or a floating layer, the first container takes `background.surface.tone.1`.
-
-<div style={{ maxWidth: 770 }}>
-
-<Example width="100%" plain>
-	<NestingTonesRulesExample />
-</Example>
-
-</div>
-
-_A container that should match what is behind it takes no surface._
+This is the example on the page today. It does not follow dark mode yet, and its labels can break in the middle of a name. Both would be fixed if it is kept.
 
 ## Option B. Build it
 
@@ -62,4 +49,4 @@ Nested containers alternate between `background.surface.tone.1` and `background.
 
 </div>
 
-_The page and a floating layer each start at `background.surface.tone.1`. Content that sits directly on a surface takes no surface of its own._
+_The tones alternate in the same way on the page and on a floating layer._

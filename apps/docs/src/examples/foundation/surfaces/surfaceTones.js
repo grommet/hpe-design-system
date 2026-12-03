@@ -18,11 +18,19 @@ export const SURFACE = {
 export const CANVAS = { light: '#EBEBEB', dark: '#121419' };
 
 // The names of the tones are still being decided. Change them here.
+// NAMES end the design token names. LABELS are the short forms.
 export const NAMES = {
   base: 'base',
   floating: 'floating',
   tone1: 'tone.1',
   tone2: 'tone.2',
+};
+
+export const LABELS = {
+  base: 'base',
+  floating: 'floating',
+  tone1: 'tone 1',
+  tone2: 'tone 2',
 };
 
 // The rule: a container takes the tone that is not the one it sits on.
@@ -35,7 +43,8 @@ export const Stage = props => (
   <Box background={{ color: CANVAS }} round="medium" pad="large" {...props} />
 );
 
-// Breaks a long token name at its dots only, never inside "tone.1".
+// With `prefix`, the full design token name, which breaks at its dots only
+// and never inside "tone.1". Without it, the short label.
 export const TokenName = ({ surface, prefix = true, ...rest }) => (
   <Text size="small" {...rest}>
     {prefix && (
@@ -46,7 +55,9 @@ export const TokenName = ({ surface, prefix = true, ...rest }) => (
         <wbr />
       </>
     )}
-    <span style={{ whiteSpace: 'nowrap' }}>{NAMES[surface]}</span>
+    <span style={{ whiteSpace: 'nowrap' }}>
+      {prefix ? NAMES[surface] : LABELS[surface]}
+    </span>
   </Text>
 );
 

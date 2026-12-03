@@ -14,9 +14,10 @@ const SKELETON = {
 const Bar = ({ width = '100%', ...rest }) => (
   <Box
     background={{ color: SKELETON }}
-    height="8px"
+    height="12px"
     width={width}
-    round="full"
+    round="xxsmall"
+    responsive={false}
     flex={false}
     {...rest}
   />
@@ -25,6 +26,8 @@ const Bar = ({ width = '100%', ...rest }) => (
 Bar.propTypes = {
   width: PropTypes.string,
 };
+
+const ButtonShape = () => <Bar width="72px" height="24px" round="xsmall" />;
 
 const Label = ({ surface }) => (
   <TokenName surface={surface} prefix={false} size="xsmall" color="text-weak" />
@@ -64,8 +67,8 @@ export const NestingTonesSceneExample = () => {
           <Box direction="row" justify="between" align="center">
             <Label surface="base" />
             <Box direction="row" gap="small" flex={false}>
-              <Bar width="40px" />
-              <Bar width="40px" />
+              <Bar width="48px" />
+              <Bar width="48px" />
             </Box>
           </Box>
           <Box
@@ -144,8 +147,8 @@ export const NestingTonesSceneExample = () => {
             </Box>
           </Box>
           <Box direction="row" gap="small" justify="end">
-            <Bar width="56px" height="16px" />
-            <Bar width="56px" height="16px" />
+            <ButtonShape />
+            <ButtonShape />
           </Box>
         </Box>
       </Box>
