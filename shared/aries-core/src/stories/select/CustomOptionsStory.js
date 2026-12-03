@@ -3,8 +3,8 @@
 import React from 'react';
 import { CustomOptionsExample } from './CustomOptionsExample';
 import CustomOptionsExampleSource from './CustomOptionsExample.js?raw';
-import SelectOptionLabelSource from '../../js/components/core/Select/components/SelectOptionLabel.js?raw';
-import SelectValueLabelSource from '../../js/components/core/Select/components/SelectValueLabel.js?raw';
+import SelectOptionLabelSource from '../../js/components/Select/components/SelectOptionLabel.js?raw';
+import SelectValueLabelSource from '../../js/components/Select/components/SelectValueLabel.js?raw';
 
 const CustomOptionsDocsSource = `${CustomOptionsExampleSource}\n\n// SelectOptionLabel.js\n${SelectOptionLabelSource}\n\n// SelectValueLabel.js\n${SelectValueLabelSource}`;
 
