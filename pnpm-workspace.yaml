@@ -8,29 +8,29 @@ catalog:
   '@babel/preset-react': ^8.0.1
   '@eslint/js': ^9.39.5
   '@hpe-design/icons-grommet': ^1.3.0
-  '@types/node': ^26.6.6
-  '@types/react': ^19.3.0
+  '@types/node': ^26.6.11
+  '@types/react': ^19.3.3
   '@types/react-dom': ^19.3.0
   '@vitejs/plugin-react': ^6.3.0
   eslint: ^9.39.5
-  eslint-config-prettier: ^10.1.8
+  eslint-config-prettier: ^10.1.9
   eslint-plugin-prettier: ^5.5.7
   eslint-plugin-react: ^7.37.5
   eslint-plugin-react-hooks: ^7.1.1
   eslint-plugin-react-refresh: ^0.5.8
   globals: ^17.14.0
-  grommet: ^2.58.0
+  grommet: ^2.59.0
   grommet-icons: ^4.14.0
-  grommet-theme-hpe: ^8.2.0
-  hpe-design-tokens: ^2.4.0
+  grommet-theme-hpe: ^8.3.1
+  hpe-design-tokens: ^2.5.0
   prettier: ^3.10.1
   prop-types: ^15.8.1
   react: ^19.3.1
   react-dom: ^19.3.1
-  styled-components: ^6.6.0
+  styled-components: ^6.7.0
   typescript: ^5.9.3
-  typescript-eslint: ^8.72.2
-  vite: ^8.3.8
+  typescript-eslint: ^8.74.0
+  vite: ^8.4.0
 catalogs:
   grommet-stable:
     grommet: https://github.com/grommet/grommet/tarball/stable
