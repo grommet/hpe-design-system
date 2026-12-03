@@ -25,10 +25,24 @@ Do not implement Do/Don't previews; the next agent owns those.
    delete a brief because it is difficult.
 2. Verify the actual implementation/API and reuse existing suitable examples
    only when they satisfy the brief. If a required prop or behavior is unknown,
-   return a blocker with the unresolved brief intact.
-3. Create named-export React examples in `examplesDir`. Use descriptive
-   `<ComponentName><Scenario>Example` names, removing articles/punctuation from
-   scenario names; avoid export collisions. Implement realistic data, state,
+   return a blocker with the unresolved brief intact. If an example reads,
+   validates, or submits a component value, verify the `onChange` payload shape
+   in the installed source (for example, Grommet's TimeInput emits 24-hour
+   `HH:MM:SS` regardless of `format`) and exercise the validation path with it.
+   When approved guidance defines a constraint, check representative valid and
+   invalid values through the actual validation and submit path; invalid values
+   must not produce the success outcome. Do not imply that a component enforces
+   a constraint unless its implementation does.
+   Use the approved YAML and matching MDX brief as the content boundary; source
+   evidence cannot add unapproved behavior or guidance. Return additions for
+   YAML approval.
+3. Create named-export React examples in `examplesDir` as `.tsx` files when
+   they contain JSX or `.ts` otherwise. Never create `.js` or `.jsx` files.
+   Use descriptive `<ComponentName><Scenario>Example` names, removing articles/punctuation
+   from scenario names; avoid export collisions. Keep scenario names to short task
+   nouns (for example `MaintenanceWindow` and `ReportDelivery`, not
+   `DefiningMaintenanceWindowBoundaries`). Name the primary `<ComponentName>Example`.
+   Implement realistic data, state,
    interaction outcomes, accessible labels, and required host contexts.
    Keep the single primary minimal: one labeled component and only necessary
    interaction state, not a full task form or gallery.
@@ -36,6 +50,13 @@ Do not implement Do/Don't previews; the next agent owns those.
    and visible outcome specified by its brief. For a form task, render the
    actual form and meaningful submission/result, not just FormField around an
    isolated input. Treat configuration-only demos as variants, not user tasks.
+   For a form task, use `Form` with `value`/`onChange` and `onSubmit`, plus a
+   `type="submit"` button; use `FormField` `validate` when the approved task
+   requires validation. Do not wire a form button with `onClick`. Implement the
+   approved submit outcome in `onSubmit` and show the resulting confirmation/data;
+   never leave a no-op submit handler when the brief describes a result. Match all
+   callback parameters and values to the installed component API and repository coding
+   instructions. Static previews use `defaultValue`, not `value` without `onChange`.
 4. Use existing Grommet/HPE components, theme values, and repository helpers.
    No alternate UI library, new theme wrapper, hardcoded styling, or unsupported
    props. Do not add a `Grommet` provider or `ThemeContext.Extend`.
@@ -55,13 +76,14 @@ Do not implement Do/Don't previews; the next agent owns those.
    example `<div>` placeholders and add matching imports. Preserve unresolved
    and Do/Don't comments.
 8. Add valid `description`/`codeFile` entries for completed approved examples
+   Add valid `description`/`codeFile` entries for completed approved examples
    to canonical YAML; use real repo-relative file paths. Do not use the unsupported
    `path` field or reference future files. Preserve existing valid records.
-   This is mechanical registration, not permission to change approved guidance.
 9. Omit `Example code` URLs until they resolve; a local unmerged file does not
-   exist on the default branch. Run lint on changed JS/TS example files using
-   the docs package's existing ESLint configuration, then run
-   `pnpm validate:knowledge-schema`.
+   exist on the default branch. Before setting one, confirm the file extension
+   used on the target branch. Run lint and the repository Prettier configuration
+   (`.prettierrc.js`) on changed JS/TS files and newly created TS/TSX example files
+   using the docs package's existing ESLint configuration, then run `pnpm validate:knowledge-schema`.
    Run `pnpm validate:docs-creation-page -- <mdxPath> <yamlPath>` after insertion.
 
 ## Outputs

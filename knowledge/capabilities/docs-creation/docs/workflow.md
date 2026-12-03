@@ -17,7 +17,10 @@ Before any repository changes, ask whether the user wants to supply more
 information. Accept RFCs, Figma node links, issue discussions, implementation
 references, excerpts, and design decisions outside the repository. Wait for an
 answer, including an explicit decision to proceed without additional sources.
-Collect promised material before invoking website integration.
+Explicitly ask for available Figma node, and upstream
+Grommet documentation/source links; collect promised material before invoking
+website integration. If a link is unavailable, omit it rather than inventing or
+guessing a URL, and record it as a Follow-up for the user's decision.
 
 Read supplied references using available authorized tools. If a source is
 inaccessible, request an excerpt or access through the orchestrator; do not
@@ -58,11 +61,11 @@ and verification evidence. Do not commit that record or store credentials.
 The stages below are responsibilities, not a requirement to launch one agent
 per stage. Default to one coordinator and three bounded execution phases:
 
-| Phase | Responsibilities, in order | Active-time budget |
-| --- | --- | --- |
-| Evidence and YAML | Website integration, implementation exception check, populate YAML | 8 minutes |
-| Page and examples | MDX, page-contract check, examples, applicable Do/Don't previews, page-contract check | 12 minutes |
-| Review and verification | Coverage/readiness, copy review, affected checks, build and browser checklist | 10 minutes |
+| Phase                   | Responsibilities, in order                                                            | Active-time budget |
+| ----------------------- | ------------------------------------------------------------------------------------- | ------------------ |
+| Evidence and YAML       | Website integration, implementation exception check, populate YAML                    | 8 minutes          |
+| Page and examples       | MDX, page-contract check, examples, applicable Do/Don't previews, page-contract check | 12 minutes         |
+| Review and verification | Coverage/readiness, copy review, affected checks, build and browser checklist         | 10 minutes         |
 
 Use one executor per phase, passing all applicable local specifications and
 allowed write paths. The review executor must be different from the generation
@@ -110,6 +113,10 @@ target rather than claiming guaranteed speedups.
   cases explicitly; unresolved conflicts block approval.
 - Reuse this evidence throughout generation and review. Reopen source research
   only for a changed version, missing evidence, or a specific conflicting claim.
+- Approved YAML is the content contract for the page and its examples. Intake
+  sources validate that contract; they do not authorize extra props, behaviors,
+  constraints, or guidance. Return newly discovered content to YAML population
+  and obtain human approval before using it.
 - At the YAML gate, separate required deliverables from optional examples and
   follow-ups. Require one simple primary, approved contextual tasks, and a
   listing-only preview; add variant/state demos and Do/Don't pairs only when
@@ -137,7 +144,9 @@ executable workflow engine. The orchestrator must inspect artifacts and results.
   when the YAML contains code or example references.
 - Both implementation roles consume **YAML and MDX comments**, plus intake
   sources. They run sequentially to avoid MDX/barrel write conflicts.
-- Coverage/readiness writes the standard TODO file before copy review.
+- Coverage/readiness writes the standard TODO file before copy review. No other
+  role creates or edits `apps/docs/todos/TODO-<pageSlug>.md`; inferred-field
+  notes from YAML work belong in the session record, not a legacy-format TODO.
 - Check the page presentation contract after MDX scaffolding, after example
   insertion, and after copy/repair edits. A successful build alone cannot
   satisfy the contract.
@@ -160,6 +169,9 @@ executable workflow engine. The orchestrator must inspect artifacts and results.
   exports/imports, relevant placeholder replacements, and valid YAML `codeFile`
   references to completed examples. Preview registration is an explicit handoff
   from integration, not permission to redesign site navigation.
+- New React example and preview source files use `.tsx` when they contain JSX
+  and `.ts` otherwise. Do not create `.js` or `.jsx` files; do not rename
+  pre-existing files unless the user approves that scope.
 - **Collaborator:** manual anatomy visual assets. Automation generates the
   anatomy table only; it must not create visual briefs or diagram components.
   Record this manual handoff under Missing visual assets as a Follow-up,
@@ -176,7 +188,9 @@ executable workflow engine. The orchestrator must inspect artifacts and results.
 Never replace existing unrelated files or duplicate canonical YAML. Read and
 integrate user edits. Re-running website integration preserves generated MDX;
 re-running generation on a non-scaffold page requires review of existing edits.
-Do not create `.mdx.bak` or `DEPRECATED-*` files.
+Do not create `.mdx.bak`, `DEPRECATED-*`, or other legacy-style artifacts, even
+when a sibling capability uses them. The changed-file inventory lists only the
+files this capability owns; the orchestrator reviews it before final verification.
 
 ## Page presentation checks
 
@@ -199,6 +213,9 @@ the primary is simple and each use case implements its named host, surrounding
 controls, realistic task, and observable result. A file/export, a gerund heading,
 or a paragraph mentioning a form is not sufficient. Record violations in the
 standard TODO file and route repairs to the responsible agent.
+Verify that newly generated React source files use `.tsx`/`.ts`, component-code
+URLs resolve to the exact file including its extension, and every example claim
+is aligned with the approved YAML and its brief.
 
 ## Change invalidation and recovery
 

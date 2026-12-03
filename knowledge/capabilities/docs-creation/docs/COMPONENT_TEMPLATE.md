@@ -96,20 +96,32 @@ component in the MDX body, even if it is also a valid component demonstration.
 Use `Example` from the existing layouts. Set `componentName` to the actual API
 name and include verified `docs`, `figma`, `grommetSource`, or other supported
 resource props from integration. Omit unknown optional links and report them.
-Do not guess a Figma node or a source path.
+Do not guess a Figma node or a source path. Intake asks for Figma node URL, and
+Grommet docs/source links; each unavailable link is a Follow-up in the TODO file.
+
+Name the primary example `<ComponentName>Example` (for example `ButtonExample`),
+not a playground or demo name. Create JSX examples as `.tsx` and non-JSX
+utilities as `.ts`; never create `.js` or `.jsx` source files. Its `code` URL
+must include the exact file extension.
 
 ## Use cases
 
-Use a gerund task heading, followed by three to five concise sentences describing
+Use a gerund task heading, followed by two to four concise sentences describing
 the user goal, host context, realistic data, and interaction/outcome. Elaborate
-only supported guidance; do not invent facts to reach a sentence count.
+only supported guidance; do not invent workflow steps (for example, what the
+user does after saving) or facts to reach a sentence count.
 Follow each use case with an example brief. Put counter-indications in
 Do/Don't guidance or an appropriate explicit alternative, not in task prose.
 
 Every use case demonstrates a user task in its actual surrounding UI, not just
 API configuration. For example, "Scheduling maintenance" can show a form with a
 maintenance title, date/time field, submit action, and a visible confirmation.
-Use scenarios supported by the component; do not imply extra component features.
+Use scenarios supported by the component; do not imply extra component
+features. Source evidence may validate approved YAML or reveal gaps. Do not add
+newly discovered claims to the page unless they are added to the YAML and approved.
+A heading that names a feature the API lacks (for example, "business hours" for
+TimeInput, which has no such constraint) is a Blocker; rename it to the user task
+it supports (for example, "Constraining selection to a fixed range").
 Locale, hour format, and inline display are configurations for Variants, not
 standalone use cases unless embedded in a distinct supported task.
 
@@ -129,7 +141,11 @@ Label | Region | Purpose | Required | Notes
 ```
 
 Map `availability` to readable Required/Optional text without losing conditions.
-Use meaningful numbered labels and do not invent component parts.
+Use meaningful numbered labels and do not invent component parts. Derive parts
+from the rendered component, including interactive triggers, popups, and option
+parts (for example, a drop button and its time options), not only from the input
+labels. List any part not verified in the rendered component as a Follow-up.
+Leave no TODO comment for the visual in the page.
 Do not create, import, or render anatomy diagrams, annotated components, images,
 SVGs, or anatomy `Example` blocks. A collaborator creates visuals manually.
 Do not write a hidden coded-example brief for that work. Record a manual
@@ -182,14 +198,18 @@ extra per-pair subheadings. Use the actual `bestPractice` object API:
 
 The comments above abbreviate the brief format for illustration. Generated MDX
 must expand all seven fields for **each** child. Messages, YAML pairs, and briefs
-must agree. Use `reason` for concise rationale where supplied. Never manufacture
+must agree. Copy each approved YAML pair's text into its `bestPractice` message
+verbatim; do not reword it. Each Good preview must itself satisfy its message
+(the convention, values, and format it describes). Use `reason` for concise rationale where supplied. Never manufacture
 an opposing pattern just to produce a pair.
 
 ## Behaviors, states, and content
 
 Render only supported entries from `interactiveStates`, `applicationStates`,
-`dataStates`, `realEstate`, and `animation`. Organize applicable content under
-sentence-case subsections. Add briefs for demonstrations that are still needed.
+`dataStates`, `realEstate`, and `animation`. State a default or behavior only
+when the YAML or a cited source line supports it; check the component's default
+before describing it. Organize applicable content under sentence-case subsections.
+Add briefs for demonstrations that are still needed.
 Render `contentGuidelines` as concise bullets for labels, messages, and other
 text inside the component.
 
