@@ -1,0 +1,65 @@
+import {
+  NestingTonesBuilderExample,
+  NestingTonesExample,
+  NestingTonesRulesExample,
+  NestingTonesSceneExample,
+} from '../../examples';
+import { Example } from '../../layouts';
+
+Preview page for the Nesting tones options. Not part of the site: delete it before merging.
+
+## Current
+
+Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
+
+<div style={{ maxWidth: 770 }}>
+
+<Example width="100%">
+	<NestingTonesExample />
+</Example>
+
+</div>
+
+_The tones alternate in the same way on the page and on a floating layer._
+
+## Option A. Rules
+
+Each container takes the tone that is not the one it sits on. On a page or a floating layer, the first container takes `background.surface.tone.1`.
+
+<div style={{ maxWidth: 770 }}>
+
+<Example width="100%" plain>
+	<NestingTonesRulesExample />
+</Example>
+
+</div>
+
+_A container that should match what is behind it takes no surface._
+
+## Option B. Build it
+
+Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
+
+<div style={{ maxWidth: 770 }}>
+
+<Example width="100%" plain>
+	<NestingTonesBuilderExample />
+</Example>
+
+</div>
+
+_Add a container inside any surface. It takes whichever tone is not the one it sits on, wherever it is in the layout._
+
+## Option C. In context
+
+Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
+
+<div style={{ maxWidth: 770 }}>
+
+<Example width="100%" plain>
+	<NestingTonesSceneExample />
+</Example>
+
+</div>
+
+_The page and a floating layer each start at `background.surface.tone.1`. Content that sits directly on a surface takes no surface of its own._
