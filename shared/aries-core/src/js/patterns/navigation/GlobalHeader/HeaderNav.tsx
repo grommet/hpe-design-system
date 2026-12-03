@@ -4,7 +4,7 @@ import { useContext, useState } from 'react';
 import type { ComponentType, PropsWithChildren, ReactNode } from 'react';
 import { Box, DropButton, Nav, ResponsiveContext, Text } from 'grommet';
 import type { TextProps } from 'grommet';
-import { TextEmphasis as UntypedTextEmphasis } from '../../../components/typography/TextEmphasis';
+import { TextEmphasis as UntypedTextEmphasis } from '../../../components/TextEmphasis';
 import { useHeaderUser } from './UserContext';
 import { UserAvatar } from './UserAvatar';
 

@@ -6,7 +6,7 @@ import {
   SelectGroupLabel,
   SelectOptionThemeScope,
   focusFirstSelectableOption,
-} from '../../js/components/core/Select';
+} from '../../js/components/Select';
 import { allOptions, buildGroupedOptions } from './shared';
 
 const GroupedOptionsExample = () => {

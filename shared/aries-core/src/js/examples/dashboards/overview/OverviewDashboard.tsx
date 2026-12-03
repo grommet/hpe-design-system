@@ -7,7 +7,6 @@ import {
   Button,
   Grid,
   Main,
-  Nav,
   Page,
   PageContent,
   PageHeader,
@@ -20,21 +19,21 @@ import {
   Configure,
   Console,
   Cube,
-  Sidebar,
   Storage,
   VirtualStorage,
 } from '@hpe-design/icons-grommet';
+import { NavigationMenu } from '../../../components/NavigationMenu';
 import { UserContext } from '../../../patterns/navigation/GlobalHeader';
 import type { User } from '../../../patterns/navigation/GlobalHeader';
 import { OverviewHeader } from './GlobalHeader/OverviewHeader';
 import { defaultUser } from './user';
 import {
   AppContainer,
-} from '../../../components/layouts/AppContainer/AppContainer';
+} from '../../../components/AppContainer/AppContainer';
 import { DiscoverServices } from './DiscoverServices';
 import { HealthOverview } from './health/HealthOverview';
 import { WeekAtAGlance } from './WeekAtAGlance';
-import { pageBackground, surfaceBackground } from './data';
+import { pageBackground } from './data';
 
 const navigation = [
   { label: 'Workloads', icon: <Cube /> },
@@ -70,32 +69,6 @@ const shell: {
   },
 };
 
-// Collapsed, icon-only primary navigation rail.
-function SideNav({ ...rest }: ComponentProps<typeof Box>) {
-  return (
-    <Box pad="xsmall" flex={false} {...rest}>
-      <Nav
-        a11yTitle="Primary"
-        align="center"
-        background={surfaceBackground}
-        fill="vertical"
-        gap="4xsmall"
-        pad={{ vertical: '3xsmall' }}
-        round="large"
-        width="5xsmall"
-      >
-        <Button
-          icon={<Sidebar />}
-          a11yTitle="Expand navigation"
-          tip="Expand navigation"
-        />
-        {navigation.map(({ icon, label }) => (
-          <Button key={label} icon={icon} a11yTitle={label} tip={label} />
-        ))}
-      </Nav>
-    </Box>
-  );
-}
 export const OverviewDashboard = () => {
   const size = useContext(ResponsiveContext);
   const [user, setUser] = useState<User | undefined>(defaultUser);
@@ -113,7 +86,17 @@ export const OverviewDashboard = () => {
           <Box gridArea="header">
             <OverviewHeader />
           </Box>
-          {showNav && <SideNav gridArea="nav" />}
+          {showNav && (
+            <Box gridArea="nav" pad="xsmall" flex={false}>
+              <NavigationMenu
+                items={navigation}
+                background="background-front"
+                fill="vertical"
+                open={false}
+                round="large"
+              />
+            </Box>
+          )}
           <Main gridArea="main">
             <Page pad={{ bottom: '3xlarge' }}>
               {/* PageHeader pads medium below; with the medium gap = 48px. */}

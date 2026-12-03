@@ -5,7 +5,8 @@
 New React components and examples use TypeScript (`.tsx`); data, context, and
 barrel modules without JSX use `.ts`. Do not keep JavaScript duplicates.
 
-- `components/`: focused building blocks intended for use across pages.
+- `components/`: focused building blocks intended for use across pages, in
+  a flat directory of component folders rather than category subdirectories.
   `MetricValue` and `ServiceCard` have caller-supplied values/content;
   `status/` groups the status count, icon, and shared status mapping.
 - `patterns/cards/`: related reusable card compositions, including `ChartCard`,
@@ -16,14 +17,14 @@ barrel modules without JSX use `.ts`. Do not keep JavaScript duplicates.
   labels, user data, menu content, and actions.
 - `examples/dashboards/overview/`: the complete dashboard use case, including
   its sample data, health scenario, and application layout.
-- `components/layouts/AppContainer/`: the shared layout wrapper.
+- `components/AppContainer/`: the shared layout wrapper.
 
 The top-level directories communicate reuse intent: components are focused
 building blocks, patterns are bring-your-own-content compositions, and
-examples include use-case content. Patterns use intuitive concept groups such
-as `cards/`, with related files kept flat within each group. The existing `core/`,
-`helpers/`, `layouts/`, and `typography/` categories remain; `AppContainer`
-joins the intuitive `layouts/` category.
+examples include use-case content. Component folders contain their own
+implementation and supporting files; documentation and Storybook can group
+components independently of their source paths. Patterns use intuitive concept
+groups such as `cards/`, with related files kept flat within each group.
 
 ## Examples and data
 

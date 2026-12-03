@@ -4,7 +4,7 @@ import type { ComponentProps, ComponentType } from 'react';
 import { Box, Text } from 'grommet';
 import {
   TextEmphasis as JavaScriptTextEmphasis,
-} from '../typography/TextEmphasis';
+} from '../TextEmphasis';
 import { STATUS } from './statusConfig';
 import type { DashboardStatus } from './statusConfig';
 import { StatusIcon } from './StatusIcon';
