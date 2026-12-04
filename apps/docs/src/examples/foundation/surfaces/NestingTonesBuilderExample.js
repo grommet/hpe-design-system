@@ -14,9 +14,6 @@ const INITIAL = [
   { id: 1, parent: null },
   { id: 2, parent: 1 },
   { id: 3, parent: 2 },
-  { id: 4, parent: 3 },
-  { id: 5, parent: 2 },
-  { id: 6, parent: 1 },
 ];
 
 const ROUNDS = ['xlarge', 'large', 'medium', 'small', 'small', 'small'];
