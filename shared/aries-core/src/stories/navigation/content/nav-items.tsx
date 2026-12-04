@@ -8,7 +8,7 @@ import {
   ShieldSecurity,
   AIGen,
 } from '@hpe-design/icons-grommet';
-import { type NavItemType } from '../../../js/components';
+import { type NavItemType } from '../../../js/patterns';
 
 export const navItems: NavItemType[] = [
   {

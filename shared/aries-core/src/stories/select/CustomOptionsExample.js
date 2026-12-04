@@ -6,7 +6,7 @@ import { Box, Select } from 'grommet';
 import {
   SelectOptionLabel,
   SelectValueLabel,
-} from '../../js/components/Select';
+} from '../../js/patterns/Select';
 import { allOptions } from './shared';
 
 const CustomOptionsExample = () => {

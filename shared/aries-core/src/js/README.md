@@ -2,20 +2,49 @@
 
 Organize code by its intended reuse:
 
-- `components/` contains focused reusable building blocks. Keep component
-  folders flat, with each component's implementation, tests, and supporting
-  files together. Closely related component families may share a folder.
-- `patterns/<domain>/<pattern>/` is the intended location for reusable
-  compositions that solve a broader design or interaction need. Their APIs
-  accept caller-provided content and data.
-- `examples/<domain>/<use-case>/` is the intended location for use-case
-  demonstrations, including their sample content and data. Examples may use
-  components and patterns but are not themselves reusable library components.
-- `../stories/` contains Storybook stories showcasing components, patterns,
-  and examples. Storybook titles and documentation may group content for
-  browsing independently of its source directory.
+- **Components** are focused reusable building blocks. Grommet provides the
+  HPE Design System-supported components; Aries Core does not currently have a
+  separate `components/` directory.
+- `patterns/` contains reusable compositions that solve broader design or
+  interaction needs. Patterns provide reference implementations for components
+  that do not yet exist in the HPE Design System and incubate ideas whose
+  utility and design may lead to officially supported components.
+- `examples/<domain>/<use-case>/` is the intended location for demonstrations
+  with sample content and data. An example can show a component or pattern in
+  a specific scenario, or how to implement a product feature with available
+  HPE Design System components.
+- `../stories/` showcases Grommet components, patterns, and examples. Storybook
+  titles and documentation may group content independently of its source
+  directory.
 
-The `patterns/` and `examples/` directories are created as needed; existing
-stories and their supporting examples do not need to be moved as part of this
-organization change. Export reusable APIs through the library entry point;
-keep use-case examples out of the public library API.
+## Categorization
+
+Use the following criteria when evaluating where code belongs:
+
+- **Components**
+  - Is it importable from `grommet`?
+  - Does it have an accompanying theme object customized in
+    `grommet-theme-hpe`?
+- **Patterns**
+  - Is it reusable?
+  - Does it have broad utility across multiple use cases?
+  - Does it have a proposed API that allows configuration, including
+    caller-provided content and data?
+  - Is it free of hardcoded values that cannot be configured?
+  - Is it composed from Grommet component primitives?
+- **Examples**
+  - Does it demonstrate a component or pattern applied to a particular use
+    case or scenario?
+  - Does it show how to implement a product feature using available HPE Design
+    System components?
+
+Existing Aries Core items are placed in `patterns/` for now; this placement
+does not mean every item meets these criteria. Naming and further organization,
+including potential domain grouping, can be refined later. Document uncertain
+cases in a nearby README, evaluating each criterion and explaining any
+uncertainty or ambiguity.
+
+Create `examples/` as needed; existing stories and their supporting examples
+do not need to move as part of this change. Preserve reusable exports through
+the library entry point, but keep use-case examples out of it. An export alone
+does not imply an officially supported design-system API.
