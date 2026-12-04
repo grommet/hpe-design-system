@@ -5,7 +5,7 @@
         "base": {
           "DEFAULT": {
             "REST": {
-              "$description": "Root surface for the page, app background or canvas. Content and containers sit on it. A container placed on it takes background-surface-tone-1. Keywords: page, canvas, root",
+              "$description": "Root surface for the page, app background or canvas. Content and containers sit on it. A container placed on it takes `background-surface-tone-1`. Keywords: page, canvas, root",
               "$extensions": {
                 "com.figma": {
                   "codeSyntax": {},
