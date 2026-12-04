@@ -51,7 +51,9 @@ structures aligned. For semantic colors that are not supported in a prior
 version, set `$value` to `{color.transparent}`. Do not use `undefined` (which
 is not valid JSON) or `null` for color values.
 
-Keep the description, scopes, code syntax and
+Versioned files retain prior values for Figma modes, not historical metadata.
+When updating default metadata, apply the same changes to the corresponding
+versioned files. Keep the description, scopes, code syntax and
 `com.figma.hiddenFromPublishing` identical in every mode file of a collection,
 including the prior-version files. Figma stores them once per variable, not
 per mode, so files that disagree are rewritten on every sync and the last file
