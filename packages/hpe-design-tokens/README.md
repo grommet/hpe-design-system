@@ -36,6 +36,21 @@ npm i hpe-design-tokens
 
 For usage instructions, see [HPE Design System design tokens documentation](https://design-system.hpe.design/design-tokens).
 
+## Token versions and Figma modes
+
+The `v0` and `v1` token JSON files preserve prior-version values for
+Figma consumption. They provide Figma variable modes so designers can choose
+the desired version while the default token values evolve. These files are not
+the version-selection mechanism for npm consumers: other consumers select an
+appropriate published `hpe-design-tokens` version from the npm registry.
+
+Versioned JSON files preserve prior values, not historical variable metadata.
+Figma stores metadata once per variable, shared across its modes, rather than
+separately for each mode. When metadata changes in the default JSON, apply the
+same changes to the corresponding versioned files. See
+[Token Version Parity](CONTRIBUTING.md#token-version-parity) for the required
+fields and handling of tokens absent from earlier versions.
+
 ## Quick Start (Maintainers)
 
 From repository root:
