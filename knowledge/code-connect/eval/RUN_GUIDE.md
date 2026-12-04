@@ -34,11 +34,56 @@ All commands below run from the condition worktree root unless stated otherwise.
 
 ## Provide condition-specific context
 
-| Condition | Client setup and verification |
+Figma MCP availability is set per chat, and each condition runs in its own worktree and new chat. Never toggle MCP on or off within a chat, and never reuse a chat to switch conditions. If you need to correct a setting, discard that chat and start a new attempt. Complete the checklist for the condition before sending the shared prompt, and save the evidence it calls for.
+
+### `screenshot`
+
+1. Start a new chat in the `screenshot` worktree with `claude-sonnet-5.5` selected.
+2. Make Figma MCP unavailable for this chat using your client's MCP or tool controls. A message asking the agent not to call MCP is not proof that the tools were unavailable.
+3. Verify before generating: the chat's available tools list includes no Figma tools (for example, no `get_design_context`). Save that tool list or a screenshot of the configuration.
+4. Attach only the reference image as design input. Do not supply the Figma URL.
+5. Send the shared prompt unchanged.
+6. After generation, confirm the tool-call history contains no Figma tool calls.
+
+### `mcp-no-cc`
+
+1. Make Figma MCP available for this chat. If a previous chat disabled it, re-enable it before starting this new chat.
+2. Verify before generating: `get_design_context` appears in the chat's available tools and Figma is authenticated. Save the tool list or configuration.
+3. Attach the reference image and supply the mapped target URL.
+4. In a separate setup message, instruct the agent to request `get_design_context` for target `2133:695` with `disableCodeConnect: true`.
+5. Send the shared prompt unchanged.
+6. After generation, verify that exact argument in the successful tool call, and inspect the actual response for the absence of a connected snippet.
+
+### `mcp-cc`
+
+1. Make Figma MCP available for this chat with access to the published repository mappings.
+2. Verify before generating: `get_design_context` appears in the chat's available tools and Figma is authenticated. Save the tool list or configuration.
+3. Attach the reference image and supply the mapped target URL.
+4. In a separate setup message, instruct the agent to request `get_design_context` for the same target with Code Connect enabled (`disableCodeConnect: false`, or omitted when enabled by default).
+5. Send the shared prompt unchanged.
+6. After generation, verify that the successful response actually contains the connected Button snippet.
+
+### Troubleshooting condition setup
+
+| Symptom | Action |
 | --- | --- |
-| `screenshot` | Disable Figma MCP in the chat's tool picker before generation. Attach only the reference image as design input. Save the tool configuration and confirm no Figma tools were called. A message asking the agent not to call MCP is not proof that the tools were unavailable. |
-| `mcp-no-cc` | Enable Figma MCP. In a separate setup message, instruct the agent to request `get_design_context` for target `2133:695` with `disableCodeConnect: true`. Verify that exact argument in the successful tool call and inspect the actual response for absence of a connected snippet. |
-| `mcp-cc` | Enable Figma MCP with access to the published repository mappings. In a separate setup message, instruct the agent to request `get_design_context` for the same target with Code Connect enabled (`disableCodeConnect: false`, or omitted when enabled by default). Verify that the successful response actually contains the connected Button snippet. |
+| Figma tools still appear in the `screenshot` chat | Do not proceed. Disable Figma MCP, start a new chat, and re-check the tool list. If the client cannot remove the tools, record the attempt as blocked. |
+| Figma tools are missing in an MCP chat | Re-enable Figma MCP, then start a new chat; tool availability is read when a chat starts. Confirm the tools are listed before sending anything. |
+| Figma prompts for authentication or returns an access error | Authenticate with Figma and confirm access to the target file, then start a new attempt. Preserve the error as a failed attempt; do not score it. |
+| `mcp-cc` response lacks the connected Button snippet | Do not supply the mapping manually. Record the attempt as blocked and check that the mappings are published and available to the client. |
+| `mcp-no-cc` response contains a connected Button snippet | The condition is invalid. Discard the attempt and rerun with `disableCodeConnect: true`. |
+
+### Condition sequence for a Button smoke batch
+
+Run the conditions in any order, each in its own worktree and new chat, completing the per-condition checklist above:
+
+| Step | Worktree | Figma MCP | `get_design_context` | Check before moving on |
+| --- | --- | --- | --- | --- |
+| 1. `screenshot` | `../hpe-eval-screenshot` | Unavailable | Not called | No Figma tools listed or called. |
+| 2. `mcp-no-cc` | `../hpe-eval-mcp-no-cc` | Available | `disableCodeConnect: true` | Argument verified; no connected snippet in the response. |
+| 3. `mcp-cc` | `../hpe-eval-mcp-cc` | Available | Code Connect enabled | Connected Button snippet present in the response. |
+
+Do not start the next condition until you have saved the current condition's tool configuration and context export. After step 1, remember to re-enable Figma MCP for the MCP conditions.
 
 Tool names may have client-specific prefixes. If the client cannot enforce the requested setting, the model is unavailable, or the MCP response is missing or erroneous, stop and record the attempt as blocked. Do not silently substitute another tool or condition. Do not publish or change mappings during the batch.
 
