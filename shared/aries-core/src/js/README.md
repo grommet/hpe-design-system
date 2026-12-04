@@ -13,9 +13,9 @@ Organize code by its intended reuse:
   with sample content and data. An example can show a component or pattern in
   a specific scenario, or how to implement a product feature with available
   HPE Design System components.
-- `../stories/` showcases Grommet components, patterns, and examples. Storybook
-  titles and documentation may group content independently of its source
-  directory.
+- `../stories/` contains Storybook stories showcasing components (imported from
+  `grommet`), patterns, and examples. Storybook titles and documentation may
+  group content independently of its source directory.
 
 ## Categorization
 
