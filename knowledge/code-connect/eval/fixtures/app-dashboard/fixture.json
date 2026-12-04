@@ -16,6 +16,7 @@
   "colorProps": [
     "background",
     "backgroundColor",
+    "border",
     "borderColor",
     "color",
     "fill",
@@ -25,6 +26,7 @@
   ],
   "pixelValueProps": [
     "basis",
+    "border",
     "gap",
     "height",
     "maxHeight",

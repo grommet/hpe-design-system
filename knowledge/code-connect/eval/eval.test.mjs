@@ -71,6 +71,46 @@ test('reports coverage, import, and hygiene failures', async () => {
   });
 });
 
+test('checks hard-coded values nested in the border prop', () => {
+  [appDashboardFixture, buttonSmokeFixture].forEach(target => {
+    const source = `import { Box } from 'grommet';
+      export default () => <Box border={{ color: '#ffffff', size: '2px' }} />;`;
+    const { hygiene } = scoreSource(source, target);
+    assert.equal(hygiene.clean, false);
+    assert.deepEqual(hygiene.counts, {
+      'hard-coded-color': 1,
+      'pixel-value': 1,
+    });
+  });
+
+  const tokenSource = `import { Box } from 'grommet';
+    export default () => <Box border={{ color: 'border', side: 'bottom' }} />;`;
+  assert.equal(
+    scoreSource(tokenSource, appDashboardFixture).hygiene.clean,
+    true,
+  );
+});
+
+test('flags mapped components rendered inside iteration callbacks', () => {
+  const source = `import { Button } from 'grommet';
+    export default () => (
+      <>
+        <Button label="Save" />
+        {['a', 'b', 'c'].map(label => <Button key={label} label={label} />)}
+      </>
+    );`;
+  const { coverage } = scoreSource(source, buttonSmokeFixture);
+  assert.equal(coverage.components.Button.actual, 2);
+  assert.deepEqual(coverage.loopRendered, [{ component: 'Button', line: 5 }]);
+
+  const flat = scoreSource(
+    `import { Button } from 'grommet';
+      export default () => <Button label="Save" />;`,
+    buttonSmokeFixture,
+  );
+  assert.deepEqual(flat.coverage.loopRendered, []);
+});
+
 test('ignores ordinary text and unconfigured props', () => {
   const source =
     'export default () => <div title="24px #fff rgb(0,0,0)" ' +

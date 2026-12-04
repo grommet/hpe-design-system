@@ -29,6 +29,7 @@ const OPTIONS = new Set([
   'run-number',
   'source',
 ]);
+const LOOP_METHODS = new Set(['map', 'flatMap', 'forEach']);
 const COLOR_PATTERN =
   /#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})\b|\brgba?\(\s*[^)]*\)/gi;
 const PIXEL_PATTERN = /\b\d+(?:\.\d+)?px\b/gi;
@@ -91,6 +92,7 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
   const importedPackages = new Set();
   const disallowedPackages = new Set();
   const findings = [];
+  const loopRendered = [];
   const actualInstances = Object.fromEntries(
     [...expectedNames].map(name => [name, 0]),
   );
@@ -102,7 +104,7 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
     findings.push({ kind, line: line + 1, element, prop, value });
   };
 
-  const visit = node => {
+  const visit = (node, inLoop = false) => {
     if (
       ts.isImportDeclaration(node) &&
       ts.isStringLiteral(node.moduleSpecifier)
@@ -135,7 +137,15 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
     if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
       const element = jsxElementName(node.tagName);
       const component = element && componentBindings.get(element);
-      if (component) actualInstances[component] += 1;
+      if (component) {
+        actualInstances[component] += 1;
+        if (inLoop) {
+          const { line } = sourceFile.getLineAndCharacterOfPosition(
+            node.getStart(sourceFile),
+          );
+          loopRendered.push({ component, line: line + 1 });
+        }
+      }
 
       node.attributes.properties
         .filter(ts.isJsxAttribute)
@@ -167,7 +177,15 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
         });
     }
 
-    ts.forEachChild(node, visit);
+    // Callbacks passed to iteration methods can render an element many times,
+    // but the AST contains it once.
+    const isLoopCall =
+      ts.isCallExpression(node) &&
+      ts.isPropertyAccessExpression(node.expression) &&
+      LOOP_METHODS.has(node.expression.name.text);
+    ts.forEachChild(node, child =>
+      visit(child, inLoop || (isLoopCall && node.arguments.includes(child))),
+    );
   };
   visit(sourceFile);
 
@@ -198,6 +216,7 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
       percent: expectedTotal
         ? Number(((coveredTotal / expectedTotal) * 100).toFixed(2))
         : 100,
+      loopRendered,
       scope: [
         'AST-level component presence only;',
         'mapping semantics and visible intent require review.',
