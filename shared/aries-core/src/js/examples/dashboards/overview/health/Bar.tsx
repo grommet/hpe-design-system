@@ -3,10 +3,10 @@
 import { useContext } from 'react';
 import type { ComponentProps, ComponentType } from 'react';
 import { Box, Meter, ThemeContext } from 'grommet';
-import { STATUS } from '../../../../components/status';
+import { STATUS } from '../../../../patterns/status';
 import type {
   DashboardStatus,
-} from '../../../../components/status';
+} from '../../../../patterns/status';
 
 type BarTheme = {
   text: { medium: { height: string } };

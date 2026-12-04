@@ -7,7 +7,7 @@ import type { TextProps, ThemeType } from 'grommet';
 import { Help, Home } from '@hpe-design/icons-grommet';
 import { Aruba } from 'grommet-icons';
 import { ThemeContext } from 'styled-components';
-import { TextEmphasis as UntypedTextEmphasis } from '../../../../components/TextEmphasis';
+import { TextEmphasis as UntypedTextEmphasis } from '../../../../patterns/TextEmphasis';
 import {
   GlobalHeader,
   GlobalHeaderIdentity,

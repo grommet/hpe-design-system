@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import React, { useEffect, useState } from 'react';
 import { Box, Select } from 'grommet';
-import { SelectLoadingPlaceholder } from '../../js/components/Select';
+import { SelectLoadingPlaceholder } from '../../js/patterns/Select';
 import { fetchOptions } from './shared';
 
 const LoadingExample = () => {

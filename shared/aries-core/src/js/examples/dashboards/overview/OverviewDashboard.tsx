@@ -22,14 +22,14 @@ import {
   Storage,
   VirtualStorage,
 } from '@hpe-design/icons-grommet';
-import { NavigationMenu } from '../../../components/NavigationMenu';
+import { NavigationMenu } from '../../../patterns/NavigationMenu';
 import { UserContext } from '../../../patterns/navigation/GlobalHeader';
 import type { User } from '../../../patterns/navigation/GlobalHeader';
 import { OverviewHeader } from './GlobalHeader/OverviewHeader';
 import { defaultUser } from './user';
 import {
   AppContainer,
-} from '../../../components/AppContainer/AppContainer';
+} from '../../../patterns/AppContainer/AppContainer';
 import { DiscoverServices } from './DiscoverServices';
 import { HealthOverview } from './health/HealthOverview';
 import { WeekAtAGlance } from './WeekAtAGlance';

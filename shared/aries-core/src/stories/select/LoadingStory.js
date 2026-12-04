@@ -4,7 +4,7 @@ import React from 'react';
 import { LoadingExample } from './LoadingExample';
 import LoadingExampleSource from './LoadingExample.js?raw';
 import SharedSource from './shared.js?raw';
-import SelectLoadingPlaceholderSource from '../../js/components/Select/components/SelectLoadingPlaceholder.js?raw';
+import SelectLoadingPlaceholderSource from '../../js/patterns/Select/components/SelectLoadingPlaceholder.js?raw';
 
 const LoadingDocsSource = `${LoadingExampleSource}\n\n// SelectLoadingPlaceholder.js\n${SelectLoadingPlaceholderSource}\n\n// shared.js\n${SharedSource}`;
 

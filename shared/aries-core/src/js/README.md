@@ -1,63 +1,68 @@
 # Aries Core source organization
 
-## Reusable components
+Organize code by its intended reuse:
 
-New React components and examples use TypeScript (`.tsx`); data, context, and
-barrel modules without JSX use `.ts`. Do not keep JavaScript duplicates.
+- **Components** are focused reusable building blocks. Grommet provides the
+  HPE Design System-supported components; Aries Core does not currently have a
+  separate `components/` directory.
+- `patterns/<domain>/<pattern>/` is the intended location for reusable
+  compositions that solve a broader design or interaction need. Their APIs
+  accept caller-provided content and data. Patterns provide reference
+  implementations for components that do not yet exist in the HPE Design
+  System, and serve as an incubator for evaluating patterns that may graduate
+  to become officially supported HPE Design System components.
+- `examples/<domain>/<use-case>/` is the intended location for demonstrations
+  with sample content and data. An example can show a component or pattern in
+  a specific scenario, or how to implement a product feature with available
+  HPE Design System components.
+- `../stories/` contains Storybook stories showcasing components (imported from
+  `grommet`), patterns, and examples. Storybook titles and documentation may
+  group content independently of its source directory.
 
-- `components/`: focused building blocks intended for use across pages, in
-  a flat directory of component folders rather than category subdirectories.
-  `MetricValue` and `ServiceCard` have caller-supplied values/content;
-  `status/` groups the status count, icon, and shared status mapping.
-- `patterns/cards/`: related reusable card compositions, including `ChartCard`,
-  `ChartCardHeader`, `MetricCard`, and the responsive `MetricCards` group.
-  Callers provide their titles, content, and optional actions/footer.
-- `patterns/navigation/GlobalHeader/`: shared header, identity, user
-  navigation, avatar, context, and menu-layer behavior. Callers supply identity,
-  labels, user data, menu content, and actions.
-- `examples/dashboards/overview/`: the complete dashboard use case, including
-  its sample data, health scenario, and application layout.
-- `components/AppContainer/`: the shared layout wrapper.
+## Categorization
 
-The top-level directories communicate reuse intent: components are focused
-building blocks, patterns are bring-your-own-content compositions, and
-examples include use-case content. Component folders contain their own
-implementation and supporting files; documentation and Storybook can group
-components independently of their source paths. Patterns use intuitive concept
-groups such as `cards/`, with related files kept flat within each group.
+Use the following criteria when evaluating where code belongs:
 
-## Examples and data
+- **Components**
+  - Is it importable from `grommet`?
+  - Does it have an accompanying theme object customized in
+    `grommet-theme-hpe`?
+- **Patterns**
+  - Is it reusable?
+  - Does it have broad utility across multiple use cases?
+  - Does it have a proposed API that allows configuration, including
+    caller-provided content and data?
+  - Is it free of hardcoded values that cannot be configured?
+  - Is it composed from Grommet component primitives?
+- **Examples**
+  - Does it demonstrate a component or pattern applied to a particular use
+    case or scenario?
+  - Does it show how to implement a product feature using available HPE Design
+    System components?
 
-- `examples/dashboards/overview/`: the overview dashboard composition, its
-  sections, health presentation helpers, and dashboard-specific sample data.
-  The default user fixture and `GlobalHeader/OverviewHeader.tsx` are local to
-  this example. The example supplies the shared header pattern with its HPE
-  logo, service name, account details, navigation, and sign-out behavior;
-  the shared pattern contains the user context and menu presentation.
+Existing Aries Core items are placed in `patterns/` for now; this placement
+does not mean every item meets these criteria. Naming and organization into
+domains can be refined later. Document uncertain cases in a nearby README,
+evaluating each criterion and explaining any uncertainty or ambiguity.
 
-For the shared header, wrap `HeaderNav` in `UserContext.Provider` with a
-caller-owned `user` and `setUser`. Supply `userMenuLabel`, optional desktop
-`actions`, and `userActions` to `HeaderNav`. Supply localized open and close
-labels and optional `header`, `navigation`, and `footer` content to
-`MenuLayer`. See `examples/dashboards/overview/GlobalHeader/OverviewHeader.tsx`
-for a composition using these controls.
+Create `examples/` as needed; existing stories and their supporting examples
+do not need to move as part of this change. Preserve reusable exports through
+the library entry point, but keep use-case examples out of it. An export alone
+does not imply an officially supported design-system API.
 
-Examples import components and patterns directly to avoid pulling in unrelated
-code through broad indexes. They are not exported by the library entry point.
-The Babel build compiles them under `dist/examples`, while the library webpack
-entry does not include them. Reusable components and patterns are exported
-through their respective indexes.
+## Overview dashboard
 
-## Stories
+The overview dashboard and its sample data live in
+`examples/dashboards/overview/`. Its story lives in `../stories/examples/`.
+The example imports reusable patterns directly and is not exported from the
+library entry point.
 
-Keep story definitions in `../stories`; organize their Storybook titles by the
-thing they showcase. The overview use-case story is under `Examples`, separate
-from the existing dashboard-layout stories under `Patterns`. New example
-implementations and fixtures belong here under `src/js`, not alongside the
-stories. Older stories and their existing support files are outside this
-migration.
+The shared card compositions live in `patterns/cards/`, and the global header
+building blocks live in `patterns/navigation/GlobalHeader/`. Dashboard
+building blocks such as `AppContainer`, `MetricValue`, `ServiceCard`, and the
+status helpers are also under `patterns/`; their placement can be refined
+alongside the other existing items.
 
-The copies originally taken from docs are independent of the docs templates.
-This organization introduces no dependency on `apps/docs`. The overview's
-surface placeholders and current theme behavior are unchanged; its colors
-remain centralized in `examples/dashboards/overview/data.ts`.
+The example's `GlobalHeader/OverviewHeader.tsx` supplies the header pattern
+with its identity, user data, navigation, and actions. Its example-specific
+fixtures and health presentation remain alongside the dashboard.

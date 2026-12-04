@@ -3,8 +3,8 @@
 import type { ComponentProps, ComponentType } from 'react';
 import { Box, List, Tag, Text } from 'grommet';
 import { ChartCard } from '../../../patterns/cards';
-import { MetricValue } from '../../../components/MetricValue';
-import type { SlaStatus } from '../../../components/status';
+import { MetricValue } from '../../../patterns/MetricValue';
+import type { SlaStatus } from '../../../patterns/status';
 import { slaStats, surfaceBackground, type SlaStat } from './data';
 
 const TypedChartCard = ChartCard as ComponentType<

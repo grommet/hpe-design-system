@@ -4,7 +4,7 @@ import type { ComponentProps, ComponentType } from 'react';
 import { Box, Button, Text } from 'grommet';
 import { LinkNext } from '@hpe-design/icons-grommet';
 import { ChartCard } from '../../../patterns/cards';
-import { StatusCount } from '../../../components/status';
+import { StatusCount } from '../../../patterns/status';
 import { attentionItems, surfaceBackground } from './data';
 import { formatCount } from './utils';
 

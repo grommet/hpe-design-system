@@ -3,7 +3,7 @@
 import type {
   AttentionStatus,
   SlaStatus,
-} from '../../../components/status';
+} from '../../../patterns/status';
 
 // Use the current theme's surfaces for light and dark mode until the
 // background.surface.* tokens are available.

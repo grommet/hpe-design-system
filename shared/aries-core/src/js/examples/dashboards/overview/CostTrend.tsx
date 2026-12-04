@@ -5,7 +5,7 @@ import type { ComponentProps, ComponentType } from 'react';
 import { Box, Chart, Stack, Text, ThemeContext } from 'grommet';
 import styled from 'styled-components';
 import { ChartCard } from '../../../patterns/cards';
-import { MetricValue } from '../../../components/MetricValue';
+import { MetricValue } from '../../../patterns/MetricValue';
 import { budget, costTrend, surfaceBackground } from './data';
 
 const TypedChartCard = ChartCard as ComponentType<
