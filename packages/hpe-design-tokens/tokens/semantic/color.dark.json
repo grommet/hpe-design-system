@@ -122,7 +122,7 @@
       "back": {
         "DEFAULT": {
           "REST": {
-            "$description": "Use for the overall page background. It creates a backdrop for containers to sit on. Legacy color. See newer surface colors for styling pages and containers.",
+            "$description": "Legacy color. Used for the overall page background in versions 0-2. Created a backdrop for containers to sit on. Superseded by surface colors for styling pages and containers.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
