@@ -5,10 +5,12 @@ Organize code by its intended reuse:
 - **Components** are focused reusable building blocks. Grommet provides the
   HPE Design System-supported components; Aries Core does not currently have a
   separate `components/` directory.
-- `patterns/` contains reusable compositions that solve broader design or
-  interaction needs. Patterns provide reference implementations for components
-  that do not yet exist in the HPE Design System and incubate ideas whose
-  utility and design may lead to officially supported components.
+- `patterns/<domain>/<pattern>/` is the intended location for reusable
+  compositions that solve a broader design or interaction need. Their APIs
+  accept caller-provided content and data. Patterns provide reference
+  implementations for components that do not yet exist in the HPE Design
+  System, and serve as an incubator for evaluating patterns that may graduate
+  to become officially supported HPE Design System components.
 - `examples/<domain>/<use-case>/` is the intended location for demonstrations
   with sample content and data. An example can show a component or pattern in
   a specific scenario, or how to implement a product feature with available
@@ -39,10 +41,9 @@ Use the following criteria when evaluating where code belongs:
     System components?
 
 Existing Aries Core items are placed in `patterns/` for now; this placement
-does not mean every item meets these criteria. Naming and further organization,
-including potential domain grouping, can be refined later. Document uncertain
-cases in a nearby README, evaluating each criterion and explaining any
-uncertainty or ambiguity.
+does not mean every item meets these criteria. Naming and organization into
+domains can be refined later. Document uncertain cases in a nearby README,
+evaluating each criterion and explaining any uncertainty or ambiguity.
 
 Create `examples/` as needed; existing stories and their supporting examples
 do not need to move as part of this change. Preserve reusable exports through
