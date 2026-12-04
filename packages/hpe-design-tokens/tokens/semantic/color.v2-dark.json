@@ -122,7 +122,7 @@
       "back": {
         "DEFAULT": {
           "REST": {
-            "$description": "Use for the overall page background. It creates a backdrop for containers to sit on. Legacy color. See newer surface colors for styling pages and containers.",
+            "$description": "Legacy color. Used for the overall page background in versions 0-2. Created a backdrop for containers to sit on. Superseded by surface colors for styling pages and containers.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
@@ -238,7 +238,7 @@
       "floating": {
         "DEFAULT": {
           "REST": {
-            "$description": "Retained for existing work. For new work use color.background.surface.floating for UI that renders above the page. Value unchanged. Identical to its replacement.",
+            "$description": "Legacy color. Retained for backwards compatibility. Superseded by `color.background.surface.floating` for elements rendering above the page.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
@@ -254,7 +254,7 @@
       "front": {
         "DEFAULT": {
           "REST": {
-            "$description": "Use for containers and surfaces that sit directly on top of the page. Legacy color. See newer surface colors for styling pages and containers.",
+            "$description": "Legacy color. Used for containers and surfaces sitting directly on top of the page. Superseded by surface colors for styling pages and containers.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
@@ -1334,7 +1334,7 @@
       "10": {
         "DEFAULT": {
           "REST": {
-            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly: use background-surface-base, background-surface-tone-1, background-surface-tone-2 or background-surface-floating.",
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
@@ -1350,7 +1350,7 @@
       "20": {
         "DEFAULT": {
           "REST": {
-            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly: use background-surface-base, background-surface-tone-1, background-surface-tone-2 or background-surface-floating.",
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
@@ -1366,7 +1366,7 @@
       "30": {
         "DEFAULT": {
           "REST": {
-            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly: use background-surface-base, background-surface-tone-1, background-surface-tone-2 or background-surface-floating.",
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},

@@ -1350,7 +1350,7 @@
       "20": {
         "DEFAULT": {
           "REST": {
-            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly: use background-surface-base, background-surface-tone-1, background-surface-tone-2 or background-surface-floating.",
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
@@ -1366,7 +1366,7 @@
       "30": {
         "DEFAULT": {
           "REST": {
-            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly: use background-surface-base, background-surface-tone-1, background-surface-tone-2 or background-surface-floating.",
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
