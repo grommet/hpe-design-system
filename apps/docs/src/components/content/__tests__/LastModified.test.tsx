@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import type { ComponentProps } from 'react';
+import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Grommet } from 'grommet';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -42,7 +42,7 @@ beforeEach(() => {
   router.pathname = '/components/button';
 });
 
-type ThemeMode = NonNullable<ComponentProps<typeof Grommet>['themeMode']>;
+type ThemeMode = NonNullable<Parameters<typeof Grommet>[0]['themeMode']>;
 
 describe('LastModified', () => {
   it.each<ThemeMode>(['light', 'dark'])(
