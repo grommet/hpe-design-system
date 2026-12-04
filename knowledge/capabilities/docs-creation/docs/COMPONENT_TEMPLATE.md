@@ -207,8 +207,9 @@ an opposing pattern just to produce a pair.
 
 Render only supported entries from `interactiveStates`, `applicationStates`,
 `dataStates`, `realEstate`, and `animation`. State a default or behavior only
-when the YAML or a cited source line supports it; check the component's default
-before describing it. Organize applicable content under sentence-case subsections.
+when approved YAML supports it; use source evidence to verify the claim.
+Return newly discovered claims for YAML revision and approval before adding
+them to the page. Organize applicable content under sentence-case subsections.
 Add briefs for demonstrations that are still needed.
 Render `contentGuidelines` as concise bullets for labels, messages, and other
 text inside the component.

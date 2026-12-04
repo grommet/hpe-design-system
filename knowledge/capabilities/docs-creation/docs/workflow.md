@@ -144,9 +144,11 @@ executable workflow engine. The orchestrator must inspect artifacts and results.
   when the YAML contains code or example references.
 - Both implementation roles consume **YAML and MDX comments**, plus intake
   sources. They run sequentially to avoid MDX/barrel write conflicts.
-- Coverage/readiness writes the standard TODO file before copy review. No other
-  role creates or edits `apps/docs/todos/TODO-<pageSlug>.md`; inferred-field
-  notes from YAML work belong in the session record, not a legacy-format TODO.
+- Coverage/readiness creates or updates the standard TODO file before copy
+  review. Verify-render may update it with runtime/build/render gaps and close
+  items only with verified evidence; no other role creates or edits it.
+  Inferred-field notes from YAML work belong in the session record, not a
+  legacy-format TODO.
 - Check the page presentation contract after MDX scaffolding, after example
   insertion, and after copy/repair edits. A successful build alone cannot
   satisfy the contract.

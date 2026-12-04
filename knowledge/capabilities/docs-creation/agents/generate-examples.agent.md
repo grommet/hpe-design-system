@@ -56,7 +56,9 @@ Do not implement Do/Don't previews; the next agent owns those.
    approved submit outcome in `onSubmit` and show the resulting confirmation/data;
    never leave a no-op submit handler when the brief describes a result. Match all
    callback parameters and values to the installed component API and repository coding
-   instructions. Static previews use `defaultValue`, not `value` without `onChange`.
+   instructions. For editable inputs that support uncontrolled defaults, use
+   `defaultValue` rather than `value` without `onChange` in static previews.
+   For display components, use their documented value props.
 4. Use existing Grommet/HPE components, theme values, and repository helpers.
    No alternate UI library, new theme wrapper, hardcoded styling, or unsupported
    props. Do not add a `Grommet` provider or `ThemeContext.Extend`.
