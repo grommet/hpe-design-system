@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Button } from 'grommet';
 import { AIGen, Help, User } from '@hpe-design/icons-grommet';
-import { ButtonGroup } from '../../../js/components';
+import { ButtonGroup } from '../../../js/patterns';
 
 interface ContextControlsProps {
   contextContent?: string;
