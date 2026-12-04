@@ -64,6 +64,8 @@ Record each run's build result, visual-fidelity score, mapped-instance coverage,
 
 The targets above are prospective; do not report them as results until the runs and scoring are completed. The scorer verifies AST-level component presence and import usage, not whether each instance semantically matches its Figma mapping or visible intent. Evaluate those aspects visually and through reviewer assessment.
 
+Coverage counts JSX elements in the source, not instances rendered at runtime. A mapped component inside an iteration callback (`.map()`, `.flatMap()`, `.forEach()`) counts once however many items render, so the scorer lists these in `coverage.loopRendered`. Reviewers should check those entries against the rendered page and adjust the mapped-instance count for the reported coverage gain.
+
 ## Scoring
 
 Fixture contracts are stored beside their human guides in `fixtures/<fixture-id>/`. Run records and summaries are stored under `results/<fixture-id>/`. The JSX files directly under `fixtures/` are scorer test inputs, not evaluation fixtures.
@@ -73,6 +75,8 @@ Run the scorer tests:
 ```bash
 pnpm --filter @hpe-design/code-connect eval:test
 ```
+
+The build only validates files reachable from the app entry. `sandbox/grommet-app/src/main.jsx` imports `App.jsx`, not `eval/Example.jsx`, so before scoring, the run workspace must import and render `./eval/Example.jsx` (for example, from `App.jsx`). Otherwise a broken import or syntax error in the output can still produce a passing build, and the render check is meaningless.
 
 Score an output and capture its build result. Use `--fixture` to select another fixture; the default is `app-dashboard`. `--results-dir` overrides that fixture's result root. Each run is written to a new JSON file and existing records are never overwritten.
 
