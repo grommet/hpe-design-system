@@ -4,12 +4,11 @@ import {
   createContext,
   type SetStateAction,
 } from 'react';
+import {
+  defaultUser,
+} from '@shared/aries-core/src/js/examples/shared/defaultUser';
 
-export const defaultUser = {
-  firstName: 'John',
-  lastName: 'Doe',
-  email: 'john.doe@hpe.com',
-};
+export { defaultUser };
 
 export type User = typeof defaultUser;
 
