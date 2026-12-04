@@ -254,7 +254,7 @@
       "front": {
         "DEFAULT": {
           "REST": {
-            "$description": "Use for containers and surfaces that sit directly on top of the page. Legacy color. See newer surface colors for styling pages and containers.",
+            "$description": "Legacy color. Used for containers and surfaces sitting directly on top of the page. Superseded by surface colors for styling pages and containers.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
