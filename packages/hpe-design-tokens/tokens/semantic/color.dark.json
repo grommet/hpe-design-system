@@ -238,7 +238,7 @@
       "floating": {
         "DEFAULT": {
           "REST": {
-            "$description": "Retained for existing work. For new work use color.background.surface.floating for UI that renders above the page. Value unchanged. Identical to its replacement.",
+            "$description": "Legacy color. Retained for backwards compatibility. Superseded by `color.background.surface.floating` for elements rendering above the page.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
