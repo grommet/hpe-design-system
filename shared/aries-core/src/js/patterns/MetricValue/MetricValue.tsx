@@ -12,9 +12,9 @@ const TextEmphasis = JavaScriptTextEmphasis as ComponentType<
   ComponentProps<typeof Text>
 >;
 
-export type TrendDirection = 'up' | 'down';
+type TrendDirection = 'up' | 'down';
 
-export type TrendProps = {
+type TrendProps = {
   direction?: TrendDirection;
   value: string;
 };
