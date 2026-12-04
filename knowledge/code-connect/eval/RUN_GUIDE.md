@@ -10,9 +10,34 @@ Run one valid attempt in each condition. Start each in a new agent session and a
 
 For another fixture, use its fixture contract and human guide to replace the target URL/node, reference image, expected connected snippets, viewport, and fixture-specific result paths below. Keep the shared prompt unchanged. Repeat the workflow with a fresh workspace and session for every replication required by the protocol; the Button example needs only one valid run per condition.
 
+## Choose a client
+
+The protocol does not depend on a particular tool. Any client can run it if it can do all of the following, and the operator can show each from saved evidence:
+
+- Select `claude-sonnet-5.5` explicitly (not Auto).
+- Make Figma MCP tools unavailable for the `screenshot` run, and available for the MCP runs. Availability must be visible in the client's tool list, not only requested in a message.
+- Start a new session in a given workspace with no memory of previous runs.
+- Export the tool-call inputs and raw results delivered to the agent, as described in [Capture received context](#capture-received-context).
+
+The team usually runs the evaluation in Copilot, either in VS Code (Copilot Chat) or in the GitHub Copilot app. Record the client and its version in `context.json`. If a client cannot meet the list above, record the attempt as blocked rather than approximating a condition.
+
+### VS Code (Copilot Chat)
+
+Turn Figma tools on or off in the Agent Customizations editor:
+
+1. Run **Chat: Open Customizations** from the Command Palette, or select **Open Customizations** in the Chat view title bar.
+2. Select **Tools**, then select or deselect the Figma MCP tool group. Expand the group to confirm individual tools such as `get_design_context`.
+3. Start a new chat and confirm the tools are listed (or absent) before sending anything.
+
+VS Code keeps tool selections for the Copilot harness across windows, profiles, and sessions; they are not limited to one chat. Change the setting deliberately before each condition, check which session and host you are changing, and run conditions one at a time rather than in parallel windows. Re-enable the Figma tools after the `screenshot` run.
+
+### GitHub Copilot app and other clients
+
+Use the client's equivalent controls to meet the requirements above. The steps for the GitHub Copilot app have not yet been validated for this guide; add them here once they have been, rather than relying on an unverified procedure.
+
 ## Prepare each run
 
-Use a client that can select the locked model, control Figma tool access, and export tool inputs and raw results from the generation session. Authenticate with Figma before starting. Confirm dependencies are available using the repository's pinned pnpm version; if a new worktree has missing dependencies, restore them with `pnpm install --frozen-lockfile` at its root.
+Confirm the client meets the requirements above, then authenticate with Figma before starting. Confirm dependencies are available using the repository's pinned pnpm version; if a new worktree has missing dependencies, restore them with `pnpm install --frozen-lockfile` at its root.
 
 1. Choose one full repository commit SHA for the whole batch. It must include the fixture and scorer. Record it before generation; do not change snapshots between conditions.
 2. Create a detached worktree for each condition. From the repository root, replace `<commit-sha>` once, then run:
@@ -34,12 +59,12 @@ All commands below run from the condition worktree root unless stated otherwise.
 
 ## Provide condition-specific context
 
-Figma MCP availability is set per chat, and each condition runs in its own worktree and new chat. Never toggle MCP on or off within a chat, and never reuse a chat to switch conditions. If you need to correct a setting, discard that chat and start a new attempt. Complete the checklist for the condition before sending the shared prompt, and save the evidence it calls for.
+Each condition runs in its own worktree and new chat, and conditions run one at a time. Set Figma MCP availability before the chat starts and verify it from the tool list; never toggle it within a chat or reuse a chat to switch conditions. Some clients keep tool selections beyond a single chat (VS Code does), so a previous run's setting can carry over: always re-check the tool list. If you need to correct a setting, discard that chat and start a new attempt. Complete the checklist for the condition before sending the shared prompt, and save the evidence it calls for.
 
 ### `screenshot`
 
 1. Start a new chat in the `screenshot` worktree with `claude-sonnet-5.5` selected.
-2. Make Figma MCP unavailable for this chat using your client's MCP or tool controls. A message asking the agent not to call MCP is not proof that the tools were unavailable.
+2. Make Figma MCP unavailable for this chat using your client's tool controls (in VS Code, see [VS Code (Copilot Chat)](#vs-code-copilot-chat)). A message asking the agent not to call MCP is not proof that the tools were unavailable.
 3. Verify before generating: the chat's available tools list includes no Figma tools (for example, no `get_design_context`). Save that tool list or a screenshot of the configuration.
 4. Attach only the reference image as design input. Do not supply the Figma URL.
 5. Send the shared prompt unchanged.
@@ -68,7 +93,7 @@ Figma MCP availability is set per chat, and each condition runs in its own workt
 | Symptom | Action |
 | --- | --- |
 | Figma tools still appear in the `screenshot` chat | Do not proceed. Disable Figma MCP, start a new chat, and re-check the tool list. If the client cannot remove the tools, record the attempt as blocked. |
-| Figma tools are missing in an MCP chat | Re-enable Figma MCP, then start a new chat; tool availability is read when a chat starts. Confirm the tools are listed before sending anything. |
+| Figma tools are missing in an MCP chat | Re-enable the Figma tools using the client's tool controls (a previous `screenshot` run may have left them off), then start a new chat. Confirm the tools are listed before sending anything. |
 | Figma prompts for authentication or returns an access error | Authenticate with Figma and confirm access to the target file, then start a new attempt. Preserve the error as a failed attempt; do not score it. |
 | `mcp-cc` response lacks the connected Button snippet | Do not supply the mapping manually. Record the attempt as blocked and check that the mappings are published and available to the client. |
 | `mcp-no-cc` response contains a connected Button snippet | The condition is invalid. Discard the attempt and rerun with `disableCodeConnect: true`. |
@@ -94,7 +119,7 @@ For either MCP condition, request design context for the mapped target with its 
 Export evidence from the generation session itself, not from a later investigator's MCP request. Save it as `context.json` (or raw transcript files with an index) alongside the generated source. Include:
 
 - Every setup and generation message, the image attachment path, and the target URL where supplied.
-- The selected and actual resolved model, condition, repository SHA, and session identifier.
+- The selected and actual resolved model, client and version, condition, repository SHA, and session identifier.
 - Tool-call names and inputs, raw results actually delivered to the agent, and errors. Preserve the returned code/text, not just a tool-success flag or the agent's summary.
 - For screenshot-only runs, the disabled-tool configuration and tool-call history. For MCP runs, the successful `get_design_context` inputs and response.
 
