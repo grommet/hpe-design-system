@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import React from 'react';
+import type { ComponentProps } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Grommet } from 'grommet';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -28,7 +28,7 @@ vi.mock('../../../data/generated/mdxLastModified.json', () => ({
   },
 }));
 
-const renderDate = (themeMode = 'light') => {
+const renderDate = (themeMode: 'light' | 'dark' = 'light') => {
   const container = document.createElement('div');
   container.innerHTML = renderToStaticMarkup(
     <Grommet themeMode={themeMode}>
@@ -42,8 +42,10 @@ beforeEach(() => {
   router.pathname = '/components/button';
 });
 
+type ThemeMode = NonNullable<ComponentProps<typeof Grommet>['themeMode']>;
+
 describe('LastModified', () => {
-  it.each(['light', 'dark'])(
+  it.each<ThemeMode>(['light', 'dark'])(
     'renders a readable date and semantic timestamp in %s mode',
     themeMode => {
       const container = renderDate(themeMode);

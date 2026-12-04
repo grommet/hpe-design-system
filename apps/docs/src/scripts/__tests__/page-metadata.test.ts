@@ -7,7 +7,7 @@ import { tmpdir } from 'node:os';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { buildPageMetadata, contentFingerprint } from '../page-metadata.mjs';
+import { buildPageMetadata, contentFingerprint } from '../page-metadata';
 
 let fixture: string;
 let repository: string;

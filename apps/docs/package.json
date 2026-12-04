@@ -29,12 +29,12 @@
     "zod": "^4.3.6"
   },
   "scripts": {
-    "build": "pnpm build-design-tokens && pnpm build-shared-hooks && pnpm validate:structure && pnpm build-search && next build",
+    "build": "pnpm build-design-tokens && pnpm build-shared-hooks && pnpm build-page-metadata && pnpm validate:structure && pnpm build-search && next build",
     "build-design-tokens": "pnpm --filter hpe-design-tokens build",
     "build-shared-hooks": "pnpm --filter '@shared/hooks' build",
     "export": "pnpm build",
     "postexport": "node next.postexport.js",
-    "start": "pnpm build-design-tokens && pnpm build-shared-hooks && pnpm build-search && next",
+    "start": "pnpm build-design-tokens && pnpm build-shared-hooks && pnpm build-page-metadata && pnpm build-search && next",
     "start-server": "pnpm build && pnpm next -p 3030",
     "test": "pnpm build && node src/scripts/start-tests.js",
     "test:unit": "pnpm build-page-metadata && vitest run",
@@ -46,7 +46,7 @@
     "lint": "eslint src",
     "lint-fix": "eslint src --fix",
     "build-search": "node src/scripts/site-contents.mjs",
-    "build-page-metadata": "node src/scripts/page-metadata.mjs",
+    "build-page-metadata": "tsx src/scripts/build-page-metadata.ts",
     "validate:structure": "vitest run src/data/__tests__/structure.validation.test.ts --testNamePattern=\"Build-time Validation\""
   },
   "devDependencies": {

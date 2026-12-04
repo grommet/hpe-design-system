@@ -2,9 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import createMDX from '@next/mdx';
 import remarkGfm from 'remark-gfm';
-import { generatePageMetadata } from './src/scripts/page-metadata.mjs';
-
-await generatePageMetadata();
 
 const withMDX = createMDX({
   extension: /\.mdx?$/,
