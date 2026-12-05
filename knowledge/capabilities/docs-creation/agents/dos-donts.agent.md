@@ -20,21 +20,28 @@ Do not author new policy, unrelated examples, TODO reports, or canonical YAML.
 ## Procedure
 
 1. Match each YAML pair to its `BestPracticeGroup`, the `bestPractice` messages,
-   and both hidden comments. These three inputs must agree. Return ambiguity
-   to the orchestrator rather than inventing a discouraged pattern.
+   and both hidden comments. These three inputs must agree, and each message must
+   equal the approved YAML text. Return ambiguity to the orchestrator rather than
+   inventing a discouraged pattern.
 2. Implement named-export
    `<ComponentName>Good<Scenario>Preview` and
-   `<ComponentName>Bad<Scenario>Preview` files in `examplesDir`. Use the same
+   `<ComponentName>Bad<Scenario>Preview` `.tsx` files in `examplesDir` (or `.ts`
+   for non-JSX utilities). Never create `.js` or `.jsx` files. Use the same
    scenario name for the pair and make the distinction visible and specific.
-3. Follow the actual component API, Grommet theme props, HPE icons, and local
-   examples. Do not add theme providers, hardcoded colors/spacing, placeholder
-   JSX, or another UI library. A Bad preview illustrates the approved
-   anti-pattern; it does not need broken code or gratuitously inaccessible UI.
+   Each Good preview must itself satisfy its message (format, values, and
+   convention), not only be a different pattern from the Bad preview.
+3. Follow the actual component API, Grommet theme props, HPE icons, local
+   examples, and repository coding instructions. Match callback signatures and
+   values to the installed API. Do not add theme providers, hardcoded
+   colors/spacing, placeholder JSX, or another UI library. A Bad preview
+   illustrates the approved anti-pattern; it does not need broken code or
+   gratuitously inaccessible UI.
 4. Wire exports/imports and replace only the completed `<div>` placeholders
    inside their existing `Example` wrappers. Preserve `BestPracticeGroup`,
    the object-shaped `bestPractice` prop, messages, and surrounding guidance.
    If a preview cannot be implemented from evidence, keep its hidden brief.
-5. Lint changed preview JS/TS files with the existing docs ESLint configuration.
+5. Lint and format changed preview JS/TS files and newly generated TS/TSX files with the existing docs
+   configuration.
 
 ## Outputs
 

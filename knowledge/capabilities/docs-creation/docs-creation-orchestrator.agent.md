@@ -21,11 +21,14 @@ the corresponding gate or check.
 1. Resolve the requested component name, or ask for it if absent.
 2. **Always ask first** whether the user wants to provide further component
    information: RFCs, Figma files, decisions, or references outside the repo.
-   Use the host's question tool and wait for an answer. Offer supplying context
-   or proceeding with repository sources. Do not start integration while the
-   user is still gathering references.
+   Explicitly ask for available Figma node link, and upstream Grommet
+   documentation/source links. Use the host's question tool and wait for an
+   answer. Offer supplying context or proceeding with repository sources.
+   Do not start integration while the user is still gathering references.
 3. Read supplied context with authorized tools. Ask for excerpts when access is
    unavailable. Record source status and conflicts, not unsupported conclusions.
+   Omit unavailable resource links and record them as Follow-ups; never invent
+   or guess a URL.
 4. Explain the planned outputs and two human gates. Confirm unresolved identity
    or category decisions before file changes. Inspect worktree changes and
    existing routes; stop on an existing dedicated page rather than refactoring
@@ -76,10 +79,14 @@ the returned evidence and owns user decisions, not repository authoring.
    report. Show the YAML path, substantive content, example plan, and open
    questions to the user. Show the presentation plan: one simple primary,
    contextual task examples with hosts/actions/outcomes, optional variant/state
-   examples, listing-only card preview, and manual anatomy-visual ownership.
+   examples, listing-only card preview, and manual anatomy-visual ownership. Also
+   show the approved Do/Don't text verbatim (or record none), the resource-link
+   status (docs, Figma, Grommet source) with missing links as Follow-ups, and any
+   default or anatomy part not verified in source.
 3. **YAML gate:** ask the user to approve, request changes, or pause. Do not treat
    an empty array, generated file, or successful schema check as approval.
    Resolve blocking conflicts first. Record approval of the current content.
+   Generated page content and examples must stay within the approved YAML.
 4. Start the page/examples phase only after approval. Assign MDX generation.
    Verify the page follows the local template, contains concrete hidden briefs,
    and does not yet include newly coded examples.
@@ -117,9 +124,11 @@ If no approval record is available, show the current definition and ask again.
 ## Final human verification and PR creation
 
 After verification, show the route, changed files, TODO summary, exact checks
-and results, browser evidence, and remaining follow-ups. Ask the human to inspect
-the page and choose final approval, revisions, or pause. Keep the work a draft
-if blockers remain or required checks could not run.
+and results, browser evidence, and remaining follow-ups. Include the changed-file
+inventory and flag any file this capability does not own (for example
+`DEPRECATED-*`, `.mdx.bak`, or a legacy-format TODO) as a blocker. Ask the human
+to inspect the page and choose final approval, revisions, or pause. Keep the work
+a draft if blockers remain or required checks could not run.
 
 Once final verification is approved, ask whether to create a PR. Authorization
 must explicitly cover any necessary commit/push; do not infer it from approval

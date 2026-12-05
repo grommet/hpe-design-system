@@ -22,7 +22,10 @@ Do not repeat research or broaden verification into baseline repairs.
 ## Verification
 
 1. Inspect the diff, exact installed scripts, example exports/imports, route
-   registration, heading metadata, and any dynamic WCAG data dependency.
+   registration, heading metadata, and any dynamic WCAG data dependency. Check
+   that new React example/preview files are `.tsx`/`.ts`, code URLs resolve to
+   their exact extension-bearing paths, and page/example claims match approved
+   YAML and briefs.
 2. Inspect the current docs scripts before choosing command order. Prepare
    missing/stale workspace outputs using existing scripts before dependent
    tests. Currently these prerequisites are:
@@ -45,7 +48,7 @@ Do not repeat research or broaden verification into baseline repairs.
    pnpm --filter docs build
    ```
 
-   Lint changed JS/TS files with the docs package's existing ESLint configuration
+   Lint changed TS/TSX files with the docs package's existing ESLint configuration
    if generation or a repair changed them after their previous lint run.
    Report each exact command and result. Separate unrelated baseline failures
    from task failures, but do not call failed checks passed.
@@ -73,7 +76,7 @@ Do not repeat research or broaden verification into baseline repairs.
    | --- | --- |
    | Route/runtime | Current page title and content; no observed import/runtime error |
    | Primary | Exactly one simple primary before Use cases; documented input/picker interaction and keyboard/focus behavior |
-   | Contextual tasks | Each approved task's surrounding controls, action, and visible outcome |
+   | Contextual tasks | Each approved task's surrounding controls, action, and visible outcome; submit handlers perform the briefed action, and documented validation rejects invalid values |
    | Variants and previews | Each variant heading/prose; implemented variant/state interactions and approved Do/Don't pairs |
    | Anatomy and listing | Table-only anatomy; card preview absent from body and present in intended category/listing |
    | Responsive and themes | Actual desktop/narrow viewport dimensions, reflow/overflow observations, supported theme modes |
