@@ -1,10 +1,9 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import { useRef, useState } from 'react';
-import type { ComponentProps, RefObject } from 'react';
+import type { RefObject } from 'react';
 import {
   Box,
-  ResponsiveContext,
   Wizard,
   WizardContent,
   WizardFooter,
@@ -21,12 +20,11 @@ import { steps } from './';
 
 type AddResourceWizardProps = {
   containerRef?: RefObject<HTMLElement | null>;
-  responsiveSize?: ComponentProps<typeof ResponsiveContext.Provider>['value'];
 };
 
-const AddResourceWizardContent = ({
+export const AddResourceWizard = ({
   containerRef,
-}: Pick<AddResourceWizardProps, 'containerRef'>) => {
+}: AddResourceWizardProps) => {
   // containerRef is for demonstration purposes on this site. Most
   // implementations should likely remove.
   const [open, setOpen] = useState(false);
@@ -104,15 +102,3 @@ const AddResourceWizardContent = ({
     </Box>
   );
 };
-
-export const AddResourceWizard = ({
-  containerRef,
-  responsiveSize,
-}: AddResourceWizardProps) =>
-  responsiveSize ? (
-    <ResponsiveContext.Provider value={responsiveSize}>
-      <AddResourceWizardContent containerRef={containerRef} />
-    </ResponsiveContext.Provider>
-  ) : (
-    <AddResourceWizardContent containerRef={containerRef} />
-  );
