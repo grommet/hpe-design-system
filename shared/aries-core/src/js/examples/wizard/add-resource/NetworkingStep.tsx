@@ -36,7 +36,6 @@ export const NetworkingStep = () => (
         </FormField>
       </Box>
       <Box gap="medium">
-        {/* eslint-disable-next-line grommet/formfield-htmlfor-id */}
         <FormField
           name="publicAccess"
           contentProps={{ border: false, margin: 'none' }}
@@ -48,7 +47,6 @@ export const NetworkingStep = () => (
             toggle
           />
         </FormField>
-        {/* eslint-disable-next-line grommet/formfield-htmlfor-id */}
         <FormField
           name="autoScaling"
           contentProps={{ border: false, margin: 'none' }}

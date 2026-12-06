@@ -11,10 +11,7 @@ type FormSectionProps = ComponentProps<typeof Box> & {
   title: string;
 };
 
-// A grouped region of the form. Stands in for the experimental Figma
-// "Container" component. Each section reuses the theme's wizard.content
-// surface so it reads as a native Wizard step card (WizardContent itself is
-// flattened in AddResourceWizard so these cards are not nested in another).
+// Reuse the theme's wizard content surface for grouped form sections.
 export const FormSection = ({
   children,
   description,

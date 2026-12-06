@@ -6,9 +6,6 @@ import { ResourceDetailsStep } from './ResourceDetailsStep';
 import { NetworkingStep } from './NetworkingStep';
 import { ReviewStep } from './ReviewStep';
 
-export * from './data';
-export * from './FormSection';
-
 // Wizard wraps each step in a Form, so FormField `required` rules are
 // validated automatically. `validate` covers inputs that are not form
 // fields; returning a string blocks navigation and shows the message.

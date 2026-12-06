@@ -15,7 +15,7 @@ import {
 } from 'grommet';
 import { ThemeContext } from 'styled-components';
 import { Trash } from '@hpe-design/icons-grommet';
-import { Selector, SelectorGroup } from '@shared/aries-core';
+import { Selector, SelectorGroup } from '../../../patterns/Selector';
 import { FormSection } from './FormSection';
 import {
   deploymentModels,
@@ -46,10 +46,8 @@ export const ResourceDetailsStep = () => {
   const { formValue, setFormValue } = useWizard<ResourceFormValues>();
   const [resource, setResource] = useState(defaultResource);
   const [errors, setErrors] = useState<ResourceErrors>({});
-  const inputRefs = {
-    resourceId: useRef<HTMLInputElement>(null),
-    clusterName: useRef<HTMLInputElement>(null),
-  };
+  const resourceIdRef = useRef<HTMLInputElement>(null);
+  const clusterNameRef = useRef<HTMLInputElement>(null);
   const mobile = ['xsmall', 'small'].includes(size);
   const buttonOffset = `${
     parseInt(theme.text.xsmall.height, 10) * 16 +
@@ -80,7 +78,7 @@ export const ResourceDetailsStep = () => {
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       const first = nextErrors.resourceId ? 'resourceId' : 'clusterName';
-      inputRefs[first].current?.focus();
+      (first === 'resourceId' ? resourceIdRef : clusterNameRef).current?.focus();
       return;
     }
     setField('resources', [
@@ -155,14 +153,13 @@ export const ResourceDetailsStep = () => {
           responsive={false}
           onKeyDown={onKeyDown}
         >
-          {/* eslint-disable-next-line grommet/formfield-name */}
           <FormField
             htmlFor="resourceId"
             label="Resource ID"
             error={errors.resourceId}
           >
             <TextInput
-              ref={inputRefs.resourceId}
+              ref={resourceIdRef}
               id="resourceId"
               value={resource.resourceId}
               onChange={event =>
@@ -171,14 +168,13 @@ export const ResourceDetailsStep = () => {
               placeholder="RES-4A7B2C9D"
             />
           </FormField>
-          {/* eslint-disable-next-line grommet/formfield-name */}
           <FormField
             htmlFor="clusterName"
             label="Cluster name"
             error={errors.clusterName}
           >
             <TextInput
-              ref={inputRefs.clusterName}
+              ref={clusterNameRef}
               id="clusterName"
               value={resource.clusterName}
               onChange={event =>
