@@ -1,5 +1,19 @@
 # hpe-design-tokens
 
+## 2.5.0
+
+### Minor Changes
+
+- 760e41c: Add `base.color.red.900` (`#9c0f0b`), `color.icon.critical.DEFAULT.hover`,
+  `color.background.critical.strong.REST`, and
+  `color.background.critical.strong.hover` for critical interactive states in light
+  and dark modes.
+
+  Pair strong critical backgrounds, including hover, with `color.text.onStrong.DEFAULT.REST` and
+  `color.icon.onStrong.DEFAULT.REST`. Keep `color.text.onCritical` paired with the existing weak
+  `color.background.critical`. No existing token values change and no migration is
+  required. See [the change inventory for #6812](https://github.com/grommet/hpe-design-system/issues/6812#issuecomment-6986796660).
+
 ## 2.4.0
 
 ### Minor Changes
@@ -16,7 +30,7 @@
 
 - 525716f: Adds a new accent color palette and a new `color.foreground.info` color to the semantic colors, fixes the unselected CheckBox/RadioButton control border contrast, and aligns form-input hover styling.
 
-  - Added accent colors (`color.background.accent.{blue,purple,cyan}.{weak,strong}`, `color.border.accent.{blue,purple,cyan}.strong`) for use as functional, sparingly-applied brand accents. Hues carry no fixed semantic meaning. Background accent colors have been contrast-validated when paired with `color.{text,icon}.{default,strong,weak}` light and dark modes.
+  - Added accent colors (`color.background.accent.{blue,purple,cyan}.{weak,strong}`, `color.border.accent.{blue,purple,cyan}.strong`) for use as functional, sparingly-applied brand accents. Hues carry no fixed semantic meaning. Weak background accent colors have been contrast-validated when paired with `color.{text,icon}.{default,strong,weak}`, and strong background accent colors when paired with `color.{text,icon}.onStrong`, in light and dark modes.
 
   - Added `color.foreground.info` color for representing an informational status in foreground graphics such as `Meter` and progress bars. Completes the foreground status set (`color.foreground.critical`, `color.foreground.warning`, `color.foreground.ok`, `color.foreground.unknown`, `color.foreground.info`).
 
