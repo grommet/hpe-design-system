@@ -18,7 +18,7 @@ const Trend = ({ value }: TrendProps) => (
   </Box>
 );
 
-type MetricValueProps = {
+type MetricValueProps = Omit<ComponentProps<typeof Box>, 'children'> & {
   size?: ComponentProps<typeof TextEmphasis>['size'];
   trend?: string;
   unit?: string;
@@ -33,8 +33,9 @@ export const MetricValue = ({
   trend,
   unit,
   value,
+  ...rest
 }: MetricValueProps) => (
-  <Box direction="row" gap="xxsmall">
+  <Box direction="row" gap="xxsmall" {...rest}>
     <TextEmphasis size={size}>{value}</TextEmphasis>
     {(trend || unit) && (
       <Box justify="end" pad={{ vertical: '3xsmall' }}>
