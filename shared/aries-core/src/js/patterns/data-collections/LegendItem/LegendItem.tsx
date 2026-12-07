@@ -3,7 +3,7 @@
 import { Box, Text } from 'grommet';
 
 type LegendItemProps = {
-  color: string;
+  color: ColorType;
   dash?: boolean;
   label: string;
 };
