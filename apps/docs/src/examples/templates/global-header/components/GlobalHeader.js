@@ -1,25 +1,15 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext } from 'react';
-import { Header, ResponsiveContext } from 'grommet';
+import { GlobalHeader as AriesGlobalHeader } from '@shared/aries-core';
 import { AppIdentity, HeaderNav, UserContext } from '.';
 
 export const GlobalHeader = () => {
-  const size = useContext(ResponsiveContext);
   const { user } = useContext(UserContext);
   return (
-    <Header
-      align="center"
-      background="background"
-      justify="between"
-      fill="horizontal"
-      pad={{
-        horizontal: !['xsmall', 'small'].includes(size) ? 'medium' : 'xsmall',
-        vertical: 'xsmall',
-      }}
-    >
-      <AppIdentity title="Service Name" />
-      {user && <HeaderNav />}
-    </Header>
+    <AriesGlobalHeader
+      identity={<AppIdentity title="Service Name" />}
+      navigation={user ? <HeaderNav /> : null}
+    />
   );
 };

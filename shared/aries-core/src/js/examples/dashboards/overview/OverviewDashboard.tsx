@@ -26,7 +26,7 @@ import { NavigationMenu } from '../../../patterns/NavigationMenu';
 import { UserContext } from '../../../patterns/navigation/GlobalHeader';
 import type { User } from '../../../patterns/navigation/GlobalHeader';
 import { OverviewHeader } from './GlobalHeader/OverviewHeader';
-import { defaultUser } from './user';
+import { defaultUser } from '../../shared/defaultUser';
 import {
   AppContainer,
 } from '../../../patterns/AppContainer/AppContainer';

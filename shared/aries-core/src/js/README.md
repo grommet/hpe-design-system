@@ -65,6 +65,6 @@ alongside the other existing items.
 
 The example's `GlobalHeader/OverviewHeader.tsx` supplies the header pattern
 with its identity, user data, navigation, and actions. Its example-specific
-fixtures and health presentation remain alongside the dashboard. The sample
-user shared with the docs global-header example lives in `examples/shared/`
-and is not exported from the library entry point.
+fixtures and health presentation remain alongside the dashboard. The overview
+sample user lives in `examples/shared/` and is not exported from the library
+entry point; the docs dashboard defines its own sample user.

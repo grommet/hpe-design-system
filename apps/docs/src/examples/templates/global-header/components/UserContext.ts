@@ -4,13 +4,12 @@ import {
   createContext,
   type SetStateAction,
 } from 'react';
-import {
-  defaultUser,
-} from '@shared/aries-core/src/js/examples/shared/defaultUser';
 
-export { defaultUser };
-
-export type User = typeof defaultUser;
+export type User = {
+  firstName: string;
+  lastName: string;
+  email: string;
+};
 
 type UserContextValue = {
   user: Partial<User> | undefined;
