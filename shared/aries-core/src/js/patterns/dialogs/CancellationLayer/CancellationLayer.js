@@ -31,7 +31,7 @@ export const CancellationLayer = ({
       onEsc={() => onSetOpen(false)}
       {...rest}
     >
-      <Box pad="xlarge" gap="medium">
+      <Box pad="medium" gap="medium">
         <>
           <Heading level={2} margin="none">
             {heading}
