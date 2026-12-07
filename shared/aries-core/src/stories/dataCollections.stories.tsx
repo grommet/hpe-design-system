@@ -6,7 +6,7 @@ import { DevicesCollection } from '../js/examples/data-collections/devices/Devic
 import DevicesCollectionSource from '../js/examples/data-collections/devices/DevicesCollection.tsx?raw';
 
 const meta = {
-  title: 'Patterns/Data collections',
+  title: 'Examples/Data collections',
   parameters: {
     layout: 'fullscreen',
     controls: { disable: true },
