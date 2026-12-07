@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import serversData from '../../../../../data/mockData/servers.json';
+import serversData from './servers.json';
 
 export const subscriptionStatuses = [
   'Expired',

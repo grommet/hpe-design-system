@@ -39,8 +39,8 @@ import {
   StatusWarning,
   Table,
 } from '@hpe-design/icons-grommet';
-import { EmptyState } from '@shared/aries-core';
-import { ContentPane } from '../../../../../layouts/content/ContentPane';
+import { EmptyState } from '../../../patterns/EmptyState';
+import { ContentPane } from './layout/ContentPane';
 import {
   devices,
   type Device,

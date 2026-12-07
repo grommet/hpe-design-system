@@ -3,7 +3,7 @@
 import styled from 'styled-components';
 import { Box, DataChart, Text, type ThemeType } from 'grommet';
 import { StatusWarning } from '@hpe-design/icons-grommet';
-import { LegendItem, MetricValue, SummaryCard } from '../../components';
+import { LegendItem, MetricValue, SummaryCard } from './components';
 import { carbon, formatNumber, surfaceBackground } from './data';
 
 const emissions = { label: 'Emissions', color: 'dataVis-categorical-10' };

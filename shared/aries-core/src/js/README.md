@@ -49,3 +49,11 @@ Create `examples/` as needed; existing stories and their supporting examples
 do not need to move as part of this change. Preserve reusable exports through
 the library entry point, but keep use-case examples out of it. An export alone
 does not imply an officially supported design-system API.
+
+## Devices collection example
+
+The devices collection and its supporting content live in
+`examples/data-collections/devices/`. The example includes copies of the docs
+global header, HPE logo assets, AppContainer, ContentPane, and server mock data.
+Their originals remain in the docs for other examples and can be removed after
+those consumers have been migrated.

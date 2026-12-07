@@ -25,16 +25,17 @@ import {
   Storage,
   VirtualStorage,
 } from '@hpe-design/icons-grommet';
-import { NavigationMenu } from '@shared/aries-core';
-import { defaultUser, GlobalHeader, UserContext } from '../global-header';
-import { AppContainer } from '../page-layouts/components';
+import { NavigationMenu } from '../../../patterns/NavigationMenu';
+import { GlobalHeader } from './global-header/GlobalHeader';
+import { defaultUser, UserContext } from './global-header/UserContext';
+import { AppContainer } from './layout/AppContainer';
 import {
   CarbonEmissionsCard,
   DevicesTable,
   EnergyByLocationCard,
   PowerDrawCard,
-} from './content';
-import { pageBackground, surfaceBackground } from './content/devices/data';
+} from './';
+import { pageBackground, surfaceBackground } from './data';
 
 const navigation = [
   { label: 'Workloads', icon: <Cube /> },

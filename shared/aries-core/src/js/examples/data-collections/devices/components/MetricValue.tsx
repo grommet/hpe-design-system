@@ -3,7 +3,7 @@
 import type { ComponentProps } from 'react';
 import { Box, Text } from 'grommet';
 import { Ascending } from '@hpe-design/icons-grommet';
-import { TextEmphasis } from '@shared/aries-core';
+import { TextEmphasis } from '../../../../patterns/TextEmphasis';
 
 // Change relative to the previous period, e.g. "7% more". The icon carries
 // the direction through its default accessible label.

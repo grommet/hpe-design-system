@@ -2,8 +2,8 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Box, Meter, Text, ThemeContext, type ThemeType } from 'grommet';
-import { TextEmphasis } from '@shared/aries-core';
-import { MetricValue, SummaryCard } from '../../components';
+import { TextEmphasis } from '../../../patterns/TextEmphasis';
+import { MetricValue, SummaryCard } from './components';
 import { energy, formatNumber, surfaceBackground } from './data';
 
 const totalKwh = energy.total * 1000;
