@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Box, DataChart, Text } from 'grommet';
 import { TextEmphasis } from '../../../patterns/TextEmphasis';
-import { MetricValue, SummaryCard } from './components';
+import { MetricValue, SummaryCard } from '../../../patterns/data-collections';
 import { power, surfaceBackground } from './data';
 
 const series = 'dataVis-categorical-10';

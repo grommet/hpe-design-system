@@ -3,7 +3,7 @@
 import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Box, Meter, Text, ThemeContext, type ThemeType } from 'grommet';
 import { TextEmphasis } from '../../../patterns/TextEmphasis';
-import { MetricValue, SummaryCard } from './components';
+import { MetricValue, SummaryCard } from '../../../patterns/data-collections';
 import { energy, formatNumber, surfaceBackground } from './data';
 
 const totalKwh = energy.total * 1000;
