@@ -31,6 +31,7 @@ export type ComponentExampleSource = Omit<ComponentExample, 'code'> &
 export interface AnatomyPart {
   label: string;
   region: string;
+  description?: string;
   purpose: string;
   availability: string;
   notes?: string;
