@@ -2,7 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Button, Heading, Layer, Text, ResponsiveContext } from 'grommet';
+import {
+  Box,
+  Button,
+  Footer,
+  Heading,
+  Layer,
+  Paragraph,
+  Text,
+  ResponsiveContext,
+} from 'grommet';
 
 export const CancellationLayer = ({
   exitLabel = 'Yes, exit',
@@ -19,26 +28,18 @@ export const CancellationLayer = ({
   return (
     <Layer
       position="center"
-      full={['xsmall', 'small'].includes(size)}
-      onClickOutside={() => onSetOpen(false)}
       onEsc={() => onSetOpen(false)}
       {...rest}
     >
-      <Box pad="xlarge" gap="medium" width="xlarge">
+      <Box pad="xlarge" gap="medium">
         <>
           <Heading level={2} margin="none">
             {heading}
           </Heading>
           <Text color="text-strong">{title}</Text>
         </>
-        <Text>{message}</Text>
-        <Box
-          as="footer"
-          gap="xsmall"
-          direction={!['xsmall', 'small'].includes(size) ? 'row' : 'column'}
-          align="center"
-          justify="end"
-        >
+        <Paragraph margin="none">{message}</Paragraph>
+        <Footer justify="end" gap="xsmall">
           <Button
             label={stayLabel}
             onClick={() => onSetOpen(false)}
@@ -54,7 +55,7 @@ export const CancellationLayer = ({
             }}
             primary
           />
-        </Box>
+        </Footer>
       </Box>
     </Layer>
   );

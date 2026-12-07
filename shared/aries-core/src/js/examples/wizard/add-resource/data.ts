@@ -21,8 +21,6 @@ type ResourceOption = {
   description: string;
 };
 
-export const wizardTitle = 'Add resource';
-
 export const resourceTypes: ResourceOption[] = [
   {
     value: 'virtual-machines',

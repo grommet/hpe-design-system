@@ -27,11 +27,17 @@ const defaultResource = { resourceId: '', clusterName: '' };
 type ResourceDraftField = keyof typeof defaultResource;
 type ResourceErrors = Partial<Record<ResourceDraftField, string>>;
 type FieldAlignmentTheme = {
-  text: { xsmall: { height: string } };
-  global: { edgeSize: Record<string, string> };
   formField: {
-    label: { margin: { top: string } };
-    content: { margin: { vertical: string } };
+    content: {
+      margin?:
+        | string
+        | {
+            top?: string;
+            bottom?: string;
+            horizontal?: string;
+            vertical?: string;
+          };
+    };
   };
 };
 
@@ -49,11 +55,6 @@ export const ResourceDetailsStep = () => {
   const resourceIdRef = useRef<HTMLInputElement>(null);
   const clusterNameRef = useRef<HTMLInputElement>(null);
   const mobile = ['xsmall', 'small'].includes(size);
-  const buttonOffset = `${
-    parseInt(theme.text.xsmall.height, 10) * 16 +
-    parseInt(theme.global.edgeSize[theme.formField.label.margin.top], 10) +
-    parseInt(theme.global.edgeSize[theme.formField.content.margin.vertical], 10)
-  }px`;
 
   const setField = <K extends keyof ResourceFormValues>(
     field: K,
@@ -78,7 +79,8 @@ export const ResourceDetailsStep = () => {
     if (Object.keys(nextErrors).length) {
       setErrors(nextErrors);
       const first = nextErrors.resourceId ? 'resourceId' : 'clusterName';
-      (first === 'resourceId' ? resourceIdRef : clusterNameRef).current?.focus();
+      const ref = first === 'resourceId' ? resourceIdRef : clusterNameRef;
+      ref.current?.focus();
       return;
     }
     setField('resources', [
@@ -184,8 +186,8 @@ export const ResourceDetailsStep = () => {
             />
           </FormField>
           <Box
-            // use theme style values to align Button with FormField input
-            pad={mobile ? undefined : { top: buttonOffset }}
+            justify="end"
+            pad={mobile ? undefined : theme.formField.content.margin}
           >
             <Button label="Add" secondary onClick={addResource} />
           </Box>

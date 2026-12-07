@@ -11,12 +11,10 @@ import {
   WizardStepHeader,
 } from 'grommet';
 import { CancellationLayer } from '../../../patterns/dialogs/CancellationLayer';
-import {
-  defaultFormValues,
-  type ResourceFormValues,
-  wizardTitle,
-} from './data';
-import { steps } from './';
+import { defaultFormValues, type ResourceFormValues } from './data';
+import { steps } from './steps';
+
+const wizardTitle = 'Add resource';
 
 type AddResourceWizardProps = {
   containerRef?: RefObject<HTMLElement | null>;
