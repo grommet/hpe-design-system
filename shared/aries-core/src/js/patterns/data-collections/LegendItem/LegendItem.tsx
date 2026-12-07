@@ -8,7 +8,9 @@ type LegendItemProps = Omit<ComponentProps<typeof Box>, 'children' | 'color'> & 
   color: ColorType;
   dash?: boolean;
   label: string;
-  // The marker mirrors the chart's styling; more marker types can be added.
+  // Marker = The swatch, shape, line stroke, texture, or continuous color
+  // bars that mirror how data is styled on the chart.
+  // TODO: Expand supported marker types.
   marker?: boolean;
 };
 
