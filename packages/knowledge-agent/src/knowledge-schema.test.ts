@@ -137,6 +137,35 @@ describe('knowledge source schemas', () => {
     );
   });
 
+  it('accepts optional anatomy descriptions as strings for components and patterns', () => {
+    const part = {
+      label: '1',
+      region: 'root',
+      purpose: 'Provide access.',
+      availability: 'required',
+    };
+    for (const [definition, category] of [
+      [component, 'components'],
+      [pattern, 'patterns'],
+    ] as const) {
+      expect(validate({ ...definition, anatomy: [part] }, category)).toEqual(
+        [],
+      );
+      expect(
+        validate(
+          { ...definition, anatomy: [{ ...part, description: 'A control.' }] },
+          category,
+        ),
+      ).toEqual([]);
+      expect(
+        validate(
+          { ...definition, anatomy: [{ ...part, description: 42 }] },
+          category,
+        ).join('\n'),
+      ).toContain('/anatomy/0/description:');
+    }
+  });
+
   it('preserves free-form availability and both animation representations', () => {
     for (const animation of [
       ['expand'],

@@ -27,7 +27,8 @@ before regeneration; preserve human edits.
 3. Before Use cases, create exactly one simple primary `Example`, not a full
    task form or gallery. Never import/render a listing-card preview in MDX.
    Generate only the Anatomy table: no visual, diagram component, `Example`,
-   or anatomy-visual brief. A collaborator owns that manual asset.
+   or anatomy-visual brief, and no TODO comment for the visual. A collaborator
+   owns that manual asset.
    Under Variants, create one `###` subsection per YAML variant in YAML order,
    with concise prose explaining its configuration and when to use it; no
    variant summary table.
@@ -42,11 +43,14 @@ before regeneration; preserve human edits.
    import missing examples, or substitute vague one-line TODOs for briefs.
    Put a real `<div>` child around comments inside `Example` wrappers.
 5. For Do/Don't pairs, use `BestPracticeGroup` and the actual
-   `bestPractice={{ type: 'do' | 'dont', message: '...' }}` shape. Expand each
-   child's brief and keep it consistent with the YAML and message.
+   `bestPractice={{ type: 'do' | 'dont', message: '...' }}` shape. Copy each
+   approved YAML pair's text into the message verbatim, and expand each
+   child's brief so it stays consistent with the YAML and message.
 6. Include only existing layout/component imports and verified optional resource
-   URLs. Import/render `AccessibilitySection` only with integration's verified,
-   applicable WCAG data. Otherwise add a hidden assessment TODO and report it.
+   URLs. Record each missing docs, Figma, or Grommet source link as a Follow-up
+   for coverage/readiness. Import/render `AccessibilitySection` only with
+   integration's verified, applicable WCAG data. Otherwise add a hidden
+   assessment TODO and report it.
 7. Synchronize the structure entry's description with the approved YAML, author
    supported SEO copy, and align its `sections` with actual page headings.
    Preserve category/route and unrelated registration data.
