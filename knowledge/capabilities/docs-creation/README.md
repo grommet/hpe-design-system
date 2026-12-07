@@ -33,11 +33,11 @@ for every role. Executors apply the existing role specifications sequentially;
 the review executor is separate from the generation executor. No nested agents
 are needed for ordinary documentation creation.
 
-| Phase | Includes | Initial active-time budget |
-| --- | --- | --- |
-| Evidence and YAML | Integration, implementation exceptions, canonical definition | 8 minutes |
-| Page and examples | Approved MDX, examples, applicable Do/Don't pairs | 12 minutes |
-| Review and verification | Coverage, copy, validation, build, browser checklist | 10 minutes |
+| Phase                   | Includes                                                     | Initial active-time budget |
+| ----------------------- | ------------------------------------------------------------ | -------------------------- |
+| Evidence and YAML       | Integration, implementation exceptions, canonical definition | 8 minutes                  |
+| Page and examples       | Approved MDX, examples, applicable Do/Don't pairs            | 12 minutes                 |
+| Review and verification | Coverage, copy, validation, build, browser checklist         | 10 minutes                 |
 
 Budgets include tool/model waits but exclude human waits. At the deadline,
 persist progress and return a useful checkpoint rather than silently extending
@@ -55,7 +55,7 @@ input-based invalidation, dependency ordering, and checkpoint requirements.
 
 1. Ask whether the user wants to provide additional information, including RFCs,
    Figma files, implementation references, or decisions outside the repository.
-   Wait for the answer and collect the supplied context.
+   Explicitly request available Figma node links, and upstream Grommet documentation/source links. Wait for the answer and collect supplied context; omit unavailable links and record them as Follow-ups, never guesses.
 2. Run website integration first: establish identifiers, register the route and
    metadata, and create a render-safe page scaffold.
 3. Apply `populate-yaml-agent` to populate or validate the canonical definition.
@@ -68,7 +68,8 @@ input-based invalidation, dependency ordering, and checkpoint requirements.
 5. Generate MDX with hidden implementation briefs, not coded examples, and check
    the page presentation contract before implementing them.
 6. Generate examples, then Do/Don't previews, using both the approved YAML and
-   the hidden MDX briefs.
+   the hidden MDX briefs. Keep generated content within approved YAML; return
+   newly discovered claims for approval before adding them.
    Recheck presentation after insertion and after copy/repair edits.
 7. Review coverage/readiness and write `apps/docs/todos/TODO-<page-slug>.md`.
 8. Review copy.
@@ -81,6 +82,9 @@ barrels. When there are no approved Do/Don't pairs, record not applicable withou
 a separate agent launch. All later stages receive the user's additional context;
 it is not discarded after intake. Required checks and both human gates remain
 mandatory; budget expiry leaves the work a draft, not implicitly approved.
+New React example and preview modules use `.tsx` for JSX and `.ts` otherwise;
+never create `.js`/`.jsx` source files. Existing files are not renamed unless
+that change is explicitly approved.
 
 See the [workflow contract](docs/workflow.md), [page template](docs/COMPONENT_TEMPLATE.md),
 and [manifest](manifest.yaml).
