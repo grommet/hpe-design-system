@@ -16,4 +16,5 @@ export * from './ButtonGroup';
 export * from './EmptyState';
 export * from './Layer';
 export * from './ModalDialog';
+export * from './navigation/GlobalHeader';
 export * from './TextEmphasis';

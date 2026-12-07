@@ -26,7 +26,7 @@ import {
   VirtualStorage,
 } from '@hpe-design/icons-grommet';
 import { NavigationMenu } from '../../../patterns/NavigationMenu';
-import { GlobalHeader } from './global-header/GlobalHeader';
+import { DevicesGlobalHeader } from './global-header/DevicesGlobalHeader';
 import { defaultUser, UserContext } from './global-header/UserContext';
 import { AppContainer } from './layout/AppContainer';
 import {
@@ -133,7 +133,7 @@ export const DevicesCollection = () => {
       <AppContainer background={pageBackground}>
         <Grid columns={columns} rows={rows} areas={areas}>
           <Box gridArea="header">
-            <GlobalHeader />
+            <DevicesGlobalHeader />
           </Box>
           {showNav && (
             <Box gridArea="nav" pad="xsmall" flex={false}>

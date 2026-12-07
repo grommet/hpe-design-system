@@ -54,6 +54,8 @@ does not imply an officially supported design-system API.
 
 The devices collection and its supporting content live in
 `examples/data-collections/devices/`. The example includes copies of the docs
-global header, HPE logo assets, AppContainer, ContentPane, and server mock data.
-Their originals remain in the docs for other examples and can be removed after
-those consumers have been migrated.
+global header content, HPE logo assets, AppContainer, ContentPane, and server
+mock data. Its header uses the configurable `patterns/navigation/GlobalHeader`
+layout with example-provided identity and actions. The copied docs content
+remains local to the example; its originals remain in the docs for other
+consumers and can be removed after those consumers have been migrated.
