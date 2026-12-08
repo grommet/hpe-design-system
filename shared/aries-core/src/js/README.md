@@ -50,6 +50,25 @@ do not need to move as part of this change. Preserve reusable exports through
 the library entry point, but keep use-case examples out of it. An export alone
 does not imply an officially supported design-system API.
 
+## Devices collection example
+
+The devices collection and its use-case-specific content live in
+`examples/data-collections/devices/`. The example includes copies of the docs
+global header content, HPE logo assets, AppContainer, ContentPane, and server
+mock data. Its header uses the configurable `patterns/navigation/GlobalHeader`
+layout with example-provided identity and actions. The copied docs content
+remains local to the example; its originals remain in the docs for other
+consumers and can be removed after those consumers have been migrated.
+
+The `LegendItem`, `MetricValue`, and `SummaryCard` helpers are in
+`patterns/data-collections/` because their APIs are not tied to device data and
+are intended for reuse in other chart and dashboard examples. Their current
+consumer is the Devices example, so broader utility is not yet demonstrated.
+All three accept caller-provided values or content and use Grommet primitives.
+`LegendItem` is chart-specific; `MetricValue` currently displays an ascending
+trend icon; and the patterns use fixed internal layout and typography. They are
+not Grommet-importable components and have no corresponding HPE theme objects.
+
 ## Add resource wizard
 
 The add-resource wizard, its steps, and sample data live in

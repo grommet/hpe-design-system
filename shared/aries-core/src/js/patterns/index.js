@@ -16,5 +16,7 @@ export * from './ButtonGroup';
 export * from './EmptyState';
 export * from './Layer';
 export * from './ModalDialog';
+export * from './navigation/GlobalHeader';
+export * from './data-collections/index.ts';
 export * from './TextEmphasis';
 export * from './dialogs/CancellationLayer';
