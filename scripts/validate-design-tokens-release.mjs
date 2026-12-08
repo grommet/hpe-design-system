@@ -18,6 +18,7 @@ const changelog = fs.readFileSync(changelogPath, 'utf8');
 const expectedVersion = process.argv
   .find(argument => argument.startsWith('--version='))
   ?.split('=')[1];
+const alpha = process.argv.includes('--alpha');
 const requiredFiles = [
   'dist/esm/index.js',
   'dist/esm/index.d.ts',
@@ -51,7 +52,11 @@ const hasExactChangelogHeading = changelog
   .split(/\r?\n/)
   .some(line => line === `## ${packageJson.version}`);
 
-if (!hasExactChangelogHeading) {
+if (alpha && !/^3\.0\.0-alpha\.[1-9]\d*$/.test(packageJson.version)) {
+  failures.push(`Invalid CI alpha version: ${packageJson.version}`);
+}
+
+if (!alpha && !hasExactChangelogHeading) {
   failures.push(
     `CHANGELOG.md does not contain a heading for ${packageJson.version}`,
   );
