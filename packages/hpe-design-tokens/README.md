@@ -37,7 +37,7 @@ npm i hpe-design-tokens
 When the alpha channel is enabled, opt in with
 `npm install --save-exact hpe-design-tokens@alpha` or
 `pnpm add --save-exact hpe-design-tokens@alpha`. Alpha releases may contain
-breaking changes. The tag moves to the newest validated build; rerun the install
+breaking changes. The tag moves to the most recent validated build; rerun the install
 command to update the pinned version and lockfile. Install an exact
 `3.0.0-alpha.<number>` version to reproduce a build.
 See the [alpha publishing runbook](docs/OPERATIONS.md#v3-alpha-publishing) for
