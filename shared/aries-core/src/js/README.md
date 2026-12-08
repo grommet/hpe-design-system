@@ -49,3 +49,22 @@ Create `examples/` as needed; existing stories and their supporting examples
 do not need to move as part of this change. Preserve reusable exports through
 the library entry point, but keep use-case examples out of it. An export alone
 does not imply an officially supported design-system API.
+
+## Overview dashboard
+
+The overview dashboard and its sample data live in
+`examples/dashboards/overview/`. Its story lives in `../stories/examples/`.
+The example imports reusable patterns directly and is not exported from the
+library entry point.
+
+The shared card compositions live in `patterns/cards/`, and the global header
+building blocks live in `patterns/navigation/GlobalHeader/`. Dashboard
+building blocks such as `AppContainer`, `MetricValue`, `ServiceCard`, and the
+status helpers are also under `patterns/`; their placement can be refined
+alongside the other existing items.
+
+The example's `GlobalHeader/OverviewHeader.tsx` supplies the header pattern
+with its identity, user data, navigation, and actions. Its example-specific
+fixtures and health presentation remain alongside the dashboard. The overview
+sample user lives in `examples/shared/` and is not exported from the library
+entry point; the docs dashboard defines its own sample user.

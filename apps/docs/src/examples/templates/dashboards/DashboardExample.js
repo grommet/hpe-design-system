@@ -2,8 +2,14 @@
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext, useMemo, useState } from 'react';
 import { Box, Button, Text, Page, PageContent, Main } from 'grommet';
-import { defaultUser, GlobalHeader, UserContext } from '../global-header';
+import { GlobalHeader, UserContext } from '../global-header';
 import { DashboardGrid, DashboardFooter, Greeting } from '.';
+
+const defaultUser = {
+  firstName: 'John',
+  lastName: 'Doe',
+  email: 'john.doe@hpe.com',
+};
 
 export const DashboardExample = () => {
   const [user, setUser] = useState(defaultUser);

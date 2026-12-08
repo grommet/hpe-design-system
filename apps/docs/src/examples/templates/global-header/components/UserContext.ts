@@ -5,13 +5,11 @@ import {
   type SetStateAction,
 } from 'react';
 
-export const defaultUser = {
-  firstName: 'John',
-  lastName: 'Doe',
-  email: 'john.doe@hpe.com',
+export type User = {
+  firstName: string;
+  lastName: string;
+  email: string;
 };
-
-export type User = typeof defaultUser;
 
 type UserContextValue = {
   user: Partial<User> | undefined;
