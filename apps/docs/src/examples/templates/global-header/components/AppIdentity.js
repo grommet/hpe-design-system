@@ -6,6 +6,10 @@ import { Button, Box, ResponsiveContext, Text } from 'grommet';
 import { HpeLogo } from '../../../../components/content/AppIdentity';
 import { UserContext, MenuLayer } from '.';
 
+/** @type {import('react').ForwardRefExoticComponent<
+ * import('react').ComponentPropsWithoutRef<typeof Button> &
+ * { logoOnly?: boolean } & import('react').RefAttributes<HTMLAnchorElement>
+ * >} */
 export const AppIdentity = forwardRef(
   ({ href, logoOnly, title, ...rest }, ref) => {
     const { user } = useContext(UserContext);

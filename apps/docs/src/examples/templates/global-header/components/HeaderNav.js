@@ -60,7 +60,7 @@ const UserDetails = () => {
         pad={{ horizontal: '3xsmall', vertical: 'xsmall' }}
       >
         <Button label="My Profile" />
-        <Button label="Sign Out" onClick={() => setUser()} />
+        <Button label="Sign Out" onClick={() => setUser(undefined)} />
       </Box>
     </Box>
   );
