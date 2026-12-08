@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import { createContext, useContext, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import styled from 'styled-components';
 import {
@@ -14,19 +14,8 @@ import {
   type ThemeType,
 } from 'grommet';
 import { Add, Close, Down, More, Send } from '@hpe-design/icons-grommet';
-import { TextEmphasis } from '@shared/aries-core';
-
-type CopilotPanelContextValue = {
-  raisedBackground?: string;
-};
-
-// Lets transcript content (bubbles, cards) pick up the panel's raised
-// surface without each message needing to be told.
-const CopilotPanelContext = createContext<CopilotPanelContextValue>({
-  raisedBackground: undefined,
-});
-
-export const useCopilotPanel = () => useContext(CopilotPanelContext);
+import { TextEmphasis } from '../../../../patterns/TextEmphasis';
+import { CopilotPanelContext, useCopilotPanel } from './CopilotPanelContext';
 
 // Match the focus indicator's rounding to the prompt's container.
 type RadiusTheme = ThemeType & { global: { radius: Record<string, string> } };

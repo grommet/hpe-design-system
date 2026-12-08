@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { ReactNode } from 'react';
 import { Box, Card, CardBody, CardHeader, Grid, Heading, Text } from 'grommet';
-import { MetricValue } from './MetricValue';
+import { MetricValue } from '../../../patterns/MetricValue';
 import { formatDate, subscription, surfaceBackground } from './data';
 
 type SummaryCardProps = {
@@ -38,16 +38,20 @@ export const SubscriptionSummary = () => (
         title="Subscription"
         detail={`Since ${formatDate(subscription.started)}.`}
       >
-        <MetricValue value="Started" />
+        <MetricValue value="Started" size="xxlarge" />
       </SummaryCard>
       <SummaryCard
         title="Expires in"
         detail={`Renewal due on ${formatDate(subscription.renewal)}.`}
       >
-        <MetricValue value={subscription.daysRemaining} unit="Days" />
+        <MetricValue
+          value={subscription.daysRemaining}
+          unit="Days"
+          size="xxlarge"
+        />
       </SummaryCard>
       <SummaryCard title="Devices assigned">
-        <MetricValue value={subscription.deviceCount} />
+        <MetricValue value={subscription.deviceCount} size="xxlarge" />
       </SummaryCard>
     </Grid>
   </Box>

@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import serversData from '../../../../../data/mockData/servers.json';
+import serversData from './servers.json';
 
 // Use the current theme's surfaces for light and dark mode until the
 // background.surface.* tokens are available.
@@ -28,10 +28,10 @@ export const formatDate = (date: Date) =>
     year: 'numeric',
   });
 
-// Devices are sourced from the shared servers dataset. Fields it does not
-// carry (device type, site, support status) are derived deterministically
+// Devices are sourced from a copy of the docs servers dataset. Fields it does
+// not carry (device type, site, support status) are derived deterministically
 // from each record's id so the list is stable across renders and no new
-// mock data is added to the system.
+// mock records are invented.
 const hash = (value: string) =>
   Array.from(value).reduce(
     (acc, char) => (acc * 31 + char.charCodeAt(0)) % 2 ** 32,

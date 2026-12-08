@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import { useContext, useMemo, useState } from 'react';
-import type { ComponentProps, MouseEvent, SetStateAction } from 'react';
+import type { ComponentProps, MouseEvent } from 'react';
 import styled from 'styled-components';
 import {
+  Anchor,
   Box,
   Collapsible,
   Grid,
@@ -17,6 +18,7 @@ import {
   Tab,
   Tabs,
   ThemeContext,
+  type ThemeType,
 } from 'grommet';
 import {
   Apps,
@@ -24,37 +26,46 @@ import {
   Cloud,
   Console,
   Cube,
+  Left,
   Storage,
   VirtualStorage,
 } from '@hpe-design/icons-grommet';
-import { NavigationMenu } from '@shared/aries-core';
-import { defaultUser, GlobalHeader, UserContext } from '../global-header';
-import { AppContainer } from '../page-layouts/components';
-import { ReverseAnchor } from '../ReverseAnchor';
-import {
-  CopilotConversation,
-  CopilotPanel,
-  SubscribedDevices,
-  SubscriptionSummary,
-} from './content/subscription';
+import { AppContainer } from '../../../patterns/AppContainer/AppContainer';
+import { NavigationMenu } from '../../../patterns/NavigationMenu';
+import { UserContext } from '../../../patterns/navigation/GlobalHeader';
+import type { User } from '../../../patterns/navigation/GlobalHeader';
+import { defaultUser } from '../../shared/defaultUser';
+import { CopilotPanel } from './assistant/CopilotPanel';
+import { SubscriptionHeader } from './GlobalHeader/SubscriptionHeader';
+import { CopilotConversation } from './CopilotConversation';
+import { SubscribedDevices } from './SubscribedDevices';
+import { SubscriptionSummary } from './SubscriptionSummary';
 import {
   followUpPrompts,
   pageBackground,
   raisedBackground,
   subscription,
   surfaceBackground,
-} from './content/subscription/data';
+} from './data';
 
 const assistantName = 'GreenLake Copilot';
 const assistantToggleId = 'copilot-toggle';
 const assistantPanelId = 'copilot-panel';
 
+// styled-components types `theme` as its empty DefaultTheme; read the Grommet
+// sizes this slot needs from the theme the Grommet provider supplies.
+type SlotTheme = ThemeType & {
+  global: { edgeSize: Record<string, string>; size: Record<string, string> };
+};
+
 // Size the grid column along with its content so the page reflows smoothly.
 const AssistantPanelSlot = styled(Box)<{ $open: boolean }>`
-  width: ${({ $open, theme: { global } }) =>
-    $open
+  width: ${({ $open, theme }) => {
+    const { global } = theme as SlotTheme;
+    return $open
       ? `calc(${global.size.medium} + 2 * ${global.edgeSize.xsmall})`
-      : '0px'};
+      : '0px';
+  }};
   transition: width 200ms ease-in-out;
 `;
 
@@ -143,15 +154,8 @@ function DetailsTabs() {
 
 export const SubscriptionDetails = () => {
   const size = useContext(ResponsiveContext);
-  const [user, setUser] = useState<typeof defaultUser | undefined>(defaultUser);
-  const contextValue = useMemo(
-    () => ({
-      user: user ?? {},
-      setUser: (value?: SetStateAction<typeof defaultUser | undefined>) =>
-        setUser(value),
-    }),
-    [user],
-  );
+  const [user, setUser] = useState<User | undefined>(defaultUser);
+  const contextValue = useMemo(() => ({ user, setUser }), [user]);
   // The assistant is open on arrival so the page is seen with its answer.
   const [assistantOpen, setAssistantOpen] = useState(true);
 
@@ -186,7 +190,7 @@ export const SubscriptionDetails = () => {
             the header, navigation, and assistant stay in place. */}
         <Grid columns={columns} rows={rows} areas={areas} height="100vh">
           <Box gridArea="header">
-            <GlobalHeader
+            <SubscriptionHeader
               assistant={{
                 id: assistantToggleId,
                 label: assistantName,
@@ -220,7 +224,8 @@ export const SubscriptionDetails = () => {
                     title={subscription.key}
                     subtitle={`${subscription.tier} • ${subscription.product}`}
                     parent={
-                      <ReverseAnchor
+                      <Anchor
+                        icon={<Left />}
                         label="Device subscriptions"
                         href="#"
                         onClick={openSubscriptions}

@@ -1,15 +1,12 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
-import { SubscriptionDetails } from
-  // @ts-expect-error apps/docs is a Storybook webpack alias.
-  'apps/docs/src/examples/templates/data-collections/SubscriptionDetails';
-import SubscriptionDetailsSource from
-  // @ts-expect-error TypeScript can't resolve webpack's ?raw query syntax
-  'apps/docs/src/examples/templates/data-collections/SubscriptionDetails.tsx?raw';
+import { SubscriptionDetails } from '../js/examples/data-collections/subscription-details/SubscriptionDetails';
+// @ts-expect-error TypeScript can't resolve webpack's ?raw query syntax
+import SubscriptionDetailsSource from '../js/examples/data-collections/subscription-details/SubscriptionDetails.tsx?raw';
 
 const meta = {
-  title: 'Patterns/Data collections',
+  title: 'Examples/Data collections',
   parameters: {
     layout: 'fullscreen',
     controls: { disable: true },

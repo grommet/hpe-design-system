@@ -1,13 +1,10 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext } from 'react';
-import PropTypes from 'prop-types';
 import { Header, ResponsiveContext } from 'grommet';
 import { AppIdentity, HeaderNav, UserContext } from '.';
 
-// `assistant` adds the AI assistant toggle to the header's global services.
-// Omit it for applications without an assistant.
-export const GlobalHeader = ({ assistant }) => {
+export const GlobalHeader = () => {
   const size = useContext(ResponsiveContext);
   const { user } = useContext(UserContext);
   return (
@@ -22,17 +19,7 @@ export const GlobalHeader = ({ assistant }) => {
       }}
     >
       <AppIdentity title="Service Name" />
-      {user && <HeaderNav assistant={assistant} />}
+      {user && <HeaderNav />}
     </Header>
   );
-};
-
-GlobalHeader.propTypes = {
-  assistant: PropTypes.shape({
-    id: PropTypes.string,
-    label: PropTypes.string,
-    open: PropTypes.bool,
-    onToggle: PropTypes.func.isRequired,
-    controls: PropTypes.string,
-  }),
 };

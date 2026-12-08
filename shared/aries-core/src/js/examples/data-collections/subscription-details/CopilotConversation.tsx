@@ -2,15 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { ReactNode } from 'react';
 import { Box, Card, CardBody, CardHeader, Paragraph, Text } from 'grommet';
-import { TextEmphasis } from '@shared/aries-core';
-import { AssistantMessage, UserMessage, useCopilotPanel } from './CopilotPanel';
-import { MetricValue, type MetricValueProps } from './MetricValue';
+import {
+  MetricValue,
+  type MetricValueProps,
+} from '../../../patterns/MetricValue';
+import { TextEmphasis } from '../../../patterns/TextEmphasis';
+import { AssistantMessage, UserMessage } from './assistant/CopilotPanel';
+import { useCopilotPanel } from './assistant/CopilotPanelContext';
 import { refreshSavings, subscription } from './data';
 
-type SavingProps = Omit<
-  MetricValueProps,
-  'size' | 'trendDirection' | 'unitSize'
-> & {
+type SavingProps = Omit<MetricValueProps, 'size' | 'trendDirection'> & {
   children: ReactNode;
   label: string;
 };
@@ -20,12 +21,7 @@ type SavingProps = Omit<
 const Saving = ({ children, label, ...metric }: SavingProps) => (
   <Box gap="xxsmall">
     <TextEmphasis>{label}</TextEmphasis>
-    <MetricValue
-      size="3xl"
-      trendDirection="down"
-      unitSize="xsmall"
-      {...metric}
-    />
+    <MetricValue size="3xl" trendDirection="down" {...metric} />
     <Text size="xsmall">{children}</Text>
   </Box>
 );
