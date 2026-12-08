@@ -72,6 +72,7 @@ A stage can alias a variable from an upstream file only after that file has
 published it and the variable is already used in the stage's own file, for
 example through one alias made by hand. Until then the stage fails with
 `ALIAS_NOT_FOUND`.
+
 ## v3 Alpha Publishing
 
 The existing `design-tokens-publish.yml` workflow builds the pushed head of
