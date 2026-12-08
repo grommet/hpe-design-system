@@ -56,6 +56,6 @@ The add-resource wizard, its steps, and sample data live in
 `examples/wizard/add-resource/`. Its Storybook story remains in
 `../stories/wizard.stories.js`. Its form sections use the theme's wizard
 content surface. The reusable cancellation dialog lives in
-`patterns/dialogs/CancellationLayer/`; the docs wizard examples retain their
-existing cancellation dialog. The add-resource example is not exported from
-the library entry point.
+`patterns/dialogs/CancellationLayer/` and is used by both the add-resource and
+docs wizard examples. The add-resource example is not exported from the library
+entry point.

@@ -186,6 +186,11 @@ export const ResourceDetailsStep = () => {
             />
           </FormField>
           <Box
+            alignSelf={
+              !mobile && (errors.resourceId || errors.clusterName)
+                ? 'center'
+                : undefined
+            }
             justify="end"
             pad={mobile ? undefined : theme.formField.content.margin}
           >
