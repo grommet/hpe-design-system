@@ -90,7 +90,7 @@ export const CarbonEmissionsCard = ({
         <LegendItem
           color={target.color}
           label={`${target.label} ${tonnes(carbon.dailyTarget)}`}
-          dash
+          marker="dashed"
         />
       </Box>
     }
