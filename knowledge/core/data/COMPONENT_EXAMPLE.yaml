@@ -3,6 +3,7 @@ name: Menu
 description:
   Button that opens a dropdown menu with a list of actions or navigation
   items.
+importPath: grommet
 props:
   - name: items
     type:
@@ -36,6 +37,14 @@ usage:
     - Do not use Menu for primary navigation — use Nav with Anchors.
     - Do not nest menus within menus.
     - Avoid too many items — consider grouping or sub-navigation.
+rules:
+  - id: menu-limit-options
+    statement: Avoid adding too many options under one menu.
+    rationale: Too many options can make the actions hard to scan.
+    relatedTo:
+      - kind: external
+        label: Menu best practices
+        url: https://design-system.hpe.design/components/menu
 variants:
   - name: label-only
     description: Text label as the trigger button with an implicit chevron indicator.
@@ -71,16 +80,19 @@ examples:
 anatomy:
   - label: '1'
     region: Menu button
-    purpose: Opens the menu when clicked.
+    description: The button that opens the menu.
+    purpose: Gives users access to the menu's actions or navigation items.
     availability: required
     notes: Can include a label, icon, or both.
   - label: 1a
     region: Button label
-    purpose: Describes the menu's function or the category of actions.
+    description: The text displayed on the menu button.
+    purpose: Helps users identify the menu's function or category of actions.
     availability: optional
   - label: 1b
     region: Button icon
-    purpose: Provides a visual cue that the menu can be opened or closed.
+    description: The icon displayed on the menu button.
+    purpose: Helps users recognize the menu or its expand and collapse behavior.
     availability: optional
     notes:
       Typically an arrow or chevron to indicate expand/collapse. For icon-only
@@ -88,24 +100,29 @@ anatomy:
       gear, overflow dots).
   - label: '2'
     region: Drop container
-    purpose: Holds and displays the list of menu items when the menu is expanded.
+    description: The container displayed when the menu is expanded.
+    purpose: Keeps the menu items together and available for selection.
     availability: required
   - label: '3'
     region: Menu item
-    purpose: Represents an individual action within the menu.
+    description: An individual action or navigation item in the menu.
+    purpose: Gives users an option to select.
     availability: required
     notes: Items should be organized logically.
   - label: 3a
     region: Item label
-    purpose: Communicates the specific action to the user.
+    description: The text displayed on a menu item.
+    purpose: Helps users identify the action or destination.
     availability: required
   - label: 3b
     region: Item icon
-    purpose: Provides a quick visual reference for the action.
+    description: The icon displayed alongside a menu item.
+    purpose: Helps users recognize the action or destination.
     availability: optional
   - label: '4'
     region: Divider
-    purpose: Separates groups of related actions.
+    description: A visual separator between groups of menu items.
+    purpose: Helps users distinguish groups of related actions.
     availability: optional
 behaviors:
   interactiveStates:
