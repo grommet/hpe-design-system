@@ -68,3 +68,13 @@ All three accept caller-provided values or content and use Grommet primitives.
 `LegendItem` is chart-specific; `MetricValue` currently displays an ascending
 trend icon; and the patterns use fixed internal layout and typography. They are
 not Grommet-importable components and have no corresponding HPE theme objects.
+
+## Add resource wizard
+
+The add-resource wizard, its steps, and sample data live in
+`examples/wizard/add-resource/`. Its Storybook story remains in
+`../stories/wizard.stories.js`. Its form sections use the theme's wizard
+content surface. The reusable cancellation dialog lives in
+`patterns/dialogs/CancellationLayer/` and is used by both the add-resource and
+docs wizard examples. The add-resource example is not exported from the library
+entry point.
