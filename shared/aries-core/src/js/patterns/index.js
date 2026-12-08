@@ -17,3 +17,4 @@ export * from './EmptyState';
 export * from './Layer';
 export * from './ModalDialog';
 export * from './TextEmphasis';
+export * from './dialogs/CancellationLayer';

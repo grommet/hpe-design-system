@@ -49,3 +49,13 @@ Create `examples/` as needed; existing stories and their supporting examples
 do not need to move as part of this change. Preserve reusable exports through
 the library entry point, but keep use-case examples out of it. An export alone
 does not imply an officially supported design-system API.
+
+## Add resource wizard
+
+The add-resource wizard, its steps, and sample data live in
+`examples/wizard/add-resource/`. Its Storybook story remains in
+`../stories/wizard.stories.js`. Its form sections use the theme's wizard
+content surface. The reusable cancellation dialog lives in
+`patterns/dialogs/CancellationLayer/` and is used by both the add-resource and
+docs wizard examples. The add-resource example is not exported from the library
+entry point.

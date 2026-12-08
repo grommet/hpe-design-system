@@ -17,8 +17,8 @@ import {
   TextInput,
 } from 'grommet';
 import { Checkmark } from '@hpe-design/icons-grommet';
+import { CancellationLayer } from '@shared/aries-core';
 import {
-  CancellationLayer,
   Error,
   StepFooter,
   StepContent,
@@ -277,7 +277,11 @@ export const WizardValidationExample = ({ containerRef }) => {
       {open && (
         <CancellationLayer
           target={containerRef && containerRef.current}
+          title="Wizard Title"
           onSetOpen={setOpen}
+          full={['xsmall', 'small'].includes(size)}
+          onClickOutside={() => setOpen(false)}
+          onExit={() => setFormValues(defaultFormValues)}
         />
       )}
     </WizardContext.Provider>
