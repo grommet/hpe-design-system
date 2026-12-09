@@ -90,6 +90,9 @@ the categorization criteria below:
   configurable APIs, so they belong under `examples/dashboards/overview/`.
   Their sample data stays with the example and is not exported from the
   library entry point.
+  The Storybook story is grouped under `Patterns/Dashboards/Overview` to
+  showcase the reusable patterns composed in the example; that title does not
+  classify the full dashboard composition as a reusable pattern.
 
 The library entry point exports the dashboard's `MetricValue` as
 `DashboardMetricValue` to distinguish it from the data-collection pattern.
