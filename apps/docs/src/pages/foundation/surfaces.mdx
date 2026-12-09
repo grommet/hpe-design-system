@@ -24,9 +24,9 @@ A floating layer sits over the page rather than in it, so that a menu, a dialog,
 | Role | Design token | Example light | Example dark | Definition |
 | --- | --- | --- | --- | --- |
 | Page (root surface) | `background.surface.base` | placeholder image | placeholder image | The surface a page or canvas is built on. Content and containers sit on it. |
-| Tone | `background.surface.tone.1` | placeholder image | placeholder image | A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`. |
-| Tone | `background.surface.tone.2` | placeholder image | placeholder image | A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`. |
-| Floating (root surface) | `background.surface.floating` | placeholder image | placeholder image | The root surface for a floating layer. See [what counts as floating](#what-counts-as-floating). |
+| Tone | `background.surface.tone.1` | placeholder image | placeholder image | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
+| Tone | `background.surface.tone.2` | placeholder image | placeholder image | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
+| Floating (root surface) | `background.surface.floating` | placeholder image | placeholder image | <span>The root surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
 
 `background.surface.tone.2` can be the same color as the page or a floating layer, which is why it is used on `background.surface.tone.1`. A container that should match what is behind it takes no surface.
 
@@ -62,8 +62,8 @@ A surface is a structural fill: the page, a container, or a floating layer. It t
 
 | Need | Use | Why it is not a surface |
 | --- | --- | --- |
-| A fill that carries meaning, such as a status banner or alert region | A status background such as `background.info` or `background.critical` | It signals a state, not a boundary. |
-| Emphasis through color, such as a promotional panel | An accent background such as `background.accent.blue.weak`, used sparingly | It draws attention with color. It does not group or separate. |
+| A fill that carries meaning, such as a status banner or alert region | <span>A status background such as `background.info` or `background.critical`</span> | It signals a state, not a boundary. |
+| Emphasis through color, such as a promotional panel | <span>An accent background such as `background.accent.blue.weak`, used sparingly</span> | It draws attention with color. It does not group or separate. |
 | A small fill inside a component, such as a table header band, a card footer, or a chip | `background.contrast` | It is local to the component. |
 | A container that must stand apart from both tones | A named background design token outside the surface set. Raise it with the design system team. | It is a deliberate exception, not a third tone. |
 
