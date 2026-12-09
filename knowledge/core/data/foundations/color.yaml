@@ -10,7 +10,7 @@ description: >
 rules:
   - id: color-use-semantic-roles
     statement: >
-      Choose color by target and role, such as background-front,
+      Choose color by target and role, such as background-surface-tone-1,
       text-strong, border-weak, or icon-critical. Never use a hex value, an
       rgb value, a base palette color, or a target-less alias such as
       status-warning.
