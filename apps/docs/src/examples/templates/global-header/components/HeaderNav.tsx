@@ -5,39 +5,16 @@ import { Box, Button, DropButton, Nav, ResponsiveContext, Text } from 'grommet';
 import { Help, Home } from '@hpe-design/icons-grommet';
 import { TextEmphasis } from '@shared/aries-core';
 import { UserContext } from '.';
+import type { User } from './UserContext';
 import { UserAvatar } from './UserAvatar';
 
-const getInitials = ({ firstName = '', lastName = '' }) =>
+const getInitials = ({ firstName = '', lastName = '' }: Partial<User>) =>
   `${firstName.charAt(0)}${lastName.charAt(0)}`;
 
-export const HeaderNav = () => {
-  const size = useContext(ResponsiveContext);
-  const { user } = useContext(UserContext);
-  const [open, setOpen] = useState();
-
-  return user ? (
-    <Nav align="center" direction="row" gap="xsmall">
-      {!['xsmall', 'small'].includes(size) && (
-        <>
-          <Button icon={<Help />} a11yTitle="Help" title="Help" />
-          <Button icon={<Home />} a11yTitle="Home" title="Home" />
-        </>
-      )}
-      <DropButton
-        dropContent={<UserDetails />}
-        dropProps={{ align: { top: 'bottom', right: 'right' } }}
-        open={open}
-        onOpen={() => setOpen(true)}
-        onClose={() => setOpen(false)}
-      >
-        <UserAvatar initials={getInitials(user)} />
-      </DropButton>
-    </Nav>
-  ) : null;
-};
-
-const UserDetails = () => {
+function UserDetails() {
   const { user, setUser } = useContext(UserContext);
+  if (!user) return null;
+
   return (
     <Box width="medium">
       <Box pad="medium" direction="row" gap="xsmall">
@@ -64,4 +41,30 @@ const UserDetails = () => {
       </Box>
     </Box>
   );
+}
+
+export const HeaderNav = () => {
+  const size = useContext(ResponsiveContext);
+  const { user } = useContext(UserContext);
+  const [open, setOpen] = useState<boolean>();
+
+  return user ? (
+    <Nav align="center" direction="row" gap="xsmall">
+      {!['xsmall', 'small'].includes(size) && (
+        <>
+          <Button icon={<Help />} a11yTitle="Help" title="Help" />
+          <Button icon={<Home />} a11yTitle="Home" title="Home" />
+        </>
+      )}
+      <DropButton
+        dropContent={<UserDetails />}
+        dropProps={{ align: { top: 'bottom', right: 'right' } }}
+        open={open}
+        onOpen={() => setOpen(true)}
+        onClose={() => setOpen(false)}
+      >
+        <UserAvatar initials={getInitials(user)} />
+      </DropButton>
+    </Nav>
+  ) : null;
 };

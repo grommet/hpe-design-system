@@ -1,16 +1,19 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React, { forwardRef, useContext } from 'react';
-import PropTypes from 'prop-types';
+import type { ComponentPropsWithoutRef } from 'react';
 import { Button, Box, ResponsiveContext, Text } from 'grommet';
 import { HpeLogo } from '../../../../components/content/AppIdentity';
 import { UserContext, MenuLayer } from '.';
 
-/** @type {import('react').ForwardRefExoticComponent<
- * import('react').ComponentPropsWithoutRef<typeof Button> &
- * { logoOnly?: boolean } & import('react').RefAttributes<HTMLAnchorElement>
- * >} */
-export const AppIdentity = forwardRef(
+type AppIdentityProps = ComponentPropsWithoutRef<typeof Button> & {
+  logoOnly?: boolean;
+};
+
+export const AppIdentity = forwardRef<
+  HTMLAnchorElement | HTMLButtonElement,
+  AppIdentityProps
+>(
   ({ href, logoOnly, title, ...rest }, ref) => {
     const { user } = useContext(UserContext);
     const size = useContext(ResponsiveContext);
@@ -23,7 +26,19 @@ export const AppIdentity = forwardRef(
       >
         {/* menu is only available when user is logged in */}
         {user && <MenuLayer />}
-        <Button href={href} ref={ref} {...rest} plain>
+        <Button
+          href={href}
+          ref={(node: HTMLAnchorElement | HTMLButtonElement | null) => {
+            if (typeof ref === 'function') return ref(node);
+            if (ref) {
+              const refObject = ref;
+              refObject.current = node;
+            }
+            return undefined;
+          }}
+          {...rest}
+          plain
+        >
           <Box
             direction="row"
             align="center"
@@ -50,9 +65,3 @@ export const AppIdentity = forwardRef(
     );
   },
 );
-
-AppIdentity.propTypes = {
-  logoOnly: PropTypes.bool,
-  href: PropTypes.string,
-  title: PropTypes.string,
-};
