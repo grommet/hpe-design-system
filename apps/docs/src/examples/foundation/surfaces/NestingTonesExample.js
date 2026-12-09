@@ -83,22 +83,36 @@ export const NestingTonesExample = () => {
   const breakpoint = useContext(ResponsiveContext);
   const stacked = ['xsmall', 'small'].includes(breakpoint);
 
+  // Side by side, the floating layer takes half the row and sits over the
+  // end of the page. Stacked, the page takes a whole row and the floating
+  // layer wraps to the end of the next one, over the bottom of the page.
+  // Either way, the page's padding keeps its content clear of the layer.
+  const pageLayout = stacked
+    ? {
+        basis: 'full',
+        flex: false,
+        pad: { horizontal: 'medium', top: 'medium', bottom: 'xlarge' },
+      }
+    : {
+        flex: true,
+        pad: { vertical: 'medium', left: 'medium', right: OVERLAP.across },
+      };
+  const floatingLayout = stacked
+    ? {
+        basis: 'medium',
+        flex: 'shrink',
+        margin: { horizontal: 'medium', top: `-${OVERLAP.down}` },
+      }
+    : {
+        basis: '1/2',
+        flex: false,
+        margin: { vertical: 'medium', left: `-${OVERLAP.across}` },
+      };
+
   return (
     <Box background={{ color: BACKDROP }} round="medium" pad="large">
-      <Box direction={stacked ? 'column' : 'row'}>
-        {/* The page. Its padding keeps the content clear of the part the
-            floating layer covers. */}
-        <Surface
-          name="base"
-          round="large"
-          pad={
-            stacked
-              ? { horizontal: 'medium', top: 'medium', bottom: 'xlarge' }
-              : { vertical: 'medium', left: 'medium', right: OVERLAP.across }
-          }
-          gap="medium"
-          flex={!stacked}
-        >
+      <Box direction="row" wrap={stacked} justify="end">
+        <Surface name="base" round="large" gap="medium" {...pageLayout}>
           <Box direction="row" justify="between" align="center">
             <Label name="base" />
             <Box direction="row" gap="small" flex={false}>
@@ -119,20 +133,16 @@ export const NestingTonesExample = () => {
             <Lines widths={['70%', '45%']} />
           </Surface>
         </Surface>
-        {/* The floating layer. A negative margin sits it over the page. */}
+        {/* A negative margin sits the floating layer over the page. It is
+            never wider than a medium container. */}
         <Surface
           name="floating"
           elevation="large"
           round="large"
           pad="medium"
           gap="medium"
-          flex={false}
-          basis={stacked ? undefined : '1/2'}
-          margin={
-            stacked
-              ? { horizontal: 'medium', top: `-${OVERLAP.down}` }
-              : { vertical: 'medium', left: `-${OVERLAP.across}` }
-          }
+          width={{ max: 'medium' }}
+          {...floatingLayout}
         >
           <Box gap="small">
             <Label name="floating" />
