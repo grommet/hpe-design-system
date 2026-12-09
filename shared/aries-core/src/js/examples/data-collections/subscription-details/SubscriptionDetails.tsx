@@ -43,7 +43,6 @@ import { SubscriptionSummary } from './SubscriptionSummary';
 import {
   followUpPrompts,
   pageBackground,
-  raisedBackground,
   subscription,
   surfaceBackground,
 } from './data';
@@ -176,7 +175,6 @@ export const SubscriptionDetails = () => {
     id: assistantPanelId,
     title: assistantName,
     background: surfaceBackground,
-    raisedBackground,
     disclaimer: `${assistantName} is AI and can make mistakes.`,
     placeholder: 'Ask anything about HPE GreenLake...',
     prompts: followUpPrompts,

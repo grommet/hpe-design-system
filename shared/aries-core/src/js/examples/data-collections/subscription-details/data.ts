@@ -6,7 +6,7 @@ import serversData from './servers.json';
 // background.surface.* tokens are available.
 export const pageBackground = 'background-back';
 export const surfaceBackground = 'background-front';
-// Surfaces within the panel, such as message bubbles, cards, and the composer.
+// Surfaces within the panel, such as message bubbles and cards.
 export const raisedBackground = 'background-back';
 
 export const subscription = {

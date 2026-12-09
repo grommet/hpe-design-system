@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import styled from 'styled-components';
 import {
@@ -15,7 +15,6 @@ import {
 } from 'grommet';
 import { Add, Close, Down, More, Send } from '@hpe-design/icons-grommet';
 import { TextEmphasis } from '../../../../patterns/TextEmphasis';
-import { CopilotPanelContext, useCopilotPanel } from './CopilotPanelContext';
 
 // Match the focus indicator's rounding to the prompt's container.
 type RadiusTheme = ThemeType & { global: { radius: Record<string, string> } };
@@ -46,22 +45,21 @@ type MessageProps = {
   children: ReactNode;
 };
 
-// Message authored by the user, shown as a bubble aligned to the end.
-export const UserMessage = ({ children }: MessageProps) => {
-  const { raisedBackground } = useCopilotPanel();
-  return (
-    <Box pad={{ left: 'medium' }}>
-      <Box
-        alignSelf="end"
-        background={raisedBackground}
-        round="medium"
-        pad="xsmall"
-      >
-        <Paragraph margin="none">{children}</Paragraph>
-      </Box>
-    </Box>
-  );
+type UserMessageProps = MessageProps & {
+  background?: string;
 };
+
+// Message authored by the user, shown as a bubble aligned to the end.
+export const UserMessage = ({
+  background = 'background-back',
+  children,
+}: UserMessageProps) => (
+  <Box pad={{ left: 'medium' }}>
+    <Box alignSelf="end" background={background} round="medium" pad="xsmall">
+      <Paragraph margin="none">{children}</Paragraph>
+    </Box>
+  </Box>
+);
 
 // Reply from the assistant. Flows as plain text with room on the end for
 // the user's bubbles to sit against; rich content such as cards is passed
@@ -134,14 +132,12 @@ type CopilotPanelProps = Omit<
   onPrompt?: (prompt: string) => void;
   placeholder?: string;
   prompts?: string[];
-  raisedBackground?: string;
   title: string;
 };
 
 // Context pane for the AI assistant: a titled header, a scrolling
 // transcript, optional follow-up prompts, and a composer pinned to the end.
-// `background` is the pane surface; `raisedBackground` is used for anything
-// sitting on it, such as the user's bubbles and transcript cards.
+// `background` is the pane surface.
 export const CopilotPanel = ({
   background = 'background-front',
   children,
@@ -150,87 +146,76 @@ export const CopilotPanel = ({
   onPrompt,
   placeholder = 'Ask anything…',
   prompts = [],
-  raisedBackground = 'background-back',
   title,
   ...rest
 }: CopilotPanelProps) => {
   const [draft, setDraft] = useState('');
-  const contextValue = useMemo(
-    () => ({ raisedBackground }),
-    [raisedBackground],
-  );
   return (
-    <CopilotPanelContext.Provider value={contextValue}>
-      <Box
-        as="aside"
-        aria-label={title}
-        background={background}
-        round="large"
-        fill="vertical"
-        overflow="hidden"
-        {...rest}
+    <Box
+      as="aside"
+      aria-label={title}
+      background={background}
+      round="large"
+      fill="vertical"
+      overflow="hidden"
+      {...rest}
+    >
+      <Header
+        pad={{ horizontal: '3xsmall', vertical: 'xxsmall' }}
+        gap="xsmall"
+        flex={false}
       >
-        <Header
-          pad={{ horizontal: '3xsmall', vertical: 'xxsmall' }}
-          gap="xsmall"
-          flex={false}
-        >
-          <Menu
-            icon={<More />}
-            a11yTitle={`${title} options`}
-            dropAlign={{ top: 'bottom', left: 'left' }}
-            items={[
-              { label: 'New conversation' },
-              { label: 'Conversation history' },
-              { label: 'Clear conversation' },
-            ]}
-          />
-          <TextEmphasis truncate>{title}</TextEmphasis>
-          <Button
-            icon={<Close />}
-            a11yTitle={`Close ${title}`}
-            onClick={onClose}
-          />
-        </Header>
-        <Box
-          flex
-          overflow="auto"
-          pad={{ horizontal: 'medium', bottom: 'small' }}
-        >
-          <Box gap="medium" flex={false}>
-            <Box role="log" aria-label="Conversation">
-              {children}
-            </Box>
-            {prompts.length > 0 && (
-              <Box gap="xxsmall" flex={false}>
-                {prompts.map(prompt => (
-                  <FollowUpPrompt
-                    key={prompt}
-                    label={prompt}
-                    onClick={() => {
-                      setDraft(prompt);
-                      onPrompt?.(prompt);
-                    }}
-                  />
-                ))}
-              </Box>
-            )}
+        <Menu
+          icon={<More />}
+          a11yTitle={`${title} options`}
+          dropAlign={{ top: 'bottom', left: 'left' }}
+          items={[
+            { label: 'New conversation' },
+            { label: 'Conversation history' },
+            { label: 'Clear conversation' },
+          ]}
+        />
+        <TextEmphasis truncate>{title}</TextEmphasis>
+        <Button
+          icon={<Close />}
+          a11yTitle={`Close ${title}`}
+          onClick={onClose}
+        />
+      </Header>
+      <Box flex overflow="auto" pad={{ horizontal: 'medium', bottom: 'small' }}>
+        <Box gap="medium" flex={false}>
+          <Box role="log" aria-label="Conversation">
+            {children}
           </Box>
-        </Box>
-        <Box pad="small" gap="xsmall" flex={false}>
-          <Composer
-            draft={draft}
-            onDraftChange={setDraft}
-            placeholder={placeholder}
-            productName={title}
-          />
-          {disclaimer && (
-            <Text size="xsmall" textAlign="center">
-              {disclaimer}
-            </Text>
+          {prompts.length > 0 && (
+            <Box gap="xxsmall" flex={false}>
+              {prompts.map(prompt => (
+                <FollowUpPrompt
+                  key={prompt}
+                  label={prompt}
+                  onClick={() => {
+                    setDraft(prompt);
+                    onPrompt?.(prompt);
+                  }}
+                />
+              ))}
+            </Box>
           )}
         </Box>
       </Box>
-    </CopilotPanelContext.Provider>
+      <Box pad="small" gap="xsmall" flex={false}>
+        <Composer
+          draft={draft}
+          onDraftChange={setDraft}
+          placeholder={placeholder}
+          productName={title}
+        />
+        {disclaimer && (
+          <Text size="xsmall" textAlign="center">
+            {disclaimer}
+          </Text>
+        )}
+      </Box>
+    </Box>
   );
 };

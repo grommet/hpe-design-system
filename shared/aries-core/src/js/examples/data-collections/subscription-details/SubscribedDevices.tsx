@@ -49,10 +49,7 @@ const openDevice = (event: MouseEvent) => event.preventDefault();
 
 // Searchable properties. Those without `filter: false` also appear, in
 // this order, in the filters layer.
-const properties: Exclude<
-  NonNullable<DataProps['properties']>,
-  string[]
-> = {
+const properties: Exclude<NonNullable<DataProps['properties']>, string[]> = {
   serialNumber: { label: 'Serial number', filter: false },
   model: { label: 'Model' },
   type: { label: 'Type' },
@@ -125,20 +122,19 @@ const DevicesContent = () => {
         {(datum: SubscribedDevice) => (
           <Box key={datum.id}>
             {/* Placeholder href keeps the link in the tab order. */}
-            <Anchor
-              label={datum.serialNumber}
-              href="#"
-              onClick={openDevice}
-            />
+            <Anchor label={datum.serialNumber} href="#" onClick={openDevice} />
             <Text size="small" color="text-weak">
               {[datum.model, datum.type, datum.location].join(' • ')}
             </Text>
           </Box>
         )}
       </List>
-      <Box pad={{ top: 'xsmall' }} border={{ side: 'top' }}>
-        <Pagination summary stepOptions={[10, 20, 50]} />
-      </Box>
+      <Pagination
+        summary
+        stepOptions={[10, 20, 50]}
+        border="top"
+        pad="3xsmall"
+      />
     </>
   );
 };

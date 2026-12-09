@@ -8,8 +8,7 @@ import {
 } from '../../../patterns/MetricValue';
 import { TextEmphasis } from '../../../patterns/TextEmphasis';
 import { AssistantMessage, UserMessage } from './assistant/CopilotPanel';
-import { useCopilotPanel } from './assistant/CopilotPanelContext';
-import { refreshSavings, subscription } from './data';
+import { raisedBackground, refreshSavings, subscription } from './data';
 
 type SavingProps = Omit<MetricValueProps, 'size' | 'trendDirection'> & {
   children: ReactNode;
@@ -34,7 +33,6 @@ const Figure = ({ children }: { children: ReactNode }) => (
 // Card the assistant includes in its reply. It sits on the panel surface,
 // so it takes the raised background rather than the page's card surface.
 const RefreshSavingsCard = () => {
-  const { raisedBackground } = useCopilotPanel();
   const { cost, emissions, scope, title } = refreshSavings;
   return (
     <Card background={raisedBackground}>
@@ -87,7 +85,7 @@ const { tier } = subscription;
 // refreshing the subscribed fleet and the assistant's answer.
 export const CopilotConversation = () => (
   <Box gap="medium" flex={false}>
-    <UserMessage>
+    <UserMessage background={raisedBackground}>
       How does upgrading these {subscription.deviceCount} devices to newer
       ProLiant models affect carbon emissions versus cost over the next 3 years?
     </UserMessage>
