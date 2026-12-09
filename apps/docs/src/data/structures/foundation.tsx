@@ -416,7 +416,6 @@ export const foundation = [
       'Tables',
       'Forms',
       'Cards and card sets',
-      'Leaving cards untoned',
       'Grouping a set',
       'Reusable components',
       'Tabs and containment scope',

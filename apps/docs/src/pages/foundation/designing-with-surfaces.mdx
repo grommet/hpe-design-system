@@ -73,16 +73,6 @@ A card's tone depends on what it sits on, not on what kind of card it is. See [r
 
 A toned card still reads as a card when a row becomes a stack at narrow widths. The tone matters most when the card is a target. A card the user clicks, opens, or selects reads as one object, and its boundary shows what the target is.
 
-### Leaving cards untoned
-
-Sometimes no tone is the better answer, and a card or a panel should not stand out from what it sits on. The usual case is a tightly bound set, such as a compact KPI strip that is read at a glance. There, a surface for each figure can add noise rather than clarity, so contain the set and leave the figures on it.
-
-A card that is a target, or that is likely to appear elsewhere, is usually better off keeping its tone.
-
-To leave a container untoned, give it no surface, so that it stays transparent. It then works on a page, in a modal, and inside a panel without changing. Where it still has to be seen, a border can mark its edge.
-
-Unless necessary, do not reach for a tone that happens to match the surface behind it. It separates nothing, and it stops matching when the surface values change.
-
 ### Grouping a set
 
 Putting a container around a set of cards is a separate, layout-led decision. A set of toned cards is usually fine without one, because the cards' own surfaces already do the separating.
@@ -128,15 +118,15 @@ The application shell is not covered here. For the global header, navigation, an
 
 Whether an element is contained. These are sensible defaults that depend on the content and on what surrounds it, and the [four questions](#when-a-container-helps) say when to depart from them.
 
-| Element                                   | Default                 | Notes                                                                   |
-| ----------------------------------------- | ----------------------- | ----------------------------------------------------------------------- |
-| Page header (title, breadcrumbs, actions) | uncontained             | Sits directly on the page.                                              |
-| Card                                      | toned                   | See [leaving cards untoned](#leaving-cards-untoned) for the exceptions. |
-| Data table or list                        | uncontained             | See [tables](#tables).                                                  |
-| Simple linear form                        | uncontained             | Contain per section when it has several sections.                       |
-| Metadata block (key/value)                | uncontained             | Contain when its peers are contained.                                   |
-| Wizard step body                          | uncontained on the page | Contain each section when a step has several.                           |
-| Tabs                                      | uncontained             | See [tabs and containment scope](#tabs-and-containment-scope).          |
+| Element                                   | Default                 | Notes                                                          |
+| ----------------------------------------- | ----------------------- | -------------------------------------------------------------- |
+| Page header (title, breadcrumbs, actions) | uncontained             | Sits directly on the page.                                     |
+| Card                                      | toned                   | See [cards and card sets](#cards-and-card-sets).               |
+| Data table or list                        | uncontained             | See [tables](#tables).                                         |
+| Simple linear form                        | uncontained             | Contain per section when it has several sections.              |
+| Metadata block (key/value)                | uncontained             | Contain when its peers are contained.                          |
+| Wizard step body                          | uncontained on the page | Contain each section when a step has several.                  |
+| Tabs                                      | uncontained             | See [tabs and containment scope](#tabs-and-containment-scope). |
 
 ## Page examples using surfaces
 
