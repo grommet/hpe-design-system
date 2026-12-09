@@ -62,6 +62,70 @@ pnpm --filter hpe-design-tokens sync-tokens-to-figma -- --env=test
 pnpm --filter hpe-design-tokens sync-figma-to-tokens -- --env=test --output tokens_qa
 ```
 
+## v3 Alpha Publishing
+
+The existing `design-tokens-publish.yml` workflow builds the pushed head of
+`hpe-design-tokens-v3.0.0-alpha` and runs the full package release preflight. It
+generates a CI-only `3.0.0-alpha.<workflow-run-number>` version, validates and packs
+the package, and uploads a candidate with the source commit and SHA-256 digest.
+It does not commit version changes or synchronize production Figma.
+
+Publishing is disabled until a repository administrator sets the Actions variable
+`DESIGN_TOKENS_ALPHA_PUBLISH_ENABLED` to `true`. Before enabling it:
+
+1. Review and land the workflow and its supporting scripts in the default branch and
+   the protected alpha branch. A push to the alpha branch creates a candidate even
+   while publication is disabled.
+2. Verify the npm trusted publisher is configured for
+   `grommet/hpe-design-system` and `design-tokens-publish.yml`, and permits both
+   direct publishing and dist-tag management. The workflow installs npm 11.21.0
+   for trusted dist-tag operations. Coordinate any npm configuration changes with
+   the package administrators without disrupting the existing stable publisher.
+3. Review the candidate artifact and workflow results, and obtain explicit approval
+   for the first public alpha publication. Enable the variable and rerun that
+   workflow, or push a new reviewed change to the alpha branch.
+4. Verify the workflow summary, npm `alpha` and `latest` tags, registry tarball
+   checksum, and a clean consumer install. `latest` must remain the stable release.
+
+The publishing job first uses a temporary `ci-<run-id>` tag, verifies that the
+registry tarball matches the candidate, and tests a clean consumer install before
+moving `alpha`. The version is publicly accessible as soon as it is published,
+even if later verification fails. npm versions cannot be overwritten or reused.
+An older successful run cannot move `alpha` backward; runs serialize tag updates
+and compare recorded source-commit ancestry, not workflow completion order.
+GitHub queues at most 100 pending jobs in this concurrency group, so inspect
+canceled runs and rerun them as needed. A push containing multiple commits
+produces a candidate for the pushed head, not one candidate per commit.
+
+If publication fails, inspect the workflow log and retained candidate evidence.
+Rerun the failed job to reuse its original artifact. An existing version is reused
+only when its registry tarball matches that artifact; a mismatch fails and requires
+maintainer investigation, not a forced tag update. If failure occurred after
+publishing, the temporary tag may remain until a successful retry. If preflight
+fails, the previous `alpha` remains available. When v3 alpha distribution ends,
+disable the repository variable and have an npm maintainer remove the `alpha` tag
+and any remaining temporary tags after checking their associated workflow runs.
+
+Consumers can use `npm install --save-exact hpe-design-tokens@alpha` (or
+`pnpm add --save-exact hpe-design-tokens@alpha`) to pin the current alpha, and
+rerun it deliberately to refresh the dependency and lockfile. Do not rely on
+prerelease ranges to identify the newest source commit: GitHub can assign run
+numbers out of commit order. Workflow candidate artifacts and summaries map
+versions to commits and digests; artifacts are retained for 90 days.
+
+The trusted publisher is configured by workflow filename without a GitHub Actions
+environment. Alpha branch protection and workflow event checks do not prevent
+someone who can run a modified matching workflow from another branch from using
+the same npm publication authority. This is the existing accepted trust model;
+the publisher's npm authority is not restricted to the alpha tag.
+
+NOTE: This trust model is a temporary compromise. When GitHub Actions environments are
+available, configure a branch-restricted environment and require it in the npm
+trusted publisher configuration. Environments are currently unavailable to the
+organization; an account or plan update may be required. Confirm availability
+with an organization administrator; see GitHub's
+[environment documentation](https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments).
+
 ## Release Runbook
 
 The release process uses Changesets for version and changelog preparation. GitHub and NPM

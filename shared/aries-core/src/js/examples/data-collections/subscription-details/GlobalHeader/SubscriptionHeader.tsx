@@ -144,7 +144,7 @@ export const SubscriptionHeader = ({ assistant }: SubscriptionHeaderProps) => {
           }
         />
       }
-      navigation={
+      actions={
         user && (
           // HeaderNav hides its actions on small screens, so the assistant
           // toggle sits beside it to stay available at every size. It is

@@ -1,37 +1,35 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import { useContext } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
-import { Header, ResponsiveContext } from 'grommet';
+import { Header } from 'grommet';
 
-type GlobalHeaderProps = Omit<
+export type GlobalHeaderProps = Omit<
   ComponentProps<typeof Header>,
   'children'
 > & {
   identity: ReactNode;
-  navigation?: ReactNode;
+  actions?: ReactNode;
 };
 
 export const GlobalHeader = ({
+  actions,
   identity,
-  navigation,
-  ...rest
+  ...headerProps
 }: GlobalHeaderProps) => {
-  const size = useContext(ResponsiveContext);
   return (
     <Header
       align="center"
       background="background"
-      justify="between"
       fill="horizontal"
+      justify="between"
       pad={{
-        horizontal: !['xsmall', 'small'].includes(size) ? 'medium' : 'xsmall',
-        vertical: 'xsmall',
+        horizontal: 'medium',
+        vertical: '3xsmall',
       }}
-      {...rest}
+      {...headerProps}
     >
       {identity}
-      {navigation}
+      {actions}
     </Header>
   );
 };
