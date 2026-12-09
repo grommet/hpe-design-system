@@ -2,60 +2,72 @@
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Button, Heading, Layer, Text, ResponsiveContext } from 'grommet';
-import { WizardContext } from '.';
+import {
+  Box,
+  Button,
+  Footer,
+  Heading,
+  Layer,
+  Paragraph,
+  Text,
+  ResponsiveContext,
+} from 'grommet';
 
-export const CancellationLayer = ({ onSetOpen, ...rest }) => {
-  const { defaultFormValues, setFormValues } = useContext(WizardContext);
+export const CancellationLayer = ({
+  exitLabel = 'Yes, exit',
+  heading = 'Cancel',
+  message = 'You have unsaved changes. Leaving this page will cause you to ' +
+    'lose all of your progress.',
+  onExit,
+  onSetOpen,
+  stayLabel = 'No, stay',
+  title,
+  ...rest
+}) => {
   const size = useContext(ResponsiveContext);
   return (
     <Layer
       position="center"
-      full={['xsmall', 'small'].includes(size)}
-      onClickOutside={() => onSetOpen(false)}
       onEsc={() => onSetOpen(false)}
       {...rest}
     >
-      <Box pad="xlarge" gap="medium" width="xlarge">
+      <Box pad="medium" gap="medium">
         <>
           <Heading level={2} margin="none">
-            Cancel
+            {heading}
           </Heading>
-          <Text color="text-strong">Wizard Title</Text>
+          <Text color="text-strong">{title}</Text>
         </>
-        <Text>
-          You have unsaved changes. Leaving this page will cause you to lose all
-          of your progress.
-        </Text>
-        <Box
-          as="footer"
-          gap="xsmall"
-          direction={!['xsmall', 'small'].includes(size) ? 'row' : 'column'}
-          align="center"
-          justify="end"
-        >
+        <Paragraph margin="none">{message}</Paragraph>
+        <Footer justify="end" gap="xsmall">
           <Button
-            label="No, stay"
+            label={stayLabel}
             onClick={() => onSetOpen(false)}
             secondary
             fill={!['xsmall', 'small'].includes(size) ? false : 'horizontal'}
           />
           <Button
-            label="Yes, exit"
+            label={exitLabel}
             fill={!['xsmall', 'small'].includes(size) ? false : 'horizontal'}
             onClick={() => {
               onSetOpen(false);
-              setFormValues(defaultFormValues);
+              onExit();
             }}
             primary
           />
-        </Box>
+        </Footer>
       </Box>
     </Layer>
   );
 };
 
 CancellationLayer.propTypes = {
+  exitLabel: PropTypes.string,
+  heading: PropTypes.string,
+  message: PropTypes.string,
+  onExit: PropTypes.func.isRequired,
   onSetOpen: PropTypes.func.isRequired,
+  stayLabel: PropTypes.string,
   target: PropTypes.object,
+  title: PropTypes.string.isRequired,
 };
