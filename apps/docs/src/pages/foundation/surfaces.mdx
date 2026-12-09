@@ -1,7 +1,7 @@
 import { NestingTonesExample } from '../../examples';
 import { Example } from '../../layouts';
 
-Surfaces are the layers of a page, from the page itself to containers such as cards and panels, and temporary elements that appear above them. Each surface holds content or sets it apart from its surroundings. By separating sections and grouping related content, surfaces make pages cleaner, easier to read, and easier to navigate.
+Surfaces are what a page is built from: the page itself, containers such as cards and panels, and temporary elements that appear above them. Each surface holds content or sets it apart from its surroundings. By separating sections and grouping related content, surfaces make pages cleaner, easier to read, and easier to navigate.
 
 To apply this in practice, see [Designing with surfaces](/foundation/designing-with-surfaces).
 
@@ -9,9 +9,9 @@ To apply this in practice, see [Designing with surfaces](/foundation/designing-w
 
 Surfaces make relationships between parts of a page visible, showing what belongs together, what is separate, and what is asking for attention.
 
-A surface does more than color a background. Placing content on its own surface draws a boundary around it. Contrast between a surface and the one behind it signals *this is a distinct thing*. This is why the system uses surfaces first, only reaching for dividers or borders when a surface alone is not enough. The result is a page with fewer lines on it, and less visual noise for the reader to process.
+A surface does more than color a background. Placing content on its own surface draws a boundary around it. Contrast between a surface and the one behind it signals *this is a distinct thing*. This is why the system prefers a change of surface to a divider or border when separating groups. The result is a page with fewer lines on it, and less visual noise for the reader to process.
 
-Structure typically starts with spacing, headings, and layout. Surfaces are added when those are insufficient, and dividers are a last resort when a boundary needs further emphasis.
+Structure typically starts with spacing, headings, and layout. Surfaces are added when those are insufficient. Dividers remain useful, especially within a group.
 
 A floating layer sits over the page rather than in it, so that a menu, a dialog, or a tooltip can appear without disturbing the layout beneath. See [what counts as floating](#what-counts-as-floating).
 
@@ -42,7 +42,7 @@ _The tones alternate in the same way on the page and on a floating layer._
 
 ### A note on the numbers
 
-The tones are peers. Neither is deeper than the other, and the numbers are labels rather than levels. `background.surface.tone.2` is not "level two". What decides which tone applies is what the container is sitting on, not how far down it is.
+Neither tone is deeper than the other, and the numbers are labels rather than levels. `background.surface.tone.2` is not "level two". What decides which tone applies is what the container is sitting on, not how far down it is.
 
 Surfaces are chosen by asking what the content needs: "Does this need grouping, separation, or emphasis?" not by asking "How far down the tree does it sit?"
 
@@ -65,8 +65,8 @@ A surface is a structural fill: the page, a container, or a floating layer. It t
 | Need | Use | Why it is not a surface |
 | --- | --- | --- |
 | A fill that carries meaning, such as a status banner or alert region | A status background such as `background.info` or `background.critical` | It signals a state, not a boundary. |
-| An emphasis or promotional panel | An accent background such as `background.accent.blue.weak`, used sparingly | It draws attention. It does not group or separate. |
-| A small fill inside a component, such as a table header band, a card footer, or a chip | `background.contrast` | It is local to the component and takes no part in the page's layering. |
+| Emphasis through color, such as a promotional panel | An accent background such as `background.accent.blue.weak`, used sparingly | It draws attention with color. It does not group or separate. |
+| A small fill inside a component, such as a table header band, a card footer, or a chip | `background.contrast` | It is local to the component and takes no part in the alternation. |
 | A container that must stand apart from both tones | A named background design token outside the surface set. Raise it with the design system team. | It is a deliberate exception, not a third tone. |
 
 None of these alternate, and none is affected by a change to the surface values.
