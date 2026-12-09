@@ -426,7 +426,7 @@ export const foundation = [
       'Data collection and cards',
       'Simple form',
       'Multi-section form',
-      'Contextual chat page',
+      'Data collection with assistant',
       'Dashboard',
     ],
     relatedContent: ['Background colors guidance', 'Color', 'Color pairing'],

@@ -134,11 +134,11 @@ Whether an element is contained. These are sensible defaults that depend on the 
 
 **Page background:** `background.surface.base`
 
-**Tabs:** On the page, below the page header, so the summary cards they show stay on the page. See [tabs and containment scope](#tabs-and-containment-scope).
+**Tabs:** Uncontained, below the page header, so the summary cards they show are not nested in another container. See [tabs and containment scope](#tabs-and-containment-scope).
 
-**Summary cards:** Each card uses `background.surface.tone.1`. A card holds a title, a value, and supporting detail such as a chart, and keeps them together.
+**Summary cards:** Each card uses `background.surface.tone.1`. The summaries sit side by side, and each has a title, a value, and supporting detail such as a chart. A card shows which parts belong to which summary.
 
-**Data table:** Uncontained on `background.surface.base`. It sits under its own heading, below the summary cards, so it is not part of their set. See [tables](#tables).
+**Data table:** Uncontained on `background.surface.base`. It sits under its own heading, below the summary cards, so it reads as a section of its own, not as part of their set. The cards and the table do not run into each other, so the table needs no container. See [tables](#tables).
 
 placeholder image
 
@@ -162,21 +162,21 @@ placeholder image
 
 placeholder image
 
-### Contextual chat page
+### Data collection with assistant
 
 **Page background:** `background.surface.base`
 
 **Page header:** Uncontained. Spacing and typography carry the grouping.
 
-**Tabs:** On the page, below the page header, so the Details tab can mix toned cards with an uncontained list. See [tabs and containment scope](#tabs-and-containment-scope).
+**Tabs:** Uncontained, below the page header, so the Details tab can mix toned cards with a list that has no container. See [tabs and containment scope](#tabs-and-containment-scope).
 
 **Summary cards:** Each card uses `background.surface.tone.1`. The three summaries sit side by side and hold similar content, so a card shows where each one ends.
 
-**Device list:** Uncontained on `background.surface.base`. It sits under its own heading, below the summary cards, so it is not part of their set. See [tables](#tables).
+**Device list:** Uncontained on `background.surface.base`. It sits under its own heading, below the summary cards, so it reads as a section of its own, not as part of their set. The cards and the list do not run into each other, so the list needs no container. See [tables](#tables).
 
-**Contextual chat panel:** `background.surface.tone.1`. The panel takes up space in the layout rather than floating over the page: content sits alongside it, not underneath. That makes it a container and gives it a tone.
+**Assistant panel:** `background.surface.tone.1`. The panel takes up space in the layout rather than floating over the page: content sits alongside it, not underneath. That makes it a container and gives it a tone.
 
-**Cards inside the chat:** `background.surface.tone.2`, the tone the panel is not. The same card on the page would take `background.surface.tone.1`, which is why a card's tone is set where the card is placed.
+**Cards inside the panel:** `background.surface.tone.2`, the tone the panel is not. The same card on the page would take `background.surface.tone.1`, which is why a card's tone is set where the card is placed.
 
 placeholder image
 
@@ -188,9 +188,7 @@ placeholder image
 
 **Dashboard cards:** Each card uses `background.surface.tone.1`. A module binds unlike content, such as a title, a KPI, and a chart, and the card makes it read as one object.
 
-**Card sets:** No container around any of the three. Each sits under its own heading, and the cards' own surfaces already separate them. See [grouping a set](#grouping-a-set).
-
-**Tabs:** On the page, in the one section they govern, so its cards stay on the page. See [tabs and containment scope](#tabs-and-containment-scope).
+**Tabs:** Uncontained, in the one section they govern, so its cards are not nested in another container. See [tabs and containment scope](#tabs-and-containment-scope).
 
 **Charts and lists inside a card:** Uncontained on the card's own surface. The card has already drawn the boundary.
 
