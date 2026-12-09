@@ -5,7 +5,7 @@ import { OverviewDashboard } from '../../js/examples/dashboards/overview/Overvie
 import OverviewDashboardSource from '../../js/examples/dashboards/overview/OverviewDashboard.tsx?raw';
 
 const meta = {
-  title: 'Examples/Dashboards/Overview',
+  title: 'Patterns/Dashboards/Overview',
   parameters: {
     layout: 'fullscreen',
     controls: { disable: true },
