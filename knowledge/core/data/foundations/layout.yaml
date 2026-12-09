@@ -111,6 +111,31 @@ rules:
         label: WAI-ARIA APG Landmark regions
         url: https://www.w3.org/WAI/ARIA/apg/practices/landmark-regions/
 
+  - id: layout-contain-only-when-needed
+    statement: >
+      Contain content only when spacing, headings, and layout no longer
+      group it: when the group runs into its neighbors, joins unlike parts
+      that must read as one, acts as one object to click, select, drag, or
+      expand, or its peers are contained. Content type and size are not
+      reasons on their own.
+    rationale: >
+      A container says that its contents belong together and stand apart
+      from what is around them. Spacing, headings, and layout usually say
+      that already, and a container around every section breaks a page into
+      tiles. The four conditions are the cases where a boundary tells the
+      reader something spacing cannot: where a group ends, which parts
+      belong together, what the target is, and which groups form a set. A
+      group alone on its surface has no neighbors, so it rarely needs a
+      container.
+    relatedTo:
+      - kind: rule
+        id: color-use-surface-tokens-by-role
+      - kind: rule
+        id: layout-use-card-for-self-contained-peers
+      - kind: external
+        label: HPE Design System designing with surfaces
+        url: https://design-system.hpe.design/foundation/designing-with-surfaces#deciding-whether-to-contain
+
   - id: layout-use-card-for-self-contained-peers
     statement: >
       Use Card for a concise, self-contained summary of a single topic that

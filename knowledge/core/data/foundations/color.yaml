@@ -140,6 +140,8 @@ rules:
         url: https://design-system.hpe.design/design-tokens/versioning#migrating-from-v2-to-v3
       - kind: glossary
         id: surface
+      - kind: rule
+        id: layout-contain-only-when-needed
 
   - id: color-decorative-is-not-functional
     statement: >
