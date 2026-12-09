@@ -33,6 +33,15 @@ CI workflow behavior:
 - `docs-validate-and-test`: structure validation + unit tests
 - `docs-build` (pull requests only): full docs production build gate
 
+## Content Security Policy
+
+The site's Content Security Policy is configured as a response header in
+[`public/_headers`](./public/_headers), which is copied to the static export.
+A normal Next.js development server does not apply this header. Use a Netlify
+deploy preview to test the policy and verify that the export is the publish
+directory. Netlify Dev can also apply the production policy, which may restrict
+development tooling.
+
 ## Contributing Content
 
 TODOs:
