@@ -101,14 +101,14 @@ If tabs are contained, everything in each tab is contained too. That affects how
 
 Which design token an element takes. This follows from its role and from what it sits on, not from its content.
 
-| Element                                               | Design token                                                        | Notes                                                                                                                 |
-| ----------------------------------------------------- | ------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Page or canvas                                        | `background.surface.base`                                           | The surface every page, dashboard, detail view, or document is built on.                                              |
-| Container on the page or on a floating layer          | `background.surface.tone.1`                                         | A card or a grouping container. The first container on either.                                                        |
-| Container inside another container                    | The tone its parent is not                                          | `background.surface.tone.2` inside `background.surface.tone.1`, and the reverse. This includes a card inside a panel. |
-| Modal, drawer, menu, tooltip                          | `background.surface.floating`                                       | Renders over the page, and the tones start again inside it.                                                           |
-| Overlay scrim                                         | `background.screenOverlay`                                          | Behind floating surfaces.                                                                                             |
-| Meaning, emphasis, or a small fill inside a component | A status background, an accent background, or `background.contrast` | Not a surface. Does not alternate. See [what is not a surface](/foundation/surfaces#what-is-not-a-surface).           |
+| Element                                               | Design token                                                                     | Notes                                                                                                                              |
+| ----------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
+| Page or canvas                                        | `background.surface.base`                                                        | The surface every page, dashboard, detail view, or document is built on.                                                           |
+| Container on the page or on a floating layer          | `background.surface.tone.1`                                                      | A card or a grouping container. The first container on either.                                                                     |
+| Container inside another container                    | The tone its parent is not                                                       | <span>`background.surface.tone.2` inside `background.surface.tone.1`, and the reverse. This includes a card inside a panel.</span> |
+| Modal, drawer, menu, tooltip                          | `background.surface.floating`                                                    | Renders over the page, and the tones start again inside it.                                                                        |
+| Overlay scrim                                         | `background.screenOverlay`                                                       | Behind floating surfaces.                                                                                                          |
+| Meaning, emphasis, or a small fill inside a component | <span>A status background, an accent background, or `background.contrast`</span> | <span>Not a surface. Does not alternate. See [what is not a surface](/foundation/surfaces#what-is-not-a-surface).</span>           |
 
 Use the surface design tokens as named. `color.surface.10`, `.20`, and `.30` are internal reference values and may change.
 
@@ -118,15 +118,15 @@ The application shell is not covered here. For the global header, navigation, an
 
 Whether an element is contained. These are sensible defaults that depend on the content and on what surrounds it, and the [four questions](#when-a-container-helps) say when to depart from them.
 
-| Element                                   | Default                 | Notes                                                          |
-| ----------------------------------------- | ----------------------- | -------------------------------------------------------------- |
-| Page header (title, breadcrumbs, actions) | uncontained             | Sits directly on the page.                                     |
-| Card                                      | toned                   | See [cards and card sets](#cards-and-card-sets).               |
-| Data table or list                        | uncontained             | See [tables](#tables).                                         |
-| Simple linear form                        | uncontained             | Contain per section when it has several sections.              |
-| Metadata block (key/value)                | uncontained             | Contain when its peers are contained.                          |
-| Wizard step body                          | uncontained on the page | Contain each section when a step has several.                  |
-| Tabs                                      | uncontained             | See [tabs and containment scope](#tabs-and-containment-scope). |
+| Element                                   | Default                 | Notes                                                     |
+| ----------------------------------------- | ----------------------- | --------------------------------------------------------- |
+| Page header (title, breadcrumbs, actions) | uncontained             | Sits directly on the page.                                |
+| Card                                      | toned                   | [Cards and card sets](#cards-and-card-sets)               |
+| Data table or list                        | uncontained             | [Tables](#tables)                                         |
+| Simple linear form                        | uncontained             | Contain per section when it has several sections.         |
+| Metadata block (key/value)                | uncontained             | Contain when its peers are contained.                     |
+| Wizard step body                          | uncontained on the page | Contain each section when a step has several.             |
+| Tabs                                      | uncontained             | [Tabs and containment scope](#tabs-and-containment-scope) |
 
 ## Page examples using surfaces
 
