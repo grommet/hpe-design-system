@@ -1,47 +1,20 @@
-import { Box, Grid, Image, Notification } from 'grommet';
-import { Example } from '../../layouts';
-
-<Example
-  caption="Dashboard with ^0.9.0 (previous theme) applied on left and ^1.0.0 (updated theme) applied on right"
-  width="100%"
->
-  <Grid columns={['flex', 'flex']} gap="medium" align="start">
-    <Box>
-      <Image
-        src="/hpe-design-tokens-v0.png"
-        alt="Dashboard with v0 hpe-design-tokens theme"
-        fit="contain"
-      />
-    </Box>
-    <Box>
-      <Image
-        src="/hpe-design-tokens-v1.png"
-        alt="Dashboard with v1 hpe-design-tokens theme"
-        fit="contain"
-      />
-    </Box>
-  </Grid>
-</Example>
+import { Notification } from 'grommet';
 
 ## Production-ready versions
 
 ### ^3.0.0
 
-This release introduces the Landmark surface system: a structural model for backgrounds built on four design tokens: `background.surface.base`, `background.surface.tone.1`, `background.surface.tone.2`, and `background.surface.floating`.
+This release introduces surfaces: a structural model for the backgrounds of pages, containers, and floating layers, with its own set of surface design tokens. To learn the model, see [Understanding surfaces](/foundation/surfaces). To apply it, see [Designing with surfaces](/foundation/designing-with-surfaces).
 
-The token changes are additive. No existing token values change, and legacy tokens remain available alongside the new ones. What changes is the appearance: v3 ships a white page with toned containers, where the legacy model encoded a grey page with white cards. This is a significant change to the look and feel of HPE's brand, which is signalled by a major version.
+The change is additive. Existing design tokens keep their values and remain available. It is a major version because adopting surfaces changes the look and feel of a product. To move an existing design onto surfaces, see [Migrating from v2 to v3](#migrating-from-v2-to-v3).
 
 For Grommet applications, v3 is available in `grommet-theme-hpe` v9.x.
-
-To learn the model, see [understanding surfaces](./understanding-surfaces). To apply it, see [designing with surfaces](./designing-with-surfaces).
 
 ### ^2.0.0
 
 This release, referred to as "v2-Landmark," provides production-ready support for HPE's refreshed visual identity (October 2025 - present). It introduces the new Landmark color palette and the HPE Graphik font face to align with the updated brand expression.
 
 For Grommet applications, v2-Landmark is available by [grommet-theme-hpe v8.x](https://github.com/grommet/grommet-theme-hpe/releases/tag/v8.0.0)
-
-In the [HPE Design System Figma Component Library](https://www.figma.com/design/HDckqS2MWhINfC8EIQPMV1/HPE-Design-System-Components-V2?m=auto&t=NjHwxPFWYTvhZTP5-6), this is the default theme.
 
 ### ^1.0.0
 
@@ -55,15 +28,11 @@ This HPE theme was introduced in February 2025.
 
 For Grommet applications, v1 is made available in grommet-theme-hpe versions [6.x](https://github.com/grommet/grommet-theme-hpe/releases/tag/v6.0.0) - [7.x](https://github.com/grommet/grommet-theme-hpe/releases/tag/v7.0.0).
 
-In the [HPE Design System Figma Component Library](https://www.figma.com/design/HDckqS2MWhINfC8EIQPMV1/HPE-Design-System-Components-V2?m=auto&t=NjHwxPFWYTvhZTP5-6), this can be opted into by changing variables to use the "v1" modes. View the [Themes and modes](https://www.figma.com/design/2CGX8BHVhxV3VKhlymv36y/Guide---Themes-and-Modes?node-id=32-267&t=t0OeJSFRbRMEuDXv-0) file in Figma to learn more about opting into different theme versions.
-
 ### ^0.9.0
 
 This version served as the HPE theme from May 2023 through January 2025.
 
 This version is available in [grommet-theme-hpe v5.x](https://github.com/grommet/grommet-theme-hpe/releases/tag/v5.8.0).
-
-In the [HPE Design System Figma Component Library](https://www.figma.com/design/HDckqS2MWhINfC8EIQPMV1/HPE-Design-System-Components-V2?m=auto&t=NjHwxPFWYTvhZTP5-6), this can be opted into by changing variables to use the "v0" modes. View the [Themes and modes](https://www.figma.com/design/2CGX8BHVhxV3VKhlymv36y/Guide---Themes-and-Modes?m=auto&t=S46XDDtRKeksmQ1c-6) file in Figma to learn more about opting into different theme versions.
 
 <Notification
   status="info"
@@ -76,31 +45,24 @@ In the [HPE Design System Figma Component Library](https://www.figma.com/design/
 
 ### Migrating from v2 to v3
 
-v3 introduces the Landmark surface system. Because the token changes are additive and the legacy tokens continue to resolve to their current values, nothing in your product changes on upgrade. Adoption is opt-in and can happen incrementally.
+**On upgrade.** Existing design tokens keep their values, so anything styled with them looks the same. Some components are updated to use the surface design tokens, so their appearance can change. For details, see the [hpe-design-tokens changelog](https://github.com/grommet/hpe-design-system/blob/master/packages/hpe-design-tokens/CHANGELOG.md) and, for Grommet applications, the [grommet-theme-hpe release notes](https://github.com/grommet/grommet-theme-hpe/releases).
 
-When you migrate, map legacy tokens onto new ones **by role, not by value**. The table below shows the mapping. Colors will change, so treat that as intended. Migrating by value preserves today's appearance but assigns the wrong roles, and your product won't pick up future theme changes correctly.
+**When you migrate.** Replacing the earlier design tokens with surface design tokens is opt-in, and can happen one screen at a time.
 
-| Legacy token | Replacement | Value relationship | Disposition |
-| --- | --- | --- | --- |
-| `background.back` | `background.surface.base` | Changes: grey-50 to white-100 | Deprecated in v3, frozen at its current value |
-| `background.front` | `background.surface.tone.1` | Changes: white-100 to grey-50 | Deprecated in v3, frozen at its current value |
-| `background.floating` | `background.surface.floating` | Identical | Deprecated in v3, aliased to its replacement |
-| `background.default` | Audit per usage: `background.surface.base` or `background.surface.tone.1` | Depends on the usage | Not deprecated in this release |
-| `background.contrast` | No replacement | Unchanged | Retained. Not a surface |
+1. Replace each earlier design token with the surface design token that has the same role, using the table below. Match by role, not by value: matching by value keeps today's look but assigns the wrong roles.
+2. Expect the appearance to change. A surface design token can have a different value from the design token it replaces. That is intended.
+3. Re-evaluate containers. Some existed only to separate content from the page behind it and may no longer be needed. See [Designing with surfaces](/foundation/designing-with-surfaces).
 
-`background.back` and `background.front` are frozen at their current literal values rather than aliased to their replacements, so that upgrading does not silently flip every unmigrated page from grey to white. `background.floating` is aliased to `background.surface.floating`, because the values are identical at launch and remain so by construction.
+| Earlier design token | Replacement by role |
+| --- | --- |
+| `background.back` | `background.surface.base` |
+| `background.front` | `background.surface.tone.1` |
+| `background.floating` | `background.surface.floating` |
+| `background.default`, used as a page | `background.surface.base` |
+| `background.default`, used as a container or card | `background.surface.tone.1`, or `background.surface.tone.2` when it sits on tone 1 |
+| `background.contrast` | No replacement. Not a surface |
 
-`background.default` is not deprecated in this release and has no removal date, because it was used for two different roles and each use needs a per-use judgement. `background.contrast` is retained unchanged; it is not a surface.
-
-Migration is not a colour swap. A design built on the previous convention will contain containers that existed only to lift content off a grey page, and those should be reevaluated.
-
-#### Deprecation schedule
-
-| Token | Values frozen | Deprecation | Removed |
-| --- | --- | --- | --- |
-| `background.back` | v3 | v3.x | Possibly v4 |
-| `background.front` | v3 | v3.x | Possibly v4 |
-| `background.floating` | v3 | v3.x | Possibly v4 |
+None of the earlier design tokens is deprecated in v3, and no removal version is set. Where an existing design uses `background.default` on a page or a container, review that use against the [surface model](/foundation/surfaces) rather than swapping it for a surface design token automatically.
 
 ### Migrating from v1 to v2
 
