@@ -98,14 +98,12 @@ Inside that container, toned cards take the other tone.
 
 ### Tabs and containment scope
 
-Decide tab placement early, because the content each tab shows inherits it.
+If tabs are contained, everything in each tab is contained too. That affects how the content of every tab can look, so it is worth considering whether the tabs need a container.
 
-- **Tabs on the page.** Each tab's content stays free to be contained or uncontained. This includes tabs that govern one section of a page.
-- **Tabs inside a container.** Every tab's content is contained, so the choice is made for all of them at once.
+- **Tabs uncontained.** Each tab's content stays free to be contained or uncontained. This includes tabs that govern one section of a page.
+- **Tabs contained.** Every tab's content is contained, so any container inside a tab is a nested one. Nothing is wrong with nesting, but it can make the page more complex.
 
 **Choose the placement by looking across the whole tab set, not only the tab that opens first.** If any tab's content is better uncontained, or needs containers of its own, consider keeping the tabs out of a container.
-
-Place page-level tabs with the page header, and container-level tabs at the top of the container they govern.
 
 ## Applying surfaces by role
 
@@ -130,16 +128,15 @@ The application shell is not covered here. For the global header, navigation, an
 
 Whether an element is contained. These are sensible defaults that depend on the content and on what surrounds it, and the [four questions](#when-a-container-helps) say when to depart from them.
 
-| Element                                   | Default                      | Notes                                                                    |
-| ----------------------------------------- | ---------------------------- | ------------------------------------------------------------------------ |
-| Page header (title, breadcrumbs, actions) | uncontained                  | Sits directly on the page.                                               |
-| Card                                      | toned                        | See [leaving cards untoned](#leaving-cards-untoned) for the exceptions.  |
-| Data table or list                        | uncontained                  | See [tables](#tables).                                                   |
-| Simple linear form                        | uncontained                  | Contain per section when it has several sections.                        |
-| Metadata block (key/value)                | uncontained                  | Contain when its peers are contained.                                    |
-| Wizard step body                          | uncontained on the page      | Contain each section when a step has several.                            |
-| Page-level tabs                           | on the page                  | Controls the whole page content area, and keeps each tab's content free. |
-| Container-level tabs                      | on the container they govern | Every tab's content is contained.                                        |
+| Element                                   | Default                 | Notes                                                                   |
+| ----------------------------------------- | ----------------------- | ----------------------------------------------------------------------- |
+| Page header (title, breadcrumbs, actions) | uncontained             | Sits directly on the page.                                              |
+| Card                                      | toned                   | See [leaving cards untoned](#leaving-cards-untoned) for the exceptions. |
+| Data table or list                        | uncontained             | See [tables](#tables).                                                  |
+| Simple linear form                        | uncontained             | Contain per section when it has several sections.                       |
+| Metadata block (key/value)                | uncontained             | Contain when its peers are contained.                                   |
+| Wizard step body                          | uncontained on the page | Contain each section when a step has several.                           |
+| Tabs                                      | uncontained             | See [tabs and containment scope](#tabs-and-containment-scope).          |
 
 ## Page examples using surfaces
 
