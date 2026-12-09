@@ -390,9 +390,8 @@ export const foundation = [
     name: 'Designing with surfaces',
     category: 'Color',
     cardOrder: 5,
-    description: `Practical guidance for choosing between the page,
-    containers, and floating layers, and when content needs a container
-    at all.`,
+    description: `Decide whether content needs a container, and which
+    surface each part of a page takes.`,
     preview: {
       image: {
         src: {
