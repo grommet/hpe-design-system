@@ -24,9 +24,9 @@ A floating layer sits over the page rather than in it, so that a menu, a dialog,
 | Role | Design token | Example light | Example dark | Definition |
 | --- | --- | --- | --- | --- |
 | Page (root surface) | `background.surface.base` | placeholder image | placeholder image | The surface a page or canvas is built on. Content and containers sit on it. |
-| Tone | `background.surface.tone.1` | placeholder image | placeholder image | A surface used to group, separate, or emphasise. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`. |
-| Tone | `background.surface.tone.2` | placeholder image | placeholder image | A surface used to group, separate, or emphasise. Use it for a container that sits on `background.surface.tone.1`. |
-| Floating (root surface) | `background.surface.floating` | placeholder image | placeholder image | The root surface for floating UI. See [what counts as floating](#what-counts-as-floating). |
+| Tone | `background.surface.tone.1` | placeholder image | placeholder image | A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`. |
+| Tone | `background.surface.tone.2` | placeholder image | placeholder image | A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`. |
+| Floating (root surface) | `background.surface.floating` | placeholder image | placeholder image | The root surface for a floating layer. See [what counts as floating](#what-counts-as-floating). |
 
 `background.surface.tone.2` can be the same color as the page or a floating layer, which is why it is used on `background.surface.tone.1`. A container that should match what is behind it takes no surface.
 
@@ -48,9 +48,7 @@ Surfaces are chosen by asking what the content needs: "Does this need grouping, 
 
 ## What counts as floating
 
-**In the page, or over it?**
-
-A floating element, such as a menu, a modal, or a tooltip, appears over the page rather than in it.
+A floating layer, such as a menu, a modal, or a tooltip, appears over the page rather than in it.
 
 The clearest test is whether it fits the layout. A container fits the space its layout gives it, and moves and scrolls with the content around it. A floating layer does not: it can be larger than the thing that opened it, and can sit over content it has nothing to do with.
 
@@ -77,4 +75,4 @@ Most fills inside a component take a standard background design token, such as `
 
 ## Existing designs
 
-For the earlier `background.back`, `background.front`, and `background.floating` design tokens, and how to move an existing design onto the surface tokens, see [design token versioning](/design-tokens/versioning).
+For the earlier `background.back`, `background.front`, and `background.floating` design tokens, and how to move an existing design onto the surface design tokens, see [design token versioning](/design-tokens/versioning).

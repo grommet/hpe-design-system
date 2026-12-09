@@ -392,7 +392,7 @@ export const foundation = [
     category: 'Color',
     cardOrder: 4,
     description: `Understand how root surfaces and alternating surface tones 
-    group, separate, and emphasise content.`,
+    group, separate, and emphasize content.`,
     preview: {
       image: {
         src: {
@@ -403,8 +403,8 @@ export const foundation = [
       },
     },
     seoDescription: `Learn how HPE Design System surfaces work: root surfaces, 
-    alternating surface tones, floating layers, and which background tokens 
-    are not surfaces.`,
+    alternating surface tones, floating layers, and which background design 
+    tokens are not surfaces.`,
     sections: [
       'What surfaces are for',
       'Surface design tokens',
@@ -415,7 +415,7 @@ export const foundation = [
       'Fills inside a component',
       'Existing designs',
     ],
-    relatedContent: ['Color', 'Background colors guidance', 'Color pairing'],
+    relatedContent: ['Color', 'Color pairing'],
     tags: [
       'surfaces',
       'surface tones',
