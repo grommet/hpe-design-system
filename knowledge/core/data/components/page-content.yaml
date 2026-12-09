@@ -10,7 +10,9 @@ props:
   - name: background
     type: string
     required: false
-    description: Background color token (use 'background-front' for content areas)
+    description:
+      'Background color token. Leave unset: content sits directly on the
+      page.'
   - name: gap
     type: string
     required: false
@@ -26,7 +28,6 @@ props:
 usage:
   whenToUse:
     - Always use PageContent inside Page, with both inside Main.
-    - Use background='background-front' for visual contrast with Page.
     - Place PageHeader as the first child.
     - Set kind on the parent Page to choose the content's max-width.
   whenToAvoid:
@@ -39,15 +40,18 @@ usage:
       margins across breakpoints.
     - Do not set fill='vertical' on PageContent — it replaces the default
       horizontal fill. Fill vertically with Main or Page.
+    - Do not set background on PageContent. Content sits directly on the page.
 examples:
-  - description: Content with Background
-    code:
-      "<Page background=\"background-back\">\n  <PageContent background=\"background-front\"\
-      \ gap=\"medium\">\n    <PageHeader title=\"Users\" />\n    <DataTable columns={columns}\
-      \ data={users} />\n  </PageContent>\n</Page>"
+  - description: Content with a header and a table
+    code: |-
+      <Page>
+        <PageContent gap="medium">
+          <PageHeader title="Users" />
+          <DataTable columns={columns} data={users} />
+        </PageContent>
+      </Page>
   - description: Full-bleed dashboard content (no max-width cap)
-    code:
-      "<Page kind=\"full\" background=\"background-back\">\n  <PageContent gap=\"medium\"\
+    code: "<Page kind=\"full\">\n  <PageContent gap=\"medium\"\
       >\n    <PageHeader title=\"Dashboard\" />\n    <Grid columns={{ count: 'fit', size:\
       \ 'medium' }} gap=\"medium\">\n      {metrics.map(m => <MetricCard key={m.id} {...m}\
       \ />)}\n    </Grid>\n  </PageContent>\n</Page>"
