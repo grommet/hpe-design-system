@@ -9,8 +9,10 @@ props:
   - name: background
     type: string
     required: false
-    description: Background color token (e.g., 'background-front', 'background-contrast')
-    defaultValue: "'background-front'"
+    description: "Background color token. Leave unset for the theme's
+      'background-surface-tone-1'; set 'background-surface-tone-2' if the card
+      is on a 'background-surface-tone-1' container."
+    defaultValue: "'background-surface-tone-1'"
   - name: pad
     type: "'none' | 'xxsmall' | 'xsmall' | 'small' | 'medium' | 'large'
       | 'xlarge'"
@@ -49,9 +51,14 @@ usage:
       in these examples is illustrative.
     - Use CardBody for main content.
     - Use CardFooter for secondary actions or metadata.
-    - Leave background unset to take the HPE theme's 'background-front'. When
-      the design specifies a different surface, use a semantic background
-      token.
+    - Leave background unset when the card sits on the page or on a floating
+      layer. The HPE theme gives Card 'background-surface-tone-1'.
+    - When the card sits on a tone 1 container, such as a side panel, set
+      background='background-surface-tone-2' where the card is placed, not
+      inside a reusable card component.
+    - To separate CardFooter from the body, set
+      background='background-contrast' on it or, if necessary, the surface
+      tone the card is not.
     - To show status in a card, put a status indicator (status icon plus
       text, see the status-indicator pattern) in its content; there is no
       separate status card treatment.
@@ -128,9 +135,7 @@ variants:
 anatomy:
   - label: '1'
     region: Card container
-    purpose:
-      Root surface element with elevation, border-radius, and background token
-      applied.
+    purpose: Root element with elevation, border-radius, and background color applied.
     availability: required
   - label: '2'
     region: CardHeader
