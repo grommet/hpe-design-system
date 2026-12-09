@@ -78,39 +78,3 @@ Most fills inside a component take a standard background design token, such as `
 ## Existing designs
 
 For the earlier `background.back`, `background.front`, and `background.floating` design tokens, and how to move an existing design onto the surface tokens, see [design token versioning](/design-tokens/versioning).
-
-{/*
-MAINTAINER APPENDIX — source comment only. Not rendered on the website.
-Heading syntax is intentionally avoided here: the search builder indexes
-comment text and the in-page ToC would pick up any "#"-prefixed line.
-
-APPENDIX FOR DESIGN SYSTEM MAINTAINERS
-
-Why the pair is closed
-
-Background for anyone maintaining or extending the system. It does not affect day-to-day use.
-
-Two tones alternate predictably, and that predictability is what makes change efficient should we ever need to update the theme. The whole system can be changed by swapping values at the token level: the page becomes tinted, the first container becomes plain, the nested container becomes tinted, everywhere at once, with no per-product remapping and no audit.
-
-Three tones would end that. Choosing between three is a judgement rather than a forced choice, so the distribution across products becomes unknowable and the result of any value change becomes unpredictable. Making it predictable again would mean defining a progression between the three, which is an ordered, positional model, the thing this architecture was chosen over.
-
-The trade is explicit:
-
-- Two tones: the choice is forced, the distribution is predictable, change is a value swap.
-- Three tones: the choice is a judgement, the distribution is unknown, change is a remap.
-
-This also depends on the alternation actually having been followed. A product that hard-codes a tone will not change correctly, which is why reusable components must not hard-code one.
-
-TODO: Add a verified link for "reusable components must not hard-code one". No destination has been confirmed; do not invent one.
-
-There is no tone.3. Where a genuinely different surface is needed—a distinct chrome, an emphasis panel, or a status fill—it comes from a named background or accent token, chosen for what it means rather than for what it sits on. It does not alternate and is not part of the pair.
-
-Light and dark resolution notes
-
-- The four surface tokens resolve through internal reference tokens ordered by distance from the page surface, not by lightness. That ordering holds in both color modes, which is why one alias per consumer token is correct in light and dark without any mode-specific mapping.
-- Light mode uses two distinct surface values; dark mode uses three. The duplicated pair in light mode is adjacent on the internal scale, so the duplication reads as intentional.
-- background.surface.tone.2 and background.surface.floating resolve to the same color. floating is a root surface because the tones restart from it and because it is chosen by role, not because of its color. Elevation on floating components is applied by the component and is typical, not required.
-- No resolved values are published here. See color (/foundation/color).
-
-placeholder image
-*/}
