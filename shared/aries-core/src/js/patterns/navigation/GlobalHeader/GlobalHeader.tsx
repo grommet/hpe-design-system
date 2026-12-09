@@ -23,7 +23,6 @@ export const GlobalHeader = ({
       align="center"
       background="background"
       fill="horizontal"
-      heightMin="5xsmall"
       justify="between"
       pad={{
         horizontal: 'medium',

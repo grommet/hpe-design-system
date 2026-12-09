@@ -99,7 +99,6 @@ export const OverviewHeader = () => {
   const size = useContext(ResponsiveContext);
   return (
     <GlobalHeader
-      heightMin={undefined}
       pad={{
         horizontal: !['xsmall', 'small'].includes(size) ? 'medium' : 'xsmall',
         vertical: 'xsmall',
