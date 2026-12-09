@@ -2,12 +2,16 @@
 // SPDX-License-Identifier: Apache-2.0
 import { useContext } from 'react';
 import type { ComponentType, PropsWithChildren } from 'react';
-import { Box, Button, Footer, Image, Nav, Text } from 'grommet';
+import {
+  Box, Button, Footer, Image, Nav, ResponsiveContext, Text,
+} from 'grommet';
 import type { TextProps, ThemeType } from 'grommet';
 import { Help, Home } from '@hpe-design/icons-grommet';
 import { Aruba } from 'grommet-icons';
 import { ThemeContext } from 'styled-components';
-import { TextEmphasis as UntypedTextEmphasis } from '../../../../patterns/TextEmphasis';
+import {
+  TextEmphasis as UntypedTextEmphasis,
+} from '../../../../patterns/TextEmphasis';
 import {
   GlobalHeader,
   GlobalHeaderIdentity,
@@ -92,8 +96,14 @@ const HpeLogo = () => {
 
 export const OverviewHeader = () => {
   const { user, setUser } = useHeaderUser();
+  const size = useContext(ResponsiveContext);
   return (
     <GlobalHeader
+      heightMin={undefined}
+      pad={{
+        horizontal: !['xsmall', 'small'].includes(size) ? 'medium' : 'xsmall',
+        vertical: 'xsmall',
+      }}
       identity={
         <GlobalHeaderIdentity
           logo={<HpeLogo />}

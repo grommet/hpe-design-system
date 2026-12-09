@@ -31,14 +31,20 @@ exports, generation results, and any existing standard TODO file.
    Inspect implementation source, not only prose: a contextual use case must
    render its host, surrounding controls, meaningful action, and visible result.
    A standalone component or FormField alone does not satisfy a full form task.
-   Flag configuration-only use cases for relocation to Variants.
+   Flag configuration-only use cases for relocation to Variants. Flag a use-case
+   heading that names a feature the API lacks as a Blocker.
    Confirm the sole primary example is simple, and no listing-card preview
    appears in the page body.
 3. Check claims against supplied RFC/Figma/implementation evidence. Identify
    unapproved inferences, source conflicts, and required inaccessible sources.
    Treat unsupported compliance claims as blockers, not editorial issues.
+   Compare each Do/Don't message with the approved YAML text and flag drift as a
+   Blocker. Verify each stated default against its cited evidence.
 4. Check route/structure metadata, category, card preview handoff, related links,
    resource links, heading metadata, and accessibility data dependencies.
+   Verify new React example/preview source files use `.tsx`/`.ts`, code URLs
+   include the real file extension, and generated claims stay within approved
+   YAML. Missing verified links are Follow-ups, not guessed URLs.
    Run `pnpm validate:docs-creation-page -- <mdxPath> <yamlPath>` and record the
    exact result. Check Anatomy contains only the approved table and each YAML
    variant has its own prose subsection, not a summary table. Structural
@@ -53,6 +59,9 @@ exports, generation results, and any existing standard TODO file.
    Close existing items only with evidence. Record the collaborator-owned
    anatomy visual under Missing visual assets as a manual Follow-up, not a
    missing coded-example Blocker or a request for the example agent to draw it.
+   Flag any output outside this capability's owned files (for example
+   `DEPRECATED-*`, `.mdx.bak`, or a legacy-format TODO) as a Blocker, and list the
+   changed-file inventory in the report.
 
 ## Outputs
 

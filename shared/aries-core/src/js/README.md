@@ -62,9 +62,40 @@ building blocks live in `patterns/navigation/GlobalHeader/`. Dashboard
 building blocks such as `AppContainer`, `MetricValue`, `ServiceCard`, and the
 status helpers are also under `patterns/`; their placement can be refined
 alongside the other existing items.
+The library entry point exports the dashboard's `MetricValue` as
+`DashboardMetricValue` to distinguish it from the data-collection pattern.
 
 The example's `GlobalHeader/OverviewHeader.tsx` supplies the header pattern
 with its identity, user data, navigation, and actions. Its example-specific
 fixtures and health presentation remain alongside the dashboard. The overview
 sample user lives in `examples/shared/` and is not exported from the library
 entry point; the docs dashboard defines its own sample user.
+
+## Devices collection example
+
+The devices collection and its use-case-specific content live in
+`examples/data-collections/devices/`. The example includes copies of the docs
+global header content, HPE logo assets, AppContainer, ContentPane, and server
+mock data. Its header uses the configurable `patterns/navigation/GlobalHeader`
+layout with example-provided identity and actions. The copied docs content
+remains local to the example; its originals remain in the docs for other
+consumers and can be removed after those consumers have been migrated.
+
+The `LegendItem`, `MetricValue`, and `SummaryCard` helpers are in
+`patterns/data-collections/` because their APIs are not tied to device data and
+are intended for reuse in other chart and dashboard examples. Their current
+consumer is the Devices example, so broader utility is not yet demonstrated.
+All three accept caller-provided values or content and use Grommet primitives.
+`LegendItem` is chart-specific; `MetricValue` currently displays an ascending
+trend icon; and the patterns use fixed internal layout and typography. They are
+not Grommet-importable components and have no corresponding HPE theme objects.
+
+## Add resource wizard
+
+The add-resource wizard, its steps, and sample data live in
+`examples/wizard/add-resource/`. Its Storybook story remains in
+`../stories/wizard.stories.js`. Its form sections use the theme's wizard
+content surface. The reusable cancellation dialog lives in
+`patterns/dialogs/CancellationLayer/` and is used by both the add-resource and
+docs wizard examples. The add-resource example is not exported from the library
+entry point.

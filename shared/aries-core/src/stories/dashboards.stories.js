@@ -4,7 +4,7 @@ import React from 'react';
 import { DashboardExample } from 'apps/docs/src/examples/templates/dashboards/DashboardExample';
 import { ThreeColumnDashboard } from 'apps/docs/src/examples/templates/dashboards';
 import { TwoColumnDashboard } from 'apps/docs/src/examples/templates/dashboards/TwoColumnDashboard';
-import DashboardExampleSource from 'apps/docs/src/examples/templates/dashboards/DashboardExample.js?raw';
+import DashboardExampleSource from 'apps/docs/src/examples/templates/dashboards/DashboardExample.tsx?raw';
 import ThreeColumnDashboardSource from 'apps/docs/src/examples/templates/dashboards/ThreeColumnDashboard.js?raw';
 import TwoColumnDashboardSource from 'apps/docs/src/examples/templates/dashboards/TwoColumnDashboard.js?raw';
 
@@ -24,7 +24,7 @@ export const Dashboard = {
     docs: {
       source: {
         code: DashboardExampleSource,
-        language: 'jsx',
+        language: 'tsx',
         type: 'code',
       },
       canvas: {
