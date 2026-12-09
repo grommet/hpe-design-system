@@ -66,6 +66,10 @@ The targets above are prospective; do not report them as results until the runs 
 
 Coverage counts JSX elements in the source, not instances rendered at runtime. A mapped component inside an iteration callback (`.map()`, `.flatMap()`, `.forEach()`) counts once however many items render, so the scorer lists these in `coverage.loopRendered`. Reviewers should check those entries against the rendered page and adjust the mapped-instance count for the reported coverage gain.
 
+The scorer checks static imports and dynamic imports with literal specifiers against the allowed package list. Dynamic imports with other expressions are listed in `imports.unresolved` for manual review and make the score command fail.
+
+Hygiene checks include string literals and simple local constants initialized with string literals in configured props. Other expressions and values from other files require manual review; a clean result is not proof that all values use tokens.
+
 ## Scoring
 
 Fixture contracts are stored beside their human guides in `fixtures/<fixture-id>/`. Run records and summaries are stored under `results/<fixture-id>/`. The JSX files directly under `fixtures/` are scorer test inputs, not evaluation fixtures.
@@ -80,7 +84,11 @@ The build only validates files reachable from the app entry. `sandbox/grommet-ap
 
 Score an output and capture its build result. Use `--fixture` to select another fixture; the default is `app-dashboard`. `--results-dir` overrides that fixture's result root. Each run is written to a new JSON file and existing records are never overwritten.
 
+Build records store the working directory relative to the repository and replace the repository's absolute path in captured output with `.`. Paths outside the repository can still appear in logs; review them before sharing records.
+
 Every scored run requires a positive `--run-number`, `--model`, and the exact prompt via `--prompt-file` (or `--prompt`). Copy the locked prompt above into `eval/.scratch/prompt.txt` for the examples below. Number repetitions from 1 independently for each fixture and condition. The record captures the prompt text, Figma identifiers from the fixture contract, the output path, and the current repository commit as `mappingCommit`; pass `--mapping-commit` to override the commit recorded.
+
+For a retry after a setup failure, keep the same fixture, condition, and run number, and add `--supersedes <previous-run-id> --supersede-reason "<setup failure>"`. Both records remain available, but summaries exclude the superseded run. If both records already exist, add `supersedes` and `supersedeReason` to the retry record's `metadata` before summarizing. Do not replace a failed run when the generated code caused the failure; that failure is an evaluation result. Duplicate active run numbers are rejected.
 
 ```bash
 pnpm --filter @hpe-design/code-connect eval:score -- --source ../../sandbox/grommet-app/src/eval/Example.jsx --condition mcp-cc --build 'pnpm --filter grommet-app build' --cwd "$PWD" --model claude-sonnet-4-5-20250929 --run-number 1 --prompt-file eval/.scratch/prompt.txt

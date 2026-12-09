@@ -43,12 +43,12 @@
   },
   "build": {
     "command": "pnpm --filter grommet-app build",
-    "cwd": "/Users/shill/Developer/hpe-design-system",
+    "cwd": ".",
     "status": "pass",
     "exitCode": 0,
     "signal": null,
     "durationMs": 2106,
-    "stdout": "\n> grommet-app@0.0.0 build /Users/shill/Developer/hpe-design-system/sandbox/grommet-app\n> vite build\n\nvite v8.2.1 building client environment for production...\ntransforming...✓ 1925 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.44 kB │ gzip:   0.29 kB\ndist/assets/index-O7AjDtiJ.css      0.44 kB │ gzip:   0.23 kB\ndist/assets/index-Cy3sPw45.js   1,729.01 kB │ gzip: 430.23 kB\n✓ built in 730ms\n",
+    "stdout": "\n> grommet-app@0.0.0 build ./sandbox/grommet-app\n> vite build\n\nvite v8.2.1 building client environment for production...\ntransforming...✓ 1925 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                     0.44 kB │ gzip:   0.29 kB\ndist/assets/index-O7AjDtiJ.css      0.44 kB │ gzip:   0.23 kB\ndist/assets/index-Cy3sPw45.js   1,729.01 kB │ gzip: 430.23 kB\n✓ built in 730ms\n",
     "stderr": "[plugin builtin:vite-reporter]\n(!) Some chunks are larger than 500 kB after minification.\n"
   }
 }

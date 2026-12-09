@@ -28,6 +28,8 @@ const OPTIONS = new Set([
   'run-id',
   'run-number',
   'source',
+  'supersede-reason',
+  'supersedes',
 ]);
 const LOOP_METHODS = new Set(['map', 'flatMap', 'forEach']);
 const COLOR_PATTERN =
@@ -56,7 +58,7 @@ const jsxElementName = tagName => {
   return null;
 };
 
-const collectStringLiterals = node => {
+const collectStringLiterals = (node, checker) => {
   const values = [];
   const visit = current => {
     if (
@@ -64,6 +66,22 @@ const collectStringLiterals = node => {
       ts.isNoSubstitutionTemplateLiteral(current)
     )
       values.push(current.text);
+    else if (ts.isIdentifier(current)) {
+      const symbol = ts.isShorthandPropertyAssignment(current.parent)
+        ? checker.getShorthandAssignmentValueSymbol(current.parent)
+        : checker.getSymbolAtLocation(current);
+      const declaration = symbol?.valueDeclaration;
+      if (
+        declaration &&
+        ts.isVariableDeclaration(declaration) &&
+        ts.isVariableDeclarationList(declaration.parent) &&
+        declaration.parent.flags & ts.NodeFlags.Const &&
+        declaration.initializer &&
+        (ts.isStringLiteral(declaration.initializer) ||
+          ts.isNoSubstitutionTemplateLiteral(declaration.initializer))
+      )
+        values.push(declaration.initializer.text);
+    }
     ts.forEachChild(current, visit);
   };
   if (node) visit(node);
@@ -87,10 +105,16 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
     throw new Error(`Unable to parse JSX: ${messages}`);
   }
 
+  const compilerOptions = { allowJs: true, noLib: true, noResolve: true };
+  const host = ts.createCompilerHost(compilerOptions);
+  host.getSourceFile = name => (name === fileName ? sourceFile : undefined);
+  const program = ts.createProgram([fileName], compilerOptions, host);
+  const checker = program.getTypeChecker();
   const expectedNames = new Set(Object.keys(fixture.expectedMappedInstances));
   const componentBindings = new Map();
   const importedPackages = new Set();
   const disallowedPackages = new Set();
+  const unresolvedImports = [];
   const findings = [];
   const loopRendered = [];
   const actualInstances = Object.fromEntries(
@@ -104,18 +128,22 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
     findings.push({ kind, line: line + 1, element, prop, value });
   };
 
+  const checkSpecifier = specifier => {
+    const packageName = packageNameFromSpecifier(specifier);
+    if (packageName) {
+      importedPackages.add(packageName);
+      if (!fixture.allowedPackages.includes(packageName))
+        disallowedPackages.add(packageName);
+    }
+  };
+
   const visit = (node, inLoop = false) => {
     if (
       ts.isImportDeclaration(node) &&
       ts.isStringLiteral(node.moduleSpecifier)
     ) {
       const specifier = node.moduleSpecifier.text;
-      const packageName = packageNameFromSpecifier(specifier);
-      if (packageName) {
-        importedPackages.add(packageName);
-        if (!fixture.allowedPackages.includes(packageName))
-          disallowedPackages.add(packageName);
-      }
+      checkSpecifier(specifier);
 
       if (specifier === 'grommet' && node.importClause?.namedBindings) {
         const bindings = node.importClause.namedBindings;
@@ -131,6 +159,25 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
             componentBindings.set(`${bindings.name.text}.${name}`, name);
           });
         }
+      }
+    }
+
+    if (
+      ts.isCallExpression(node) &&
+      node.expression.kind === ts.SyntaxKind.ImportKeyword
+    ) {
+      const argument = node.arguments[0];
+      if (
+        argument &&
+        (ts.isStringLiteral(argument) ||
+          ts.isNoSubstitutionTemplateLiteral(argument))
+      ) {
+        checkSpecifier(argument.text);
+      } else {
+        const { line } = sourceFile.getLineAndCharacterOfPosition(
+          node.getStart(sourceFile),
+        );
+        unresolvedImports.push({ line: line + 1 });
       }
     }
 
@@ -154,26 +201,34 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
           if (prop === 'style')
             addFinding('inline-style', attribute, element, prop, 'style prop');
 
-          collectStringLiterals(attribute.initializer).forEach(value => {
-            if (fixture.colorProps.includes(prop)) {
-              Array.from(value.matchAll(new RegExp(COLOR_PATTERN))).forEach(
-                match =>
-                  addFinding(
-                    'hard-coded-color',
-                    attribute,
-                    element,
-                    prop,
-                    match[0],
-                  ),
-              );
-            }
-            if (fixture.pixelValueProps.includes(prop)) {
-              Array.from(value.matchAll(new RegExp(PIXEL_PATTERN))).forEach(
-                match =>
-                  addFinding('pixel-value', attribute, element, prop, match[0]),
-              );
-            }
-          });
+          collectStringLiterals(attribute.initializer, checker).forEach(
+            value => {
+              if (fixture.colorProps.includes(prop)) {
+                Array.from(value.matchAll(new RegExp(COLOR_PATTERN))).forEach(
+                  match =>
+                    addFinding(
+                      'hard-coded-color',
+                      attribute,
+                      element,
+                      prop,
+                      match[0],
+                    ),
+                );
+              }
+              if (fixture.pixelValueProps.includes(prop)) {
+                Array.from(value.matchAll(new RegExp(PIXEL_PATTERN))).forEach(
+                  match =>
+                    addFinding(
+                      'pixel-value',
+                      attribute,
+                      element,
+                      prop,
+                      match[0],
+                    ),
+                );
+              }
+            },
+          );
         });
     }
 
@@ -225,6 +280,7 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
     imports: {
       packages: [...importedPackages].sort(),
       disallowed: [...disallowedPackages].sort(),
+      unresolved: unresolvedImports,
     },
     hygiene: {
       clean: findings.length === 0,
@@ -242,15 +298,21 @@ export const runBuild = (command, cwd = process.cwd()) => {
     maxBuffer: 4 * 1024 * 1024,
     shell: true,
   });
+  const normalizeLog = value => {
+    const root = REPO_ROOT.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return value.replace(new RegExp(`${root}(?=$|[/\\\\\\s:)'"])`, 'g'), '.');
+  };
   return {
     command,
-    cwd,
+    cwd: path.relative(REPO_ROOT, path.resolve(cwd)) || '.',
     status: !result.error && result.status === 0 ? 'pass' : 'fail',
     exitCode: result.status,
     signal: result.signal,
     durationMs: Date.now() - startedAt,
-    stdout: (result.stdout ?? '').slice(-4000),
-    stderr: (result.stderr ?? result.error?.message ?? '').slice(-4000),
+    stdout: normalizeLog(result.stdout ?? '').slice(-4000),
+    stderr: normalizeLog(result.stderr ?? result.error?.message ?? '').slice(
+      -4000,
+    ),
   };
 };
 
@@ -277,7 +339,50 @@ export const summarizeRuns = (records, fixtureId) => {
     record =>
       record.fixtureId === fixtureId && record.metadata?.isEvaluation !== false,
   );
-  const grouped = eligibleRuns.reduce((groups, record) => {
+  const superseded = new Set();
+  const predecessors = new Map();
+  eligibleRuns.forEach(record => {
+    const previousId = record.metadata?.supersedes;
+    if (!previousId) return;
+    if (!record.metadata?.supersedeReason?.trim())
+      throw new Error(`Run ${record.runId} needs a supersession reason`);
+    const matches = eligibleRuns.filter(
+      candidate =>
+        candidate.runId === previousId &&
+        candidate.condition === record.condition &&
+        candidate.runNumber === record.runNumber,
+    );
+    if (
+      matches.length !== 1 ||
+      matches[0] === record ||
+      matches[0].build.status !== 'fail' ||
+      superseded.has(matches[0])
+    )
+      throw new Error(`Invalid superseded run: ${previousId}`);
+    superseded.add(matches[0]);
+    predecessors.set(record, matches[0]);
+  });
+  eligibleRuns.forEach(record => {
+    const seen = new Set();
+    let current = record;
+    while (current) {
+      if (seen.has(current)) throw new Error('Cyclic run supersession');
+      seen.add(current);
+      current = predecessors.get(current);
+    }
+  });
+  const activeRuns = eligibleRuns.filter(record => !superseded.has(record));
+  const runKeys = new Set();
+  activeRuns.forEach(record => {
+    if (record.runNumber === undefined) return;
+    const key = JSON.stringify([record.condition, record.runNumber]);
+    if (runKeys.has(key))
+      throw new Error(
+        `Duplicate active run number ${record.runNumber} for ${record.condition}`,
+      );
+    runKeys.add(key);
+  });
+  const grouped = activeRuns.reduce((groups, record) => {
     const current = groups[record.condition] ?? {
       runCount: 0,
       buildPasses: 0,
@@ -378,6 +483,12 @@ const scoreRun = async options => {
   const runNumber = Number(options['run-number']);
   if (!Number.isSafeInteger(runNumber) || runNumber < 1)
     throw new Error('--run-number must be a positive integer');
+  if (
+    Boolean(options.supersedes) !== Boolean(options['supersede-reason']?.trim())
+  )
+    throw new Error('Use --supersedes with a non-empty --supersede-reason');
+  if (options.supersedes && options.purpose === 'tooling-smoke')
+    throw new Error('Tooling smoke records cannot supersede evaluation runs');
 
   const fixturePath = path.resolve(options.fixture ?? DEFAULT_FIXTURE);
   const sourcePath = path.resolve(options.source);
@@ -400,6 +511,10 @@ const scoreRun = async options => {
     metadata: {
       purpose: options.purpose ?? 'evaluation',
       isEvaluation: options.purpose !== 'tooling-smoke',
+      ...(options.supersedes && {
+        supersedes: options.supersedes,
+        supersedeReason: options['supersede-reason'].trim(),
+      }),
       model: options.model,
       prompt: prompt.text,
       promptFile: prompt.filePath
@@ -420,6 +535,8 @@ const scoreRun = async options => {
   const resultsDir = path.resolve(
     options['results-dir'] ?? path.join(RESULTS_DIR, fixture.id),
   );
+  const existingRecords = await readRunRecords(path.join(resultsDir, 'runs'));
+  summarizeRuns([...existingRecords, record], fixture.id);
   const recordPath = await writeRunRecord(
     path.join(resultsDir, 'runs'),
     record,
@@ -427,8 +544,24 @@ const scoreRun = async options => {
   process.stdout.write(
     `${JSON.stringify({ ...record, recordPath }, null, 2)}\n`,
   );
-  if (build.status !== 'pass' || metrics.imports.disallowed.length)
+  if (
+    build.status !== 'pass' ||
+    metrics.imports.disallowed.length ||
+    metrics.imports.unresolved.length
+  )
     process.exitCode = 1;
+};
+
+const readRunRecords = async runsDir => {
+  await mkdir(runsDir, { recursive: true });
+  const files = (await readdir(runsDir, { withFileTypes: true })).filter(
+    entry => entry.isFile() && entry.name.endsWith('.json'),
+  );
+  return Promise.all(
+    files.map(({ name }) =>
+      readFile(path.join(runsDir, name), 'utf8').then(JSON.parse),
+    ),
+  );
 };
 
 const summarize = async options => {
@@ -437,16 +570,7 @@ const summarize = async options => {
   const resultsDir = path.resolve(
     options['results-dir'] ?? path.join(RESULTS_DIR, fixture.id),
   );
-  const runsDir = path.join(resultsDir, 'runs');
-  await mkdir(runsDir, { recursive: true });
-  const files = (await readdir(runsDir, { withFileTypes: true })).filter(
-    entry => entry.isFile() && entry.name.endsWith('.json'),
-  );
-  const records = await Promise.all(
-    files.map(({ name }) =>
-      readFile(path.join(runsDir, name), 'utf8').then(JSON.parse),
-    ),
-  );
+  const records = await readRunRecords(path.join(resultsDir, 'runs'));
   const summary = summarizeRuns(records, fixture.id);
   const outputDir = path.resolve(
     options['output-dir'] ?? path.join(resultsDir, 'summaries'),
