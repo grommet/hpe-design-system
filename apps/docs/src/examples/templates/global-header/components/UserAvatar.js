@@ -1,16 +1,11 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
-import type { ComponentProps } from 'react';
+import PropTypes from 'prop-types';
 import { Avatar } from 'grommet';
 
-type UserAvatarProps = {
-  initials: string;
-  size?: ComponentProps<typeof Avatar>['size'];
-};
-
 // String children let Avatar apply the theme's avatar.text.size mapping.
-export const UserAvatar = ({ initials, size }: UserAvatarProps) => (
+export const UserAvatar = ({ initials, size }) => (
   <Avatar
     a11yTitle={`Avatar containing initial letters ${initials}`}
     background="background-accent-purple-weak"
@@ -20,3 +15,8 @@ export const UserAvatar = ({ initials, size }: UserAvatarProps) => (
     {initials}
   </Avatar>
 );
+
+UserAvatar.propTypes = {
+  initials: PropTypes.string.isRequired,
+  size: PropTypes.string,
+};

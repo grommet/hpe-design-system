@@ -6,7 +6,7 @@ import { DashboardExample } from 'apps/docs/src/examples/templates/dashboards/Da
 import { ThreeColumnDashboard } from 'apps/docs/src/examples/templates/dashboards';
 import { TwoColumnDashboard } from 'apps/docs/src/examples/templates/dashboards/TwoColumnDashboard';
 // @ts-expect-error TypeScript can't resolve webpack's ?raw query syntax
-import DashboardExampleSource from 'apps/docs/src/examples/templates/dashboards/DashboardExample.tsx?raw';
+import DashboardExampleSource from 'apps/docs/src/examples/templates/dashboards/DashboardExample.js?raw';
 // @ts-expect-error TypeScript can't resolve webpack's ?raw query syntax
 import ThreeColumnDashboardSource from 'apps/docs/src/examples/templates/dashboards/ThreeColumnDashboard.js?raw';
 // @ts-expect-error TypeScript can't resolve webpack's ?raw query syntax
@@ -29,7 +29,7 @@ export const Dashboard = {
     docs: {
       source: {
         code: DashboardExampleSource,
-        language: 'tsx',
+        language: 'jsx',
         type: 'code',
       },
       canvas: {
