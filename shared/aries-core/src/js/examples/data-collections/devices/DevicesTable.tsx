@@ -48,7 +48,6 @@ import {
   formatNumber,
   subscriptionStatuses,
   type SubscriptionStatus,
-  surfaceBackground,
 } from './data';
 
 const subscriptionIcons: Record<SubscriptionStatus, ReactNode> = {
@@ -324,12 +323,7 @@ export const DevicesTable = () => {
   const [selected, setSelected] = useState<(string | number)[]>([]);
 
   return (
-    <ContentPane
-      as="section"
-      background={display === 'table' ? surfaceBackground : undefined}
-      gap="small"
-      pad={display === 'table' ? 'medium' : undefined}
-    >
+    <ContentPane as="section" gap="small">
       <Heading id="devices-heading" level={2} margin="none" tabIndex={-1}>
         Devices
       </Heading>
