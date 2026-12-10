@@ -32,9 +32,35 @@ With npm:
 npm i hpe-design-tokens
 ```
 
+### v3 alpha
+
+When the alpha channel is enabled, opt in with
+`npm install --save-exact hpe-design-tokens@alpha` or
+`pnpm add --save-exact hpe-design-tokens@alpha`. Alpha releases may contain
+breaking changes. The tag moves to the most recent validated build; rerun the install
+command to update the pinned version and lockfile. Install an exact
+`3.0.0-alpha.<number>` version to reproduce a build.
+See the [alpha publishing runbook](docs/OPERATIONS.md#v3-alpha-publishing) for
+source-commit traceability and recovery.
+
 ## Usage
 
 For usage instructions, see [HPE Design System design tokens documentation](https://design-system.hpe.design/design-tokens).
+
+## Token versions and Figma modes
+
+The `v0`, `v1`, and `v2` token JSON files preserve prior-version values for
+Figma consumption. They provide Figma variable modes so designers can choose
+the desired version while the default token values evolve. These files are not
+the version-selection mechanism for npm consumers: other consumers select an
+appropriate published `hpe-design-tokens` version from the npm registry.
+
+Versioned JSON files preserve prior values, not historical variable metadata.
+Figma stores metadata once per variable, shared across its modes, rather than
+separately for each mode. When metadata changes in the default JSON, apply the
+same changes to the corresponding versioned files. See
+[Token Version Parity](CONTRIBUTING.md#token-version-parity) for the required
+fields and handling of tokens absent from earlier versions.
 
 ## Quick Start (Maintainers)
 
