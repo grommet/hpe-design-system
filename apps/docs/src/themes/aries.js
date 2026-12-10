@@ -64,7 +64,7 @@ export const ariesPop = deepMerge(aries, {
       },
       color: 'text',
       toast: {
-        background: 'background-front',
+        background: 'background-surface-floating',
       },
     },
   },

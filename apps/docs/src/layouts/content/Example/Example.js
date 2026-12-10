@@ -196,7 +196,7 @@ export const Example = ({
     <ExampleContainer
       as="section"
       {...containerProps}
-      background={!plain ? 'background-back' : undefined}
+      background={!plain ? 'background-surface-base' : undefined}
       // using "border" treatement to create separation from page background
       // a rare case when border is used to define page sections
       border={
@@ -231,7 +231,7 @@ export const Example = ({
           value={{
             ...(scaledTheme || theme),
             /* prevent theme from overriding the desired background color */
-            background: 'background-front',
+            background: 'background-surface-base',
           }}
         >
           <ResponsiveContext.Provider value={viewPort}>
@@ -313,7 +313,7 @@ export const Example = ({
           }}
         >
           <Layer full>
-            <Box fill background="background-back">
+            <Box fill background="background-surface-base">
               <Box
                 direction="row"
                 justify={
