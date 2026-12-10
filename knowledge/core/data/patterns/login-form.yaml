@@ -18,7 +18,6 @@ graph:
       componentId: card
       role: login card
       props:
-        background: 'background-front'
         width: 'medium'
       children: [card-header, card-body]
       binding: static

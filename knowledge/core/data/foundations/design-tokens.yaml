@@ -125,7 +125,7 @@ rules:
   - id: design-tokens-grommet-uses-token-name
     statement: >
       In Grommet, pass the theme name, not the token path: pad="medium",
-      background="background-front", color="text-strong", width="medium".
+      background="background-surface-tone-1", color="text-strong", width="medium".
       Never pass a token path such as pad="spacing.medium" or a CSS
       variable.
     rationale: >
