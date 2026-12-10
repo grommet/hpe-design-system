@@ -6,7 +6,7 @@ import { DevicesCollection } from '../js/examples/data-collections/devices/Devic
 import DevicesCollectionSource from '../js/examples/data-collections/devices/DevicesCollection.tsx?raw';
 
 const meta = {
-  title: 'Patterns/Data collections',
+  title: 'Examples/Data collections',
   parameters: {
     layout: 'fullscreen',
     controls: { disable: true },
@@ -18,6 +18,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Devices = {
   render: () => <DevicesCollection />,
+  // The surface tokens this example uses exist only in the v9 alpha theme,
+  // which the workspace catalog pins and the "stable" theme source loads.
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {

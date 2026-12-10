@@ -4,7 +4,7 @@ import { useContext, useLayoutEffect, useRef, useState } from 'react';
 import { Box, Meter, Text, ThemeContext, type ThemeType } from 'grommet';
 import { TextEmphasis } from '../../../patterns/TextEmphasis';
 import { MetricValue, SummaryCard } from '../../../patterns/data-collections';
-import { energy, formatNumber, surfaceBackground } from './data';
+import { energy, formatNumber } from './data';
 
 const totalKwh = energy.total * 1000;
 
@@ -69,7 +69,6 @@ export const EnergyByLocationCard = ({
       title="Energy by location"
       subtitle={`Last 7 days · ${energy.siteCount} sites`}
       detailed={detailed}
-      background={surfaceBackground}
       detail={
         <Box gap="small">
           <ShareBar />
