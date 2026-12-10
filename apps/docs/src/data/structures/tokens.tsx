@@ -205,7 +205,7 @@ export const tokens = [
     description:
       'Learn about how HPE Design Tokens is versioned and what version is right for your team.',
     preview: {
-      component: () => <Text size="3xl">^1.0.0</Text>,
+      component: () => <Text size="3xl">^3.0.0</Text>,
     },
     seoDescription:
       'Learn about how HPE Design Tokens is versioned and what version is right for your team.',
