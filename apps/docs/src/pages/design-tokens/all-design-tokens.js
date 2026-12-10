@@ -662,12 +662,7 @@ const AllTokens = () => {
             </Box>
           ) : undefined}
           <PageContent pad="none" alignSelf="start">
-            <Box
-              pad="medium"
-              gap="small"
-              round="xlarge"
-              background="background-front"
-            >
+            <Box gap="small">
               {!isDesktop ? (
                 <Button
                   icon={<Menu />}
