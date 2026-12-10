@@ -127,7 +127,9 @@ rules:
       page, so the tones start again inside it. The earlier background-back,
       background-front, and background-floating tokens are retained for
       existing work. To move existing work onto the surface tokens, follow
-      the design token versioning guidance.
+      the design token versioning guidance: replace each earlier token by
+      role, then check that each container is still needed, because some
+      existed only to separate content from the page behind it.
     relatedTo:
       - kind: external
         label: HPE Design System understanding surfaces
