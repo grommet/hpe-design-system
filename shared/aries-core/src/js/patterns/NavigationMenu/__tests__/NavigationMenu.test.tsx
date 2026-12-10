@@ -74,6 +74,15 @@ describe('NavigationMenu', () => {
       ).not.toBeInTheDocument();
     });
 
+    it('should give the default header the background set on the menu', () => {
+      renderNavigationMenu({ background: 'rgb(1, 2, 3)' });
+
+      const header = screen.getByRole('heading', {
+        name: /navigation menu/i,
+      }).parentElement;
+      expect(header).toHaveStyle({ backgroundColor: 'rgb(1, 2, 3)' });
+    });
+
     it('should render items with href when url is provided', () => {
       renderNavigationMenu();
 

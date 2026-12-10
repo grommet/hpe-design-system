@@ -3,12 +3,13 @@
 import { Box, DataChart, Text } from 'grommet';
 import { TextEmphasis } from '../../../patterns/TextEmphasis';
 import { MetricValue, SummaryCard } from '../../../patterns/data-collections';
-import { power, surfaceBackground } from './data';
+import { power } from './data';
 
 const series = 'dataVis-categorical-10';
 
 // A single operating extreme (minimum or peak load) with the hour it
-// occurred, shown as a contrast block beneath the chart.
+// occurred, shown as a nested container beneath the chart. The card is
+// background-surface-tone-1, so the block takes background-surface-tone-2.
 type LoadBlockProps = {
   hour: string;
   kw: number;
@@ -20,7 +21,7 @@ const LoadBlock = ({ hour, kw, label }: LoadBlockProps) => (
     flex
     pad="small"
     round="small"
-    background="background-contrast"
+    background="background-surface-tone-2"
     gap="xsmall"
   >
     <Text size="small">{label}</Text>
@@ -44,7 +45,6 @@ export const PowerDrawCard = ({ detailed }: PowerDrawCardProps) => (
     title="Power draw"
     subtitle="Last 24 hours · fleet average"
     detailed={detailed}
-    background={surfaceBackground}
     detail={
       <Box gap="medium">
         {/* Y-axis labels are centred on the guides and overhang the chart by

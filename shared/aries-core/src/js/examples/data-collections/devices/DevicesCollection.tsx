@@ -35,7 +35,7 @@ import {
   EnergyByLocationCard,
   PowerDrawCard,
 } from './';
-import { pageBackground, surfaceBackground } from './data';
+import { surfaceBackground } from './data';
 
 const navigation = [
   { label: 'Workloads', icon: <Cube /> },
@@ -130,7 +130,7 @@ export const DevicesCollection = () => {
 
   return (
     <UserContext.Provider value={contextValue}>
-      <AppContainer background={pageBackground}>
+      <AppContainer>
         <Grid columns={columns} rows={rows} areas={areas}>
           <Box gridArea="header">
             <DevicesGlobalHeader />

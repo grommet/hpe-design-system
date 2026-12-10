@@ -3,8 +3,10 @@
 import { Box, Button, Heading } from 'grommet';
 import { Sidebar as SidebarIcon } from '@hpe-design/icons-grommet';
 import { useEffect, useState } from 'react';
+import type { ComponentProps } from 'react';
 
 interface NavHeaderProps {
+  background?: ComponentProps<typeof Box>['background'];
   title?: string;
   navigationId?: string;
   open: boolean;
@@ -12,6 +14,7 @@ interface NavHeaderProps {
 }
 
 export const NavHeader = ({
+  background = 'background-front',
   title,
   navigationId,
   open,
@@ -34,7 +37,7 @@ export const NavHeader = ({
     <Box
       direction="row"
       align="center" // Keeps heading vertically centered regardless of length
-      background="background-front"
+      background={background}
       gap="xxsmall"
       justify="between"
       pad={{

@@ -254,7 +254,7 @@ function DeviceCards() {
       gap="medium"
     >
       {(datum: Device) => (
-        <Card as="li" key={datum.id} background={surfaceBackground}>
+        <Card as="li" key={datum.id}>
           <CardHeader>
             <DeviceIdentity
               name={datum.name}

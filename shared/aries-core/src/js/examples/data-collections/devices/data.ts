@@ -26,10 +26,10 @@ export type Device = {
   weeklyEnergy: number;
 };
 
-// Use the current theme's surfaces for light and dark mode until the
-// background.surface.* tokens are available.
-export const pageBackground = 'background-back';
-export const surfaceBackground = 'background-front';
+// Surfaces are chosen by role. The theme supplies the page background and the
+// Card and floating-layer surfaces; a container placed on the page sets
+// background-surface-tone-1.
+export const surfaceBackground = 'background-surface-tone-1';
 
 // Devices are sourced from the shared servers dataset. Fields the dataset
 // does not carry (site, device type, subscription window, energy) are derived
