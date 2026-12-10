@@ -48,7 +48,9 @@ usage:
       the label (text-strong on hover/focus/active, text otherwise).
     - Use text-strong color on hover, focus, or active items.
     - Call AnnounceContext announce("Selected X.", "assertive", 2000) on item selection.
-    - Apply background='background-front' to the nav sidebar container.
+    - Place the menu in a container with background='background-surface-tone-1',
+      such as the application shell's navigation sidebar. Set no background on the
+      menu itself.
     - Use a Layer on xsmall breakpoints to present the nav as a mobile drawer.
     - Use type='group' on non-interactive items to render section headings that visually
       separate navigation areas.
@@ -112,7 +114,7 @@ examples:
 anatomy:
   - label: nav container
     region: outer wrapper (NavContainer)
-    purpose: Box element with background-front containing the entire navigation sidebar.
+    purpose: Box element containing the entire navigation sidebar.
     availability: always
   - label: nav header
     region: top of nav container
@@ -134,7 +136,6 @@ graph:
       componentId: box
       role: nav sidebar container (NavContainer)
       props:
-        background: 'background-front'
         overflow: 'auto'
         pad: { horizontal: 'xsmall', bottom: '3xsmall' }
         width: 'small'

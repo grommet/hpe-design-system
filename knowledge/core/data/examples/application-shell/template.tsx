@@ -17,9 +17,6 @@ const responsiveGridAreas = {
 export const AppShell = ({ navigationMenu, mainContent, contextContent, setContextContent }) => {
   const ds = useDesignSystem(); // DS context for type-safe component lookups
   const breakpoint = useContext(ResponsiveContext);
-  const mainRound = contextContent 
-    ? { corner: 'top', size: 'small' } 
-    : { corner: 'top-left', size: 'small' };
 
   return (
     <Grid
@@ -32,7 +29,7 @@ export const AppShell = ({ navigationMenu, mainContent, contextContent, setConte
         gridArea="nav"
         as="aside"
         aria-label="navigation"
-        background="background-front"
+        background="background-surface-tone-1"
       >
         {navigationMenu}
       </Box>
@@ -48,14 +45,14 @@ export const AppShell = ({ navigationMenu, mainContent, contextContent, setConte
         </Button>
         {/* Context controls go here */}
       </Header>
-      <Main gridArea="main" background="background-back" round={mainRound}>
+      <Main gridArea="main">
         {mainContent}
       </Main>
       {contextContent && (
         <Box
           gridArea="context-pane"
           as="aside"
-          background="background-front"
+          background="background-surface-tone-1"
           width={{ min: 'small' }}
         >
           {/* Context pane content */}
