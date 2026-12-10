@@ -2,9 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-webpack5';
-import { OverviewDashboard } from '../../js/examples/dashboards/overview/OverviewDashboard';
+import { OverviewDashboard } from '../js/examples/dashboards/overview/OverviewDashboard';
 // @ts-expect-error TypeScript can't resolve webpack's ?raw query syntax
-import OverviewDashboardSource from '../../js/examples/dashboards/overview/OverviewDashboard.tsx?raw';
+import OverviewDashboardSource from '../js/examples/dashboards/overview/OverviewDashboard.tsx?raw';
 
 const meta = {
   title: 'Patterns/Dashboards/Overview',

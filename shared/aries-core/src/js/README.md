@@ -57,7 +57,8 @@ does not imply an officially supported design-system API.
 ## Overview dashboard
 
 The overview dashboard and its sample data live in
-`examples/dashboards/overview/`. Its story lives in `../stories/examples/`.
+`examples/dashboards/overview/`. Its story lives alongside the other dashboard
+stories in `../stories/`.
 The example imports reusable patterns directly and is not exported from the
 library entry point.
 
