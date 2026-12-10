@@ -21,7 +21,7 @@ catalog:
   globals: ^17.15.0
   grommet: ^2.59.0
   grommet-icons: ^4.14.0
-  grommet-theme-hpe: ^8.3.2
+  grommet-theme-hpe: 9.0.0-alpha.1
   hpe-design-tokens: ^2.5.0
   prettier: ^3.10.2
   prop-types: ^15.8.1
