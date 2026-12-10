@@ -22,7 +22,7 @@ catalog:
   grommet: ^2.59.0
   grommet-icons: ^4.14.0
   grommet-theme-hpe: 9.0.0-alpha.1
-  hpe-design-tokens: ^2.5.0
+  hpe-design-tokens: 3.0.0-alpha.13
   prettier: ^3.10.2
   prop-types: ^15.8.1
   react: ^19.3.1
