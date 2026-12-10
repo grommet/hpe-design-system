@@ -7338,7 +7338,6 @@ packages:
 
   grommet-theme-hpe@9.0.0-alpha.1:
     resolution: {integrity: sha512-mKNv88MLwdey+vMrG+7Yzz4pI/u3irm6zA1JzfMhbKdq+96uq8x6D1wJLVhGKZwY8cBKorL9vY/uPPVWtNS85g==}
-    version: 9.0.0-alpha.1
     peerDependencies:
       grommet: ^2.59.0
       react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
