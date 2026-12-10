@@ -110,10 +110,10 @@ rules:
     statement: >
       Use the four surface tokens for the backgrounds of pages, containers,
       and floating layers, chosen by role, not by color. The page is
-      background-surface-base. UI that opens over the page (modals, drawers,
-      menus, tooltips) is background-surface-floating. A container on the
-      page or on a floating layer takes background-surface-tone-1; a
-      container inside it takes background-surface-tone-2; deeper containers
+      `background-surface-base`. UI that opens over the page (modals, drawers,
+      menus, tooltips) is `background-surface-floating`. A container on the
+      page or on a floating layer takes `background-surface-tone-1`; a
+      container inside it takes `background-surface-tone-2`; deeper containers
       keep alternating tones. A container that should match what is behind
       it takes no background.
     rationale: >
@@ -121,12 +121,12 @@ rules:
       between light and dark mode and can be retuned, so a surface picked
       for its color stops being right when the values move. A container
       reads as distinct only when it differs from what is behind it, which
-      is why the two tones alternate. background-surface-tone-2 can share a
+      is why the two tones alternate. `background-surface-tone-2` can share a
       value with the page or a floating layer, so it is used only on
-      background-surface-tone-1. A floating layer is a root surface like the
-      page, so the tones start again inside it. The earlier background-back,
-      background-front, and background-floating tokens are retained for
-      existing work. To move existing work onto the surface tokens, follow
+      `background-surface-tone-1`. A floating layer is a root surface like the
+      page, so the tones start again inside it. The earlier `background-back`,
+      `background-front`, and `background-floating` tokens are retained for
+      pre-existing work. To move existing work onto the surface tokens, follow
       the design token versioning guidance: replace each earlier token by
       role, then check that each container is still needed, because some
       existed only to separate content from the page behind it.

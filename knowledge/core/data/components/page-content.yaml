@@ -40,7 +40,8 @@ usage:
       margins across breakpoints.
     - Do not set fill='vertical' on PageContent — it replaces the default
       horizontal fill. Fill vertically with Main or Page.
-    - Do not set background on PageContent. Content sits directly on the page.
+    - Do not set background on PageContent. PageContent is a layout mechanism, not 
+      intended to be a content styling mechanism.
 examples:
   - description: Content with a header and a table
     code: |-

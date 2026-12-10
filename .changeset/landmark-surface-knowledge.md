@@ -2,7 +2,8 @@
 '@hpe-design/knowledge-agent': minor
 ---
 
-Teach the Landmark surface design tokens. Guidance for page, container, and
+Added instructions for how to apply surface design tokens to pages and content 
+containers. Guidance for page, container, and
 floating-layer backgrounds now uses `background-surface-base`,
 `background-surface-tone-1`, `background-surface-tone-2`, and
 `background-surface-floating`, chosen by role. These design tokens need

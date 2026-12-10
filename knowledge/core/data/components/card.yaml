@@ -9,7 +9,7 @@ props:
   - name: background
     type: string
     required: false
-    description: "Background color token. Leave unset for the theme's
+    description: "Background color token. Leave unset for the theme's default 
       'background-surface-tone-1'; set 'background-surface-tone-2' if the card
       is on a 'background-surface-tone-1' container."
     defaultValue: "'background-surface-tone-1'"
@@ -52,7 +52,7 @@ usage:
     - Use CardBody for main content.
     - Use CardFooter for secondary actions or metadata.
     - Leave background unset when the card sits on the page or on a floating
-      layer. The HPE theme gives Card 'background-surface-tone-1'.
+      layer. The HPE theme provides Card 'background-surface-tone-1' as default.
     - When the card sits on a tone 1 container, such as a side panel, set
       background='background-surface-tone-2' where the card is placed, not
       inside a reusable card component.
@@ -135,7 +135,8 @@ variants:
 anatomy:
   - label: '1'
     region: Card container
-    purpose: Root element with elevation, border-radius, and background color applied.
+    description: Root element with elevation, border-radius, and background color applied.
+    purpose: Provides containment holding and framing the card's content.
     availability: required
   - label: '2'
     region: CardHeader
