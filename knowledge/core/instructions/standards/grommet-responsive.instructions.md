@@ -26,7 +26,7 @@ const ResponsiveBox = () => {
     <Box
       width={['xsmall', 'small'].includes(breakpoint) ? 'medium' : 'large'}
       pad={['xsmall', 'small'].includes(breakpoint) ? 'small' : 'medium'}
-      background="background-front"
+      background="background-surface-tone-1"
     >
       <Text
         size={['xsmall', 'small'].includes(breakpoint) ? 'small' : 'medium'}
@@ -60,7 +60,7 @@ const ContainerContent = () => {
     <Box
       width={['xsmall', 'small'].includes(breakpoint) ? 'medium' : 'large'}
       pad={['xsmall', 'small'].includes(breakpoint) ? 'small' : 'medium'}
-      background="background-front"
+      background="background-surface-tone-1"
     >
       <Text
         size={['xsmall', 'small'].includes(breakpoint) ? 'small' : 'medium'}

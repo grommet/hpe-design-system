@@ -65,13 +65,13 @@ When writing or reviewing React components, follow these core principles and bes
 ## Design Tokens
 
 1. **Sizing:** Prefer Grommet's t-shirt size tokens (`'xsmall'`, `'small'`, `'medium'`, `'large'`, `'xlarge'`) for sizing props.
-2. **Color:** Prefer HPE theme color tokens (e.g., `'brand'`, `'text-strong'`, `'text-weak'`, `'background-front'`, `'background-back'`) over hardcoded hex values or CSS color names.
+2. **Color:** Prefer HPE theme color tokens (e.g., `'brand'`, `'text-strong'`, `'text-weak'`, `'background-surface-base'`, `'background-surface-tone-1'`) over hardcoded hex values or CSS color names.
 
 ### Good Example — Theme tokens
 
 ```jsx
 <Text color="text-strong" size="small">Description</Text>
-<Box background="background-front" pad="medium" />
+<Box background="background-surface-tone-1" pad="medium" />
 ```
 
 ### Bad Example — Hardcoded values

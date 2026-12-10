@@ -28,29 +28,27 @@ const columns = [
 
 export function UsersTable({ users }: { users: User[] }) {
   return (
-    <Box background="background-front" round="medium" overflow="hidden" pad="medium">
-      <Data
-        data={users}
-        properties={{
-          role: { label: 'Role' },
-          status: { label: 'Status' },
-          department: { label: 'Department' },
-        }}
-      >
-        <Toolbar>
-          <DataSearch placeholder="Search..." />
-          <DataFilters layer>
-            <DataFilter property="role" />
-            <DataFilter property="status" />
-            <DataFilter property="department" />
-          </DataFilters>
-        </Toolbar>
-        <DataSummary />
-        <DataTable columns={columns} sortable pin />
-        <Box pad={{ top: 'xsmall' }} border={{ side: 'top' }}>
-          <Pagination step={10} summary stepOptions={[10, 20]} />
-        </Box>
-      </Data>
-    </Box>
+    <Data
+      data={users}
+      properties={{
+        role: { label: 'Role' },
+        status: { label: 'Status' },
+        department: { label: 'Department' },
+      }}
+    >
+      <Toolbar>
+        <DataSearch placeholder="Search..." />
+        <DataFilters layer>
+          <DataFilter property="role" />
+          <DataFilter property="status" />
+          <DataFilter property="department" />
+        </DataFilters>
+      </Toolbar>
+      <DataSummary />
+      <DataTable columns={columns} sortable pin />
+      <Box pad={{ top: 'xsmall' }} border={{ side: 'top' }}>
+        <Pagination step={10} summary stepOptions={[10, 20]} />
+      </Box>
+    </Data>
   );
 }
