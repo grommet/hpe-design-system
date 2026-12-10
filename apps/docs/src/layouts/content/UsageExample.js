@@ -27,10 +27,10 @@ export const UsageExample = ({
       {/* Because UsageExamples need to present content in both light and dark
       contexts, regardless of the site's themeMode, forcing box background to 
       serve examples with the desired themeMode */}
-      <Box background={colors.background[themeMode]}>
+      <Box background={colors['background-surface-base'][themeMode]}>
         <Box
           direction="row"
-          background={colors['background-front']}
+          background="background-surface-tone-1"
           pad={['xsmall', 'small'].includes(size) ? pad.small : pad}
           {...rest}
         >

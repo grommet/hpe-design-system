@@ -98,7 +98,7 @@ const Nav = ({ active, setActive, tokens: tokensObj, activePrefix }) => {
 const NavPane = ({ children, ...rest }) => {
   return (
     <Box
-      background="background-contrast"
+      background="background-surface-tone-1"
       pad={{ left: 'xsmall', right: 'xlarge', vertical: 'medium' }}
       round="xlarge"
       {...rest}
@@ -662,12 +662,7 @@ const AllTokens = () => {
             </Box>
           ) : undefined}
           <PageContent pad="none" alignSelf="start">
-            <Box
-              pad="medium"
-              gap="small"
-              round="xlarge"
-              background="background-front"
-            >
+            <Box gap="small" pad="none">
               {!isDesktop ? (
                 <Button
                   icon={<Menu />}
