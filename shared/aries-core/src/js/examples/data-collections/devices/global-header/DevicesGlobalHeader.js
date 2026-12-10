@@ -10,8 +10,6 @@ export const DevicesGlobalHeader = () => {
   const { user } = useContext(UserContext);
   return (
     <ConfigurableGlobalHeader
-      // The header reads as the page, so it clears the pattern's background.
-      background={undefined}
       identity={<AppIdentity title="Service Name" />}
       actions={user && <HeaderNav />}
     />
