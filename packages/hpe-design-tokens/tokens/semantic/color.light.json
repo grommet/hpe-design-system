@@ -122,12 +122,12 @@
       "back": {
         "DEFAULT": {
           "REST": {
-            "$description": "Elevation level 0. Used for the overall page background. It creates a  backdrop for containers to sit on.",
+            "$description": "Legacy color. Used for the overall page background in versions 0-2. Created a backdrop for containers to sit on. Superseded by surface colors for styling pages and containers.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
                 "hiddenFromPublishing": false,
-                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+                "scopes": []
               }
             },
             "$type": "color",
@@ -177,11 +177,37 @@
             "$type": "color",
             "$value": "{base.color.red.50}"
           }
+        },
+        "strong": {
+          "REST": {
+            "$description": "The strong variant of background-critical. Use for solid, high-emphasis fills communicating errors or danger, such as a selected control in an error state. Pair with text-onStrong and icon-onStrong. Keywords: status",
+            "$extensions": {
+              "com.figma": {
+                "codeSyntax": {},
+                "hiddenFromPublishing": false,
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            },
+            "$type": "color",
+            "$value": "{base.color.red.800}"
+          },
+          "hover": {
+            "$description": "Hover variant of background-critical-strong.",
+            "$extensions": {
+              "com.figma": {
+                "codeSyntax": {},
+                "hiddenFromPublishing": false,
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            },
+            "$type": "color",
+            "$value": "{base.color.red.900}"
+          }
         }
       },
       "default": {
         "REST": {
-          "$description": "Default background color to be used on containers.",
+          "$description": "General-purpose background color. If styling pages or containers, use the surface colors instead.",
           "$extensions": {
             "com.figma": {
               "codeSyntax": {},
@@ -212,12 +238,12 @@
       "floating": {
         "DEFAULT": {
           "REST": {
-            "$description": "Elevation level 2. The highest level of elevation for elements that sit above everything else. Example: drop downs, layers",
+            "$description": "Legacy color. Retained for backwards compatibility. Superseded by `color.background.surface.floating` for elements rendering above the page.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
                 "hiddenFromPublishing": false,
-                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+                "scopes": []
               }
             },
             "$type": "color",
@@ -228,12 +254,12 @@
       "front": {
         "DEFAULT": {
           "REST": {
-            "$description": "Elevation level 1. Lowest level of elevation for containers/surfaces that sit directly on top of the page. Example: a container that houses a data table.",
+            "$description": "Legacy color. Used for containers and surfaces sitting directly on top of the page. Superseded by surface colors for styling pages and containers.",
             "$extensions": {
               "com.figma": {
                 "codeSyntax": {},
                 "hiddenFromPublishing": false,
-                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+                "scopes": []
               }
             },
             "$type": "color",
@@ -1069,6 +1095,18 @@
             },
             "$type": "color",
             "$value": "{base.color.red.800}"
+          },
+          "hover": {
+            "$description": "Hover variant of icon-critical. Use for interactive icons and icon-like indicators communicating errors or danger. Keywords: status",
+            "$extensions": {
+              "com.figma": {
+                "codeSyntax": {},
+                "hiddenFromPublishing": false,
+                "scopes": ["FRAME_FILL", "SHAPE_FILL", "STROKE_COLOR"]
+              }
+            },
+            "$type": "color",
+            "$value": "{base.color.red.900}"
           }
         }
       },
@@ -1289,6 +1327,56 @@
           },
           "$type": "color",
           "$value": "{color.text.weak.REST}"
+        }
+      }
+    },
+    "surface": {
+      "10": {
+        "DEFAULT": {
+          "REST": {
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+            "$extensions": {
+              "com.figma": {
+                "codeSyntax": {},
+                "hiddenFromPublishing": true,
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            },
+            "$type": "color",
+            "$value": "{base.color.white.100}"
+          }
+        }
+      },
+      "20": {
+        "DEFAULT": {
+          "REST": {
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+            "$extensions": {
+              "com.figma": {
+                "codeSyntax": {},
+                "hiddenFromPublishing": true,
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            },
+            "$type": "color",
+            "$value": "{base.color.white.100}"
+          }
+        }
+      },
+      "30": {
+        "DEFAULT": {
+          "REST": {
+            "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+            "$extensions": {
+              "com.figma": {
+                "codeSyntax": {},
+                "hiddenFromPublishing": true,
+                "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+              }
+            },
+            "$type": "color",
+            "$value": "{base.color.grey.50}"
+          }
         }
       }
     },

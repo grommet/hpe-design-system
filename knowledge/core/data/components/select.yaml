@@ -68,6 +68,12 @@ usage:
     - Do not hardcode option strings — derive options from data.
     - Avoid deeply nested object options without explicit labelKey/valueKey.
     - Do not use Select as a navigation control — use Nav with Anchor instead.
+rules:
+  - id: select-explain-validation-errors
+    statement: Explain validation errors next to the field.
+    rationale:
+      Styling draws attention to an error, but text is needed to explain how
+      to resolve it.
 examples:
   - description: Basic Select
     code:
