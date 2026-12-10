@@ -9,11 +9,13 @@ export type GlobalHeaderProps = Omit<
 > & {
   identity: ReactNode;
   actions?: ReactNode;
+  navigation?: ReactNode;
 };
 
 export const GlobalHeader = ({
   actions,
   identity,
+  navigation,
   ...headerProps
 }: GlobalHeaderProps) => {
   return (
@@ -30,6 +32,7 @@ export const GlobalHeader = ({
     >
       {identity}
       {actions}
+      {navigation}
     </Header>
   );
 };
