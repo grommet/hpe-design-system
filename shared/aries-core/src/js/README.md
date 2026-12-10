@@ -19,9 +19,9 @@ Organize code by its intended reuse:
   `grommet`), patterns, and examples. Storybook titles and documentation may
   group content independently of its source directory.
 
-Storybook copies the docs site's public assets for examples. Its build removes
-the docs-specific Netlify `_headers` file from the Storybook output because
-that policy prevents Storybook from loading. The docs site's policy is unchanged.
+Storybook serves the docs site's public assets for examples, excluding the
+docs-specific Netlify `_headers` file because that policy prevents Storybook
+from loading. The docs site's policy is unchanged.
 
 ## Categorization
 
