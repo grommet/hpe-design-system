@@ -98,7 +98,7 @@ const Nav = ({ active, setActive, tokens: tokensObj, activePrefix }) => {
 const NavPane = ({ children, ...rest }) => {
   return (
     <Box
-      background="background-contrast"
+      background="background-surface-tone-1"
       pad={{ left: 'xsmall', right: 'xlarge', vertical: 'medium' }}
       round="xlarge"
       {...rest}
