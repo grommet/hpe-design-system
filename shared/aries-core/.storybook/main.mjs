@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import { join, dirname, resolve } from 'path';
+import { readdirSync } from 'node:fs';
 import { createRequire } from 'module';
 import { fileURLToPath } from 'url';
 
@@ -19,9 +20,13 @@ function getAbsolutePath(value) {
 /** @type { import('@storybook/react-webpack5').StorybookConfig } */
 const config = {
   stories: ['../src/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],
-  // Serve the docs site's public assets so examples imported from
-  // `apps/docs` can resolve root-relative paths like `/HPE_logo_*.svg`.
-  staticDirs: ['../../../apps/docs/public'],
+  // The docs site's Netlify headers are not suitable for Storybook.
+  staticDirs: readdirSync(resolve(__dirname, '../../../apps/docs/public'))
+    .filter(name => name !== '_headers')
+    .map(name => ({
+      from: `../../../apps/docs/public/${name}`,
+      to: `/${name}`,
+    })),
   addons: [
     getAbsolutePath('@storybook/addon-webpack5-compiler-swc'),
     getAbsolutePath('@storybook/addon-links'),
