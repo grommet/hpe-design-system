@@ -34,7 +34,6 @@ const meta = {
     width: widthArg,
   },
   globals: {
-    background: { value: 'background-back' },
   },
 };
 
