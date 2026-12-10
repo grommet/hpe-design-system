@@ -31,8 +31,7 @@ usage:
     - Use sortable and pin props on DataTable — column-header sorting replaces a separate DataSort control.
     - Add DataSummary between the Toolbar and DataTable to show live result counts and active filter chips.
     - Use the Status Indicator pattern for outcome or health columns so every status includes a semantic icon and visible label.
-    - Wrap the entire Data block in a Box with background='background-front', round='medium', overflow='hidden', and pad='medium' to create a card container.
-    - Place Pagination inside a top-bordered Box at the bottom of the card. Include summary and stepOptions for user control.
+    - Place Pagination inside a top-bordered Box below the table. Include summary and stepOptions for user control.
     - Use Pagination step={10} as the default page size.
     - Use Pagination for datasets with more than 25-50 items.
   whenToAvoid:
@@ -51,23 +50,8 @@ examples:
 templateCodeFile: knowledge/core/data/examples/data-table-with-filtering/template.tsx
 
 graph:
-  rootId: card-container
+  rootId: data-wrapper
   nodes:
-    - id: card-container
-      componentId: box
-      role: card container
-      props:
-        background: background-front
-        round: medium
-        overflow: hidden
-        pad: medium
-      children: [data-wrapper]
-      binding: static
-      notes: >
-        Wraps the entire Data block in a card surface. background-front contrasts
-        with the page's background-back. overflow=hidden clips the DataTable's
-        sticky header cleanly to the card boundary.
-
     - id: data-wrapper
       componentId: data
       role: data state manager

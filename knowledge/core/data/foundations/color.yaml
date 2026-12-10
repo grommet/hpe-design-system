@@ -10,7 +10,7 @@ description: >
 rules:
   - id: color-use-semantic-roles
     statement: >
-      Choose color by target and role, such as background-front,
+      Choose color by target and role, such as background-surface-tone-1,
       text-strong, border-weak, or icon-critical. Never use a hex value, an
       rgb value, a base palette color, or a target-less alias such as
       status-warning.
@@ -69,7 +69,7 @@ rules:
   - id: color-convey-status-with-icon-not-text
     statement: >
       Convey status with a status icon (icon-critical, icon-warning,
-      icon-ok, icon-unknown) and, when a surface is needed, a
+      icon-ok, icon-unknown) and, when a background is needed, a
       background-[role] paired with text-on[Role]. Never signal status by
       text color alone. Text that names or describes a status uses the
       text-[role] token for that status.
@@ -106,23 +106,44 @@ rules:
         label: HPE Design System color pairing
         url: https://design-system.hpe.design/foundation/color-pairing
 
-  - id: color-pick-one-background-approach
+  - id: color-use-surface-tokens-by-role
     statement: >
-      Use one background approach across an application. Basic uses
-      background everywhere with background-contrast for secondary content.
-      Layered uses background-back for the page and background-front for
-      primary content surfaces. Never place background-back inside a
-      background-front region.
+      Use the four surface tokens for the backgrounds of pages, containers,
+      and floating layers, chosen by role, not by color. The page is
+      `background-surface-base`. UI that opens over the page (modals, drawers,
+      menus, tooltips) is `background-surface-floating`. A container on the
+      page or on a floating layer takes `background-surface-tone-1`; a
+      container inside it takes `background-surface-tone-2`; deeper containers
+      keep alternating tones. A container that should match what is behind
+      it takes no background.
     rationale: >
-      Background color carries hierarchy in a system that minimizes borders.
-      Mixing approaches between pages, or nesting back inside front, breaks
-      the reading that front means "the focus" and back means "the page".
+      A surface token names the role an element plays. Its value differs
+      between light and dark mode and can be retuned, so a surface picked
+      for its color stops being right when the values move. A container
+      reads as distinct only when it differs from what is behind it, which
+      is why the two tones alternate. `background-surface-tone-2` can share a
+      value with the page or a floating layer, so it is used only on
+      `background-surface-tone-1`. A floating layer is a root surface like the
+      page, so the tones start again inside it. The earlier `background-back`,
+      `background-front`, and `background-floating` tokens are retained for
+      pre-existing work. To move existing work onto the surface tokens, follow
+      the design token versioning guidance: replace each earlier token by
+      role, then check that each container is still needed, because some
+      existed only to separate content from the page behind it.
     relatedTo:
       - kind: external
-        label: HPE Design System background color guidance
-        url: https://design-system.hpe.design/foundation/background-colors-guidance
+        label: HPE Design System understanding surfaces
+        url: https://design-system.hpe.design/foundation/surfaces
+      - kind: external
+        label: HPE Design System designing with surfaces
+        url: https://design-system.hpe.design/foundation/designing-with-surfaces
+      - kind: external
+        label: HPE Design System design token versioning
+        url: https://design-system.hpe.design/design-tokens/versioning#migrating-from-v2-to-v3
       - kind: glossary
         id: surface
+      - kind: rule
+        id: layout-contain-only-when-needed
 
   - id: color-decorative-is-not-functional
     statement: >

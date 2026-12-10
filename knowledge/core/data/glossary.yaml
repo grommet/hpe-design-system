@@ -48,9 +48,7 @@
     Use this term for the first level of grouping inside a page region, the
     level the page rhythm calls top-level sections: xlarge between content-sections,
     medium inside. A content-section may be a surface but usually is an unstyled Box set
-    apart by spacing and a heading. In the layered background approach,
-    background-front and background-contrast mark which sections carry
-    focus.
+    apart by spacing and a heading.
   confusedWith:
     - page-region
     - content-container
@@ -59,11 +57,13 @@
 - id: surface
   term: Surface
   definition: >
-    A visible container whose background sets it apart from what is behind
-    it: a Card, a Layer, or a Box with background-front, background-contrast,
-    or background-floating. HPE minimizes borders and Card has no elevation
-    at rest, so background and corner radius are what make a surface read as
-    one.
+    Surfaces are what a page is built from: the page itself, containers such
+    as cards and panels, and floating layers that appear above them. Each
+    surface holds content or sets it apart from its surroundings. The page
+    and a floating layer are root surfaces, which containers sit on. A
+    container is a surface when its background sets it apart from what is
+    behind it. HPE minimizes borders and Card has no elevation at rest, so
+    background and corner radius are what make a surface read as one.
   usage: >
     Use this term when the boundary is part of the meaning: the contents are
     one thing. A surface owns its padding, which must exceed the gap between

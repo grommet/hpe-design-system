@@ -1,5 +1,8 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
+import { Button } from 'grommet';
+import { AppIdentity } from '../../js/patterns/AppIdentity';
+import { GlobalHeader as ConfigurableGlobalHeader } from '../../js/patterns/navigation/GlobalHeader';
 import { NavigationMenuExample } from './NavigationMenuExample';
 import { NavigationMenuSubheadings } from './NavigationMenuSubheadings';
 // ts-expect-error is intentional: TypeScript can't resolve webpack's ?raw query syntax.
@@ -50,4 +53,13 @@ export const NavigationWithSubheadings = {
       },
     },
   },
+};
+
+export const GlobalHeader = {
+  render: () => (
+    <ConfigurableGlobalHeader
+      identity={<AppIdentity brand="hpe" title="Example service" />}
+      actions={<Button label="Help" />}
+    />
+  ),
 };

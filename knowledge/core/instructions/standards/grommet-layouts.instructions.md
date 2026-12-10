@@ -37,7 +37,7 @@ The output ends with a "### Foundation Rules" checklist. Build from the returned
 - **Use navigation components**: Utilize Grommet's `Nav`, `Menu`, and `Anchor` components to build intuitive and accessible navigation menus.
 - **Ensure light/dark mode support**: Leverage Grommet's theming capabilities to provide seamless light and dark mode experiences.
 - **Ensure responsiveness**: Use Grommet's responsive design features to create layouts that adapt to various screen sizes and devices. See [grommet-responsive.instructions.md](grommet-responsive.instructions.md) for more details.
-- **Page background tokens**: `Page` and `PageContent` should apply `background-back` and `background-front` respectively to ensure proper contrast and adherence to the HPE Design System's visual guidelines.
+- **Apply surfaces by role**: Follow `color-use-surface-tokens-by-role` and `layout-contain-only-when-needed` for page, container, and floating-layer backgrounds. Do not set `background` on `Main`, `Page`, or `PageContent`: the theme supplies the page background, and content sits directly on it.
 
 ## App Layout
 
@@ -52,13 +52,13 @@ An app's primary layout or shell should be created with Grommet's `Grid` and con
 
 Use Grommet's `Nav`, `Menu`, and `Anchor` components to create intuitive and accessible navigation menus.
 
-1. **Primary navigation**: Compose Grommet's `Nav`, `List`, `Button`, `Collapsible`, and `Layer` primitives to implement sidebar navigation. The nav sidebar container must use `background="background-front"` while the `Main` content area uses `background="background-back"`:
+1. **Primary navigation**: Compose Grommet's `Nav`, `List`, `Button`, `Collapsible`, and `Layer` primitives to implement sidebar navigation. The nav sidebar takes up space in the layout, so it is a container: give it `background="background-surface-tone-1"`. Do not set a background on `Main`:
 
    ```jsx
-   <Box gridArea="nav" as="aside" background="background-front">
+   <Box gridArea="nav" as="aside" background="background-surface-tone-1">
      <Nav>{/* navigation items */}</Nav>
    </Box>
-   <Main gridArea="main" background="background-back">
+   <Main gridArea="main">
      {/* Page content */}
    </Main>
    ```

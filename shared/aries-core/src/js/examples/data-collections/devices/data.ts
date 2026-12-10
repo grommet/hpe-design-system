@@ -40,7 +40,7 @@ const hash = (value: string) =>
     (acc, char) => (acc * 31 + char.charCodeAt(0)) % 2 ** 32,
     7,
   );
-const pick = <T,>(list: readonly T[], seed: number, shift = 0): T =>
+const pick = <T>(list: readonly T[], seed: number, shift = 0): T =>
   list[Math.floor(seed / 2 ** shift) % list.length];
 
 // Weighted so a handful of major sites carry most of the fleet.

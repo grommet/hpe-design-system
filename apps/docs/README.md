@@ -33,6 +33,41 @@ CI workflow behavior:
 - `docs-validate-and-test`: structure validation + unit tests
 - `docs-build` (pull requests only): full docs production build gate
 
+## Content Security Policy
+
+The site's Content Security Policy (CSP) controls which resources the browser
+can load. It is set in [`public/_headers`](./public/_headers). The build copies
+this file to the static export, and Netlify sends the policy as an HTTP header.
+
+The normal Next.js development server does not send this header. Test the policy
+in a Netlify deploy preview. Make sure Netlify publishes the static export
+folder. Netlify Dev can also use the policy, but it may block some development
+tools.
+
+The policy allows TrustArc to send cookie choices to `/consent/log` through
+`connect-src`. It also allows one reviewed HPE script in the cookie settings
+dialog. This script shows Global Privacy Control (GPC) and Do Not Track status
+messages. The `script-src` hash
+`sha256-Z8CCzWDiOY0nEIurn07njt3nsa99UrmXBbkZmCJcrgk=` allows only that exact
+script. If TrustArc changes it, review the new code before updating the hash.
+Do not add `unsafe-inline` to allow scripts.
+
+The HPE footer loader uses a temporary image element to check when its main
+stylesheet loads. Because of this, the policy allows that exact CSS URL in both
+`style-src` and `img-src`. It still blocks the Netlify preview toolbar frame and
+the Google Tag Manager `/a` tracking image.
+
+To test a policy change:
+
+1. Open the cookie settings and save your choices.
+2. In your browser's developer tools, check the Network panel. Make sure the
+   `/consent/log` request succeeds.
+3. Refresh the page and reopen the settings. Check that your choices are still
+   saved.
+4. Check the GPC and Do Not Track messages. Look for CSP errors in the Console.
+
+A success message in the dialog does not prove that the consent request worked.
+
 ## Contributing Content
 
 TODOs:
