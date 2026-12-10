@@ -78,3 +78,23 @@ content surface. The reusable cancellation dialog lives in
 `patterns/dialogs/CancellationLayer/` and is used by both the add-resource and
 docs wizard examples. The add-resource example is not exported from the library
 entry point.
+
+## Subscription details example
+
+The subscription details example and its use-case-specific content live in
+`examples/data-collections/subscription-details/`: the page, summary cards,
+subscribed devices collection, assistant conversation, and sample data. Its
+story lives in `../stories/subscriptionDetails.stories.tsx`. The example is
+not exported from the library entry point.
+
+The example imports the `patterns/navigation/GlobalHeader` building blocks
+and the `AppContainer` and `MetricValue` patterns directly, and uses the
+sample user in `examples/shared/`. Its `GlobalHeader/SubscriptionHeader.tsx`
+supplies the header pattern with its identity, user data, navigation, and
+actions, and places the AI assistant toggle beside the header navigation so
+the toggle stays available on small screens.
+
+The example also includes copies of the docs ContentPane and server mock
+data; their originals remain in the docs for other consumers. `CopilotPanel`
+stays in the example's `assistant/` directory; its README evaluates it
+against the pattern criteria.
