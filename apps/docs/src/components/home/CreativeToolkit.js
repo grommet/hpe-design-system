@@ -63,10 +63,7 @@ export const CreativeToolkit = ({ ...rest }) => {
   const sectionHeadingLevel = 2;
 
   return (
-    <PageContent
-      background={{ fill: 'horizontal', color: 'background-back' }}
-      pad="3xlarge"
-    >
+    <PageContent pad="3xlarge">
       <Box fill gap="large" {...rest}>
         <Box justify="center" align="center" gap="xlarge">
           <Heading

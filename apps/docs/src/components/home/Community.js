@@ -58,7 +58,7 @@ const Feedback = () => (
 export const Community = ({ ...rest }) => {
   const size = useContext(ResponsiveContext);
   return (
-    <PageContent background={{ fill: 'horizontal', color: 'background-back' }}>
+    <PageContent>
       <Box
         fill="horizontal"
         pad={{
