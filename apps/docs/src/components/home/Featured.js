@@ -37,7 +37,7 @@ const FeaturedLayout = ({ ...rest }) => {
               align="center"
               justify="center"
               pad="xlarge"
-              background="background-front"
+              background="background-surface-tone-1"
             >
               {/* Icon with background color */}
               <Box

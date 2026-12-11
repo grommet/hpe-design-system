@@ -26,7 +26,6 @@ export const Quote = () => {
       justify="center"
       pad="3xlarge"
       overflow="hidden"
-      background={{ fill: 'horizontal', color: 'background-front' }}
     >
       <Box
         align="center"
