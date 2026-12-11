@@ -28,12 +28,16 @@ function fixture(current = '3.0.0-alpha.1') {
     'dist-tags': { latest: '2.5.0', alpha: current },
   };
   const commands = [];
+  const waits = [];
   const options = {
     metadata,
     bytes,
     getPackage: async () => structuredClone(state),
     getTarball: async () => bytes,
     smoke: async () => {},
+    sleep: async milliseconds => {
+      waits.push(milliseconds);
+    },
     isAncestor: async (ancestor, descendant) =>
       [previousCommit, candidateCommit, laterCommit].indexOf(ancestor) <
       [previousCommit, candidateCommit, laterCommit].indexOf(descendant),
@@ -55,7 +59,7 @@ function fixture(current = '3.0.0-alpha.1') {
       }
     },
   };
-  return { options, state, commands };
+  return { options, state, commands, waits };
 }
 
 describe('alpha publication', () => {
@@ -84,6 +88,93 @@ describe('alpha publication', () => {
       false,
     );
     assert.equal(state['dist-tags']['ci-42'], undefined);
+  });
+
+  it('waits beyond 40 seconds for complete publication metadata and the temporary tag', async () => {
+    const { options, commands, waits } = fixture();
+    const getPackage = options.getPackage;
+    let reads = 0;
+    options.getPackage = async () => {
+      const state = await getPackage();
+      if (commands.at(-1)?.[0] === 'publish') {
+        reads += 1;
+        if (reads <= 5) delete state.versions[options.metadata.version];
+        else if (reads === 6)
+          delete state.versions[options.metadata.version].dist.tarball;
+        else if (reads === 7) delete state['dist-tags']['ci-42'];
+      }
+      return state;
+    };
+    const result = await publishAlpha(options);
+    assert.equal(result.alpha, options.metadata.version);
+    assert.deepEqual(waits, Array(7).fill(10000));
+    assert.equal(commands.filter(args => args[0] === 'publish').length, 1);
+    assert.equal(commands.at(-1)[1], 'rm');
+  });
+
+  it('waits for alpha promotion and temporary tag removal to propagate', async () => {
+    const { options, commands, waits, state } = fixture();
+    state['dist-tags']['ci-older-run'] = '3.0.0-alpha.1';
+    const getPackage = options.getPackage;
+    let promotionReads = 0;
+    let cleanupReads = 0;
+    options.getPackage = async () => {
+      const snapshot = await getPackage();
+      if (commands.at(-1)?.[1] === 'add' && promotionReads++ < 3)
+        snapshot['dist-tags'].alpha = '3.0.0-alpha.1';
+      if (commands.at(-1)?.[1] === 'rm' && cleanupReads++ < 2)
+        snapshot['dist-tags']['ci-42'] = options.metadata.version;
+      return snapshot;
+    };
+    const result = await publishAlpha(options);
+    assert.equal(result.alpha, options.metadata.version);
+    assert.deepEqual(waits, Array(5).fill(10000));
+    assert.equal(state['dist-tags']['ci-42'], undefined);
+    assert.equal(state['dist-tags']['ci-older-run'], '3.0.0-alpha.1');
+  });
+
+  it('fails explicitly after five minutes of polling each registry mutation', async () => {
+    for (const phase of ['publish', 'add', 'rm']) {
+      const { options, commands, waits } = fixture();
+      const getPackage = options.getPackage;
+      options.getPackage = async () => {
+        const state = await getPackage();
+        const command = commands.at(-1);
+        if (phase === 'publish' && command?.[0] === 'publish')
+          delete state.versions[options.metadata.version];
+        if (phase === 'add' && command?.[1] === 'add')
+          state['dist-tags'].alpha = '3.0.0-alpha.1';
+        if (phase === 'rm' && command?.[1] === 'rm')
+          state['dist-tags']['ci-42'] = options.metadata.version;
+        return state;
+      };
+      await assert.rejects(
+        publishAlpha(options),
+        phase === 'publish'
+          ? /not visible/
+          : phase === 'add'
+            ? /alpha tag does not point/
+            : /Temporary tag ci-42 is still visible/,
+      );
+      assert.deepEqual(waits, Array(30).fill(10000));
+      assert.equal(
+        phase === 'publish' ? commands.at(-1)[0] : commands.at(-1)[1],
+        phase,
+      );
+    }
+  });
+
+  it('fails closed if the temporary tag changes during cleanup verification', async () => {
+    const { options, commands, waits } = fixture();
+    const getPackage = options.getPackage;
+    options.getPackage = async () => {
+      const state = await getPackage();
+      if (commands.at(-1)?.[1] === 'rm')
+        state['dist-tags']['ci-42'] = '3.0.0-alpha.99';
+      return state;
+    };
+    await assert.rejects(publishAlpha(options), /ci-42 changed unexpectedly/);
+    assert.deepEqual(waits, []);
   });
 
   it('reuses an already published identical artifact after a partial failure', async () => {
