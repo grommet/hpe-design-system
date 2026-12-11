@@ -3,6 +3,7 @@
 import { hpe as hpeV5 } from 'grommet-theme-hpe-v5';
 import { hpe as hpeV6 } from 'grommet-theme-hpe-v6';
 import { hpe as hpeV8 } from 'grommet-theme-hpe-v8';
+import { hpe as hpeV9 } from 'grommet-theme-hpe-v9';
 import { deepMerge } from 'grommet/utils';
 import { tokenColors } from './tokenColors';
 
@@ -101,4 +102,5 @@ export const themes = {
   v0: deepMerge(v5, modernLayout),
   v1: deepMerge(hpeV6, modernLayout),
   v2: hpeV8,
+  v3: hpeV9,
 };

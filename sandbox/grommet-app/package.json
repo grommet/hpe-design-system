@@ -18,6 +18,7 @@
     "grommet-theme-hpe-v5": "npm:grommet-theme-hpe@5.8.0",
     "grommet-theme-hpe-v6": "npm:grommet-theme-hpe@^6.5.1",
     "grommet-theme-hpe-v8": "npm:grommet-theme-hpe@^8.2.0",
+    "grommet-theme-hpe-v9": "npm:grommet-theme-hpe@9.0.0-alpha.1",
     "gsap": "^3.15.0",
     "hpe-design-tokens": "workspace:*",
     "prop-types": "catalog:",

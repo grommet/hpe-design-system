@@ -7,6 +7,7 @@ The theme switcher offers:
 - `v0`: HPE theme v5 with compatibility colors.
 - `v1`: HPE theme v6.
 - `v2`: HPE theme v8.
+- `v3`: HPE theme v9 alpha, using its bundled v3 alpha tokens.
 - `qa`: a theme generated from the current design tokens.
 
 The `v0` and `v1` previews use the v8 container, spacing, border width, and

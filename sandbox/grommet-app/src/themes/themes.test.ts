@@ -9,6 +9,7 @@ import { Box, Grommet } from 'grommet';
 import { hpe as hpeV5 } from 'grommet-theme-hpe-v5';
 import { hpe as hpeV6 } from 'grommet-theme-hpe-v6';
 import { hpe as hpeV8 } from 'grommet-theme-hpe-v8';
+import { hpe as hpeV9 } from 'grommet-theme-hpe-v9';
 
 const originalScales = [hpeV5, hpeV6, hpeV8].map(theme =>
   JSON.stringify({
@@ -128,5 +129,24 @@ test('Grommet emits modern sizing and responsive styles for legacy previews', ()
     } finally {
       sheet.seal();
     }
+  }
+});
+
+test('v3 renders using the v9 theme and its v3 surface colors', () => {
+  assert.equal(themes.v3, hpeV9);
+  const sheet = new ServerStyleSheet();
+  try {
+    renderToString(
+      sheet.collectStyles(
+        React.createElement(
+          Grommet,
+          { theme: themes.v3, themeMode: 'light' },
+          React.createElement(Box, { background: 'background-surface-tone-1' }),
+        ),
+      ),
+    );
+    assert.match(sheet.getStyleTags(), /background-color:#f7f7f7/i);
+  } finally {
+    sheet.seal();
   }
 });

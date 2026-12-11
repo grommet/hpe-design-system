@@ -140,7 +140,7 @@ export const GlobalHeader = ({
                   </FormField>
                   <FormField
                     label="Theme version"
-                    help="v0 and v1 use legacy themes with modern layout scales; v2 uses the v8 theme. QA uses the current token-generated theme."
+                    help="v0 and v1 use legacy themes with modern layout scales; v2 uses the v8 theme, and v3 uses the v9 alpha theme. QA uses the current token-generated theme."
                     htmlFor="theme-select__input"
                     name="theme-select"
                   >
