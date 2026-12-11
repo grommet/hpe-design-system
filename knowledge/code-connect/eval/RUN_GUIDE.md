@@ -35,6 +35,16 @@ VS Code keeps these tool choices across windows, profiles, and chats. They are n
 
 Use your client's controls to meet the same requirements. The steps for the GitHub Copilot app have not yet been verified for this guide. Add them here once they have been checked.
 
+## Choose a shell
+
+The commands in the main steps use Bash. Bash is available on macOS and Linux.
+Windows users can also use Git Bash or WSL, but these steps have not yet been
+verified in either one.
+
+If you use PowerShell, follow the same steps but use the
+[PowerShell commands](#powershell-commands) in place of the Bash commands. The
+PowerShell steps have not yet been verified on Windows.
+
 ## Prepare each run
 
 Check that your client meets the requirements above. Sign in to Figma before starting. Use the repository's pinned pnpm version and check that dependencies are available. If a new worktree is missing dependencies, run `pnpm install --frozen-lockfile` at its root.
@@ -56,8 +66,6 @@ Check that your client meets the requirements above. Sign in to Figma before sta
 6. Save the first generated `Example.jsx` without changes. After generation, the person running the test—not the generation agent—adds the temporary harness. If the client returns source without writing the file, save it exactly as returned at the locked output path.
 
 All commands below run from the condition worktree root unless stated otherwise.
-The examples use Bash. If you use Windows PowerShell, see
-[Windows PowerShell](#windows-powershell) for the same commands.
 
 ## Provide condition-specific context
 
@@ -269,7 +277,7 @@ pnpm --filter @hpe-design/code-connect eval:summary -- \
 
 Check that each condition has `runCount: 1` and `buildPasses: 1`. Review context and the displayed result separately. The summary does not check either one or remove failed builds automatically. Commit the guide, three records, summary, and evidence together. Do not commit the disposable harness files.
 
-## Windows PowerShell
+## PowerShell commands
 
 Follow the same setup and evidence steps described above. Use these commands
 in place of the Bash commands.
