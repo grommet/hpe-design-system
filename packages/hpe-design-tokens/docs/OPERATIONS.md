@@ -91,6 +91,11 @@ The publishing job first uses a temporary `ci-<run-id>` tag, verifies that the
 registry tarball matches the candidate, and tests a clean consumer install before
 moving `alpha`. The version is publicly accessible as soon as it is published,
 even if later verification fails. npm versions cannot be overwritten or reused.
+Registry reads bypass cached metadata. Publication visibility (including the
+tarball URL and temporary tag), `alpha` promotion, and temporary-tag removal are
+each polled every 10 seconds for up to five minutes of waiting, with a 30-second
+timeout per HTTP request. Pending checks are logged; exhausted checks fail the job
+rather than reporting success before the registry reflects the change.
 An older successful run cannot move `alpha` backward; runs serialize tag updates
 and compare recorded source-commit ancestry, not workflow completion order.
 GitHub queues at most 100 pending jobs in this concurrency group, so inspect
@@ -102,7 +107,10 @@ Rerun the failed job to reuse its original artifact. An existing version is reus
 only when its registry tarball matches that artifact; a mismatch fails and requires
 maintainer investigation, not a forced tag update. If failure occurred after
 publishing, the temporary tag may remain until a successful retry. If preflight
-fails, the previous `alpha` remains available. When v3 alpha distribution ends,
+fails, the previous `alpha` remains available. Cleanup only removes the current
+run's temporary tag; it does not prune tags left by other failed runs. Recover
+those runs individually or have an npm maintainer remove their temporary tags
+after reviewing the associated evidence. When v3 alpha distribution ends,
 disable the repository variable and have an npm maintainer remove the `alpha` tag
 and any remaining temporary tags after checking their associated workflow runs.
 
