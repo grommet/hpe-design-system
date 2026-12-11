@@ -88,10 +88,11 @@ const collectStringLiterals = (node, checker) => {
   return values;
 };
 
-export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
-  const normalizedFileName = fileName.replace(/\\/g, '/');
+export const scoreSource = (source, fixture) => {
+  // The compiler analyzes one in-memory source, not a filesystem path.
+  const fileName = 'Example.jsx';
   const sourceFile = ts.createSourceFile(
-    normalizedFileName,
+    fileName,
     source,
     ts.ScriptTarget.Latest,
     true,
@@ -108,9 +109,8 @@ export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
 
   const compilerOptions = { allowJs: true, noLib: true, noResolve: true };
   const host = ts.createCompilerHost(compilerOptions);
-  host.getSourceFile = name =>
-    name === normalizedFileName ? sourceFile : undefined;
-  const program = ts.createProgram([normalizedFileName], compilerOptions, host);
+  host.getSourceFile = name => (name === fileName ? sourceFile : undefined);
+  const program = ts.createProgram([fileName], compilerOptions, host);
   const checker = program.getTypeChecker();
   const expectedNames = new Set(Object.keys(fixture.expectedMappedInstances));
   const componentBindings = new Map();
@@ -498,7 +498,7 @@ const scoreRun = async options => {
   const source = await readFile(sourcePath, 'utf8');
   const prompt = await resolvePrompt(options);
   const mappingCommit = resolveMappingCommit(options['mapping-commit']);
-  const metrics = scoreSource(source, fixture, sourcePath);
+  const metrics = scoreSource(source, fixture);
   const cwd = path.resolve(options.cwd ?? process.cwd());
   const build = runBuild(options.build, cwd);
   const runId =

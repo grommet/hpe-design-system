@@ -119,30 +119,12 @@ test('finds literal local constants used in checked props with correct scope', (
     const Shadowed = (color) => <Box background={color} />;
     const Token = () => { const color = 'background'; return <Box background={color} />; };
   `;
-  const { hygiene } = scoreSource(
-    source,
-    buttonSmokeFixture,
-    path.join(evalDirectory, 'Example.jsx'),
-  );
+  const { hygiene } = scoreSource(source, buttonSmokeFixture);
   assert.deepEqual(hygiene.counts, { 'hard-coded-color': 1, 'pixel-value': 1 });
   assert.deepEqual(
     hygiene.findings.map(finding => finding.line),
     [5, 5],
   );
-});
-
-test('finds local constants when the source path uses Windows separators', () => {
-  const source = `
-    const color = '#fff';
-    const size = '2px';
-    export default () => <Box background={color} border={{ size }} />;
-  `;
-  const { hygiene } = scoreSource(
-    source,
-    buttonSmokeFixture,
-    path.win32.join('C:\\evaluation', 'Example.jsx'),
-  );
-  assert.deepEqual(hygiene.counts, { 'hard-coded-color': 1, 'pixel-value': 1 });
 });
 
 test('flags mapped components rendered inside iteration callbacks', () => {
@@ -400,6 +382,58 @@ test('fails the score command for an unresolved dynamic import', async () => {
     assert.deepEqual(JSON.parse(result.stdout).metrics.imports.unresolved, [
       { line: 1 },
     ]);
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
+});
+
+test('scores local constants without changing the source path', async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'code-connect-path-'));
+  const sourcePath = path.join(
+    directory,
+    process.platform === 'win32' ? 'Example.jsx' : 'Example\\literal.jsx',
+  );
+  const source = `
+    const color = '#fff';
+    const size = '2px';
+    export default () => <Box background={color} border={{ size }} />;
+  `;
+  try {
+    await writeFile(sourcePath, source);
+    const result = spawnSync(
+      process.execPath,
+      [
+        path.join(evalDirectory, 'eval.mjs'),
+        'score',
+        '--source',
+        sourcePath,
+        '--fixture',
+        path.join(evalDirectory, 'fixtures/button-smoke/fixture.json'),
+        '--condition',
+        'screenshot',
+        '--build',
+        'node -e "process.exit(0)"',
+        '--model',
+        'test-model',
+        '--prompt',
+        'test prompt',
+        '--run-number',
+        '1',
+        '--results-dir',
+        directory,
+      ],
+      { encoding: 'utf8' },
+    );
+    assert.equal(result.status, 0, result.stderr);
+    const record = JSON.parse(result.stdout);
+    assert.deepEqual(record.metrics.hygiene.counts, {
+      'hard-coded-color': 1,
+      'pixel-value': 1,
+    });
+    assert.equal(
+      record.metadata.outputPath,
+      path.relative(path.resolve(evalDirectory, '../../..'), sourcePath),
+    );
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
