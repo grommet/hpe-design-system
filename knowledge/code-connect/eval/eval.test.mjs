@@ -131,6 +131,20 @@ test('finds literal local constants used in checked props with correct scope', (
   );
 });
 
+test('finds local constants when the source path uses Windows separators', () => {
+  const source = `
+    const color = '#fff';
+    const size = '2px';
+    export default () => <Box background={color} border={{ size }} />;
+  `;
+  const { hygiene } = scoreSource(
+    source,
+    buttonSmokeFixture,
+    path.win32.join('C:\\evaluation', 'Example.jsx'),
+  );
+  assert.deepEqual(hygiene.counts, { 'hard-coded-color': 1, 'pixel-value': 1 });
+});
+
 test('flags mapped components rendered inside iteration callbacks', () => {
   const source = `import { Button } from 'grommet';
     export default () => (
@@ -455,7 +469,14 @@ test('records CLI run provenance', async () => {
     );
     assert.equal(
       record.metadata.fixtureFile,
-      'knowledge/code-connect/eval/fixtures/app-dashboard/fixture.json',
+      path.join(
+        'knowledge',
+        'code-connect',
+        'eval',
+        'fixtures',
+        'app-dashboard',
+        'fixture.json',
+      ),
     );
   } finally {
     await rm(directory, { recursive: true, force: true });

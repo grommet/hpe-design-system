@@ -56,6 +56,8 @@ Check that your client meets the requirements above. Sign in to Figma before sta
 6. Save the first generated `Example.jsx` without changes. After generation, the person running the test—not the generation agent—adds the temporary harness. If the client returns source without writing the file, save it exactly as returned at the locked output path.
 
 All commands below run from the condition worktree root unless stated otherwise.
+The examples use Bash. If you use Windows PowerShell, see
+[Windows PowerShell](#windows-powershell) for the same commands.
 
 ## Provide condition-specific context
 
@@ -266,6 +268,58 @@ pnpm --filter @hpe-design/code-connect eval:summary -- \
 ```
 
 Check that each condition has `runCount: 1` and `buildPasses: 1`. Review context and the displayed result separately. The summary does not check either one or remove failed builds automatically. Commit the guide, three records, summary, and evidence together. Do not commit the disposable harness files.
+
+## Windows PowerShell
+
+Follow the same setup and evidence steps described above. Use these commands
+in place of the Bash commands.
+
+From the repository root, replace `<commit-sha>` with the chosen commit. Then
+create the worktrees:
+
+```powershell
+$Snapshot = '<commit-sha>'
+git worktree add --detach ../hpe-eval-screenshot $Snapshot
+git worktree add --detach ../hpe-eval-mcp-no-cc $Snapshot
+git worktree add --detach ../hpe-eval-mcp-cc $Snapshot
+```
+
+After the agent generates the source and you set up the temporary harness,
+open the worktree for the condition. Choose the condition and a run number you
+have not used. Save the source without changes:
+
+```powershell
+$Condition = 'screenshot'
+$RunNumber = 1
+$Evidence = "knowledge/code-connect/eval/results/button-smoke/evidence/$Condition/run-$RunNumber"
+New-Item -ItemType Directory -Path $Evidence -ErrorAction Stop
+Copy-Item sandbox/grommet-app/src/eval/Example.jsx "$Evidence/Example.jsx"
+```
+
+Save the context export in the same folder. Run the build and save its log.
+If the build passes, start the preview:
+
+```powershell
+pnpm --filter grommet-app exec vite build --config eval.config.js *> "$Evidence/build.log"
+Get-Content "$Evidence/build.log"
+if ($LASTEXITCODE -ne 0) { throw 'Evaluation build failed' }
+
+pnpm --filter grommet-app exec vite preview --config eval.config.js --host 127.0.0.1 --port 4173 --strictPort
+```
+
+Save a screenshot and render notes as described above. Then stop the preview.
+Copy the locked prompt to `knowledge/code-connect/eval/.scratch/prompt.txt` and
+score the saved source from the worktree root:
+
+```powershell
+pnpm --filter '@hpe-design/code-connect' eval:score -- --fixture eval/fixtures/button-smoke/fixture.json --source "eval/results/button-smoke/evidence/$Condition/run-$RunNumber/Example.jsx" --condition $Condition --build 'pnpm --filter grommet-app exec vite build --config eval.config.js' --cwd (Get-Location).Path --model claude-sonnet-5.5 --run-number $RunNumber --prompt-file eval/.scratch/prompt.txt --results-dir "eval/.scratch/button-smoke-$Condition-run-$RunNumber"
+```
+
+Collect the valid records in the results workspace. Then create the summary:
+
+```powershell
+pnpm --filter '@hpe-design/code-connect' eval:summary -- --fixture eval/fixtures/button-smoke/fixture.json
+```
 
 ## Completion checklist
 
