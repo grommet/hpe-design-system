@@ -9,7 +9,7 @@ props:
   - name: background
     type: string
     required: false
-    description: "Background color token. Leave unset for the theme's default 
+    description: "Background color token. Leave unset for the theme's default
       'background-surface-tone-1'; set 'background-surface-tone-2' if the card
       is on a 'background-surface-tone-1' container."
     defaultValue: "'background-surface-tone-1'"

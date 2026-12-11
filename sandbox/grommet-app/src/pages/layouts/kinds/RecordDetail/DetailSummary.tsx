@@ -9,7 +9,7 @@ const groupDetails = {
   status: {
     value: 'Okay',
     render: () => (
-      <Box direction="row" gap="xsmall" align="center">
+      <Box direction="row" gap="3xsmall" align="center">
         <StatusGood color="status-ok" />
         <Text>Okay</Text>
       </Box>
@@ -23,7 +23,7 @@ const groupDetails = {
 };
 
 const nameProps = {
-  width: ['xsmall', 'max-content'],
+  width: ['3xsmall', 'max-content'],
 };
 
 export const DetailSummary: React.FC = () => {
