@@ -7,5 +7,14 @@ import { useInert } from '@shared/hooks';
 export const PaginationPreview = () => {
   const ref = useInert();
 
-  return <Pagination ref={ref} numberItems={30} step={10} page={2} />;
+  return (
+    <Pagination
+      ref={ref}
+      numberItems={30}
+      step={10}
+      page={2}
+      border="top"
+      pad={{ top: '3xsmall' }}
+    />
+  );
 };

@@ -12,6 +12,7 @@ export const PageHeaderPreview = () => {
       <PageHeader
         title="Page title"
         subtitle="Page subtitle"
+        level={2}
         size="small"
         pad="none"
       />

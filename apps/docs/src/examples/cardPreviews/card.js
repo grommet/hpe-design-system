@@ -10,7 +10,7 @@ export const CardPreview = () => {
   return (
     <Card ref={ref} width="small">
       <CardHeader>
-        <Heading level={3} margin="none">
+        <Heading level={3} size="small" margin="none">
           Card title
         </Heading>
       </CardHeader>

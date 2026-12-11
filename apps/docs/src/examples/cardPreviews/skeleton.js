@@ -3,12 +3,15 @@
 import React from 'react';
 import { Box, Skeleton } from 'grommet';
 
-/* eslint-disable max-len */
 export const SkeletonPreview = () => (
-  <Box gap="xsmall">
-    <Skeleton width="auto" height="5xsmall" round="xsmall" background="background-front" />
-    <Skeleton width="small" height="5xsmall" round="xsmall" background="background-front" />
-    <Skeleton width="xsmall" height="5xsmall" round="xsmall" background="background-front" />
+  <Box fill="horizontal" gap="xsmall">
+    {['full', '75%', '50%'].map((width) => (
+      <Skeleton
+        key={width}
+        width={width}
+        round="xsmall"
+        background="background-surface-tone-1"
+      />
+    ))}
   </Box>
 );
-/* eslint-enable max-len */
