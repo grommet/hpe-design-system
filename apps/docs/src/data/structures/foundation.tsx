@@ -425,6 +425,62 @@ export const foundation = [
     ],
   },
   {
+    name: 'Designing with surfaces',
+    category: 'Color',
+    cardOrder: 5,
+    description: `Decide whether content needs a container, and which
+    surface each part of a page takes.`,
+    preview: {
+      image: {
+        src: {
+          light:
+            '/foundationImages/foundation-preview-designing-with-surfaces.svg',
+          dark:
+            '/foundationImages/foundation-preview-designing-with-surfaces-' +
+            'invert.svg',
+        },
+        alt: 'Designing with surfaces preview',
+      },
+    },
+    seoDescription: `Practical guidance for applying surface design tokens:
+    choosing between the page, containers, and floating layers, deciding
+    whether content needs a container, and alternating surface tones.`,
+    sections: [
+      'Applying surfaces',
+      'Deciding whether to contain',
+      'When a container helps',
+      'When nesting deeply',
+      'Common cases',
+      'Tables',
+      'Forms',
+      'Cards and card sets',
+      'Grouping a set',
+      'Reusable components',
+      'Tabs and containment scope',
+      'Applying surfaces by role',
+      'Fixed',
+      'Compositional',
+      'Page examples using surfaces',
+      'Data collection and cards',
+      'Simple form',
+      'Multi-section form',
+      'Data collection with assistant',
+      'Dashboard',
+    ],
+    relatedContent: ['Background colors guidance', 'Color', 'Color pairing'],
+    tags: [
+      'surfaces',
+      'surface tones',
+      'surface tokens',
+      'containers',
+      'containment',
+      'nesting',
+      'cards',
+      'floating layers',
+      'background',
+    ],
+  },
+  {
     name: 'Voice and tone',
     category: 'HPE Brand',
     cardOrder: 5,
