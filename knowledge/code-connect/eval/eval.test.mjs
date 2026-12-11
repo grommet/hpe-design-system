@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, readFile, realpath, rm, writeFile } from 'node:fs/promises';
 import { spawnSync } from 'node:child_process';
 import os from 'node:os';
 import path from 'node:path';
@@ -170,9 +170,10 @@ test('records relative build paths without changing the execution directory', ()
     cwd,
   );
   assert.equal(build.status, 'pass');
-  assert.equal(build.cwd, path.join('sandbox', 'grommet-app'));
-  assert.equal(build.stdout.trim(), `.${path.sep}${build.cwd}`);
-  assert.equal(build.stderr.trim(), `.${path.sep}${build.cwd}`);
+  assert.equal(build.cwd, 'sandbox/grommet-app');
+  const expectedLogPath = `.${path.sep}${path.join('sandbox', 'grommet-app')}`;
+  assert.equal(build.stdout.trim(), expectedLogPath);
+  assert.equal(build.stderr.trim(), expectedLogPath);
 });
 
 test('writes records without overwriting and summarizes per fixture', async () => {
@@ -387,12 +388,13 @@ test('fails the score command for an unresolved dynamic import', async () => {
   }
 });
 
-test('scores local constants without changing the source path', async () => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'code-connect-path-'));
+test('scores and builds from paths with spaces without changing the source path', async () => {
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'code connect path '));
   const sourcePath = path.join(
     directory,
     process.platform === 'win32' ? 'Example.jsx' : 'Example\\literal.jsx',
   );
+  const buildScript = path.join(directory, 'build script.cjs');
   const source = `
     const color = '#fff';
     const size = '2px';
@@ -400,6 +402,7 @@ test('scores local constants without changing the source path', async () => {
   `;
   try {
     await writeFile(sourcePath, source);
+    await writeFile(buildScript, 'process.stdout.write(process.cwd());');
     const result = spawnSync(
       process.execPath,
       [
@@ -412,7 +415,9 @@ test('scores local constants without changing the source path', async () => {
         '--condition',
         'screenshot',
         '--build',
-        'node -e "process.exit(0)"',
+        `node "${buildScript}"`,
+        '--cwd',
+        directory,
         '--model',
         'test-model',
         '--prompt',
@@ -426,22 +431,28 @@ test('scores local constants without changing the source path', async () => {
     );
     assert.equal(result.status, 0, result.stderr);
     const record = JSON.parse(result.stdout);
+    assert.equal(record.build.status, 'pass');
+    assert.equal(record.build.stdout, await realpath(directory));
     assert.deepEqual(record.metrics.hygiene.counts, {
       'hard-coded-color': 1,
       'pixel-value': 1,
     });
-    assert.equal(
-      record.metadata.outputPath,
-      path.relative(path.resolve(evalDirectory, '../../..'), sourcePath),
-    );
+    const expectedPath = path
+      .relative(path.resolve(evalDirectory, '../../..'), sourcePath)
+      .split(path.sep)
+      .join('/');
+    assert.equal(record.metadata.outputPath, expectedPath);
+    assert.equal(record.metadata.source, expectedPath);
+    if (process.platform !== 'win32')
+      assert.ok(record.metadata.outputPath.endsWith('Example\\literal.jsx'));
   } finally {
     await rm(directory, { recursive: true, force: true });
   }
 });
 
 test('records CLI run provenance', async () => {
-  const directory = await mkdtemp(path.join(os.tmpdir(), 'code-connect-cli-'));
-  const promptPath = path.join(directory, 'prompt.txt');
+  const directory = await mkdtemp(path.join(os.tmpdir(), 'code connect cli '));
+  const promptPath = path.join(directory, 'prompt file.txt');
   const prompt = 'Use the supplied Figma design as the implementation target.';
   const repoRoot = path.resolve(evalDirectory, '../../..');
   const sourcePath = path.join(evalDirectory, 'fixtures/passing-page.jsx');
@@ -495,22 +506,16 @@ test('records CLI run provenance', async () => {
     assert.equal(record.metadata.mappingCommit, 'test-mapping-commit');
     assert.equal(
       record.metadata.outputPath,
-      path.relative(repoRoot, sourcePath),
+      'knowledge/code-connect/eval/fixtures/passing-page.jsx',
     );
+    assert.equal(record.metadata.source, record.metadata.outputPath);
     assert.equal(
       record.metadata.promptFile,
-      path.relative(repoRoot, promptPath),
+      path.relative(repoRoot, promptPath).split(path.sep).join('/'),
     );
     assert.equal(
       record.metadata.fixtureFile,
-      path.join(
-        'knowledge',
-        'code-connect',
-        'eval',
-        'fixtures',
-        'app-dashboard',
-        'fixture.json',
-      ),
+      'knowledge/code-connect/eval/fixtures/app-dashboard/fixture.json',
     );
   } finally {
     await rm(directory, { recursive: true, force: true });
