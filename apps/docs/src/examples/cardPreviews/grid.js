@@ -4,18 +4,16 @@ import React from 'react';
 import { Grid, Box } from 'grommet';
 
 export const GridPreview = () => (
-    <Grid
-      fill
-      border={{ color: 'background-back', size: 'xlarge' }}
-      columns={{
-        count: 4,
-        size: 'auto',
-      }}
-      gap="small"
-    >
-      <Box fill background="background-front" />
-      <Box background="background-front" />
-      <Box background="background-front" />
-      <Box background="background-front" />
-    </Grid>
-  );
+  <Grid
+    aria-hidden="true"
+    fill
+    columns={{ count: 4, size: 'flex' }}
+    rows={['flex', 'flex']}
+    gap="small"
+    pad="small"
+  >
+    {[1, 2, 3, 4, 5, 6, 7, 8].map((cell) => (
+      <Box key={cell} background="background-surface-tone-1" />
+    ))}
+  </Grid>
+);

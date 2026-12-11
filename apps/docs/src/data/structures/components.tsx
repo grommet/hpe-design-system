@@ -3,10 +3,12 @@
 /* eslint-disable max-len */
 import { FileInput, Spinner } from 'grommet';
 import {
+  AccordionPreview,
   AnchorPreview,
   AvatarPreview,
   BoxPreview,
   ButtonPreview,
+  CardPreview,
   CheckBoxPreview,
   CheckBoxGroupPreview,
   DateInputPreview,
@@ -17,12 +19,17 @@ import {
   MaskedInputPreview,
   MenuPreview,
   NameValueListPreview,
+  NotificationPreview,
+  PageHeaderPreview,
+  PagePreview,
+  PaginationPreview,
   RadioButtonGroupPreview,
   RangeInputPreview,
   SearchPreview,
   SkeletonPreview,
   TabsPreview,
   TimeInputPreview,
+  TipPreview,
   TextAreaPreview,
   TextInputPreview,
   ToggleGroupPreview,
@@ -32,6 +39,7 @@ import {
   DataSearchPreview,
   DataSortPreview,
   DataSummaryPreview,
+  DataTablePreview,
   DataTableColumnsPreview,
   DataTableGroupbyPreview,
   DataViewPreview,
@@ -166,13 +174,7 @@ export const components = [
       'Cards are a container providing at-a-glance information and easy access to more details. See when to use cards and alternatives.',
     accessibility: 'Passed WCAG 2.2 AA',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-cards.svg',
-          dark: '/templateImages/template-preview-cards-invert.svg',
-        },
-        alt: 'HPE Cards Preview',
-      },
+      component: () => <CardPreview />,
     },
     pages: ['Call to action card', 'Navigational card'],
     relatedContent: ['Lists', 'Dashboards', 'Navigation'],
@@ -219,13 +221,7 @@ export const components = [
     seoDescription:
       'Use a call to action card to entice the user down a desired path. See how HPE uses CTA cards and their anatomy.',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-cards.svg',
-          dark: '/templateImages/template-preview-cards-invert.svg',
-        },
-        alt: 'HPE Cards Preview',
-      },
+      component: () => <CardPreview />,
     },
     relatedContent: ['Card', 'Lists', 'Dashboards'],
     sections: [
@@ -264,13 +260,7 @@ export const components = [
     seoDescription:
       'Navigational cards provide the user with a means of wayfinding. See examples of how HPE uses them with or without buttons.',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-cards.svg',
-          dark: '/templateImages/template-preview-cards-invert.svg',
-        },
-        alt: 'HPE Cards Preview',
-      },
+      component: () => <CardPreview />,
     },
     relatedContent: ['Card', 'Lists', 'Dashboards'],
     sections: [
@@ -522,13 +512,7 @@ export const components = [
       'Tip Content Length',
     ],
     preview: {
-      image: {
-        src: {
-          dark: '/components-preview-tooltip-invert.svg',
-          light: '/components-preview-tooltip.svg',
-        },
-        alt: 'HPE Tip preview',
-      },
+      component: () => <TipPreview />,
     },
     relatedContent: [
       'Layer',
@@ -777,14 +761,7 @@ export const components = [
     description:
       'The accordion is a list with expanded and collapsed states. When clicked opened, it reveals more detail.',
     preview: {
-      image: {
-        src: {
-          light: '/component-preview-accordion.svg',
-          dark: '/component-preview-accordion-invert.svg',
-        },
-        alt: 'HPE Accordion Preview',
-        fit: 'contain',
-      },
+      component: () => <AccordionPreview />,
     },
     relatedContent: ['Layer', 'Lists', 'Tabs'],
     seoDescription:
@@ -1200,15 +1177,7 @@ export const components = [
     description:
       'Notifications deliver clarity for information related to tasks or system statuses that the user should be made aware of.',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-notifications.svg',
-          dark: '/templateImages/template-preview-notifications-invert.svg',
-        },
-        alt: `Image featuring a bell icon and indicator representing how a timely notification 
-        might be presented to a user within an application.`,
-        fit: 'contain',
-      },
+      component: () => <NotificationPreview />,
     },
     seoDescription: `Notifications in the HPE Design System provides patterns,
     designs, and guidance for how HPE applications can deliver end users 
@@ -1407,14 +1376,7 @@ export const components = [
     category: 'Visualizations',
     description: 'DataTable presents data in a column and row format.',
     preview: {
-      image: {
-        src: {
-          light: '/componentImages/component-preview-table.svg',
-          dark: '/componentImages/component-preview-table-invert.svg',
-        },
-        alt: 'HPE Tables Preview',
-        fit: 'contain',
-      },
+      component: () => <DataTablePreview />,
     },
     relatedContent: ['Filtering', 'Lists', 'Card', 'Pagination'],
     seoDescription: 'Data presentation in column and row format.',
@@ -1488,14 +1450,7 @@ export const components = [
     description: `Pagination enables the user to  navigate between pages
      of data and control the number of results per pages.`,
     preview: {
-      image: {
-        src: {
-          light: '/componentImages/component-preview-pagination.svg',
-          dark: '/componentImages/component-preview-pagination-invert.svg',
-        },
-        alt: 'HPE Design System Pagination',
-        fit: 'contain',
-      },
+      component: () => <PaginationPreview />,
     },
     seoDescription: `Pagination enables the user to  navigate between
      pages of data and control the number of results per pages.`,
@@ -1585,14 +1540,7 @@ export const components = [
     description: `Page is a helpful container providing consistent layouts
      across all HPE applications.`,
     preview: {
-      image: {
-        src: {
-          light: '/componentImages/component-preview-page.svg',
-          dark: '/componentImages/component-preview-page-invert.svg',
-        },
-        alt: 'HPE Page Preview',
-        fit: 'contain',
-      },
+      component: () => <PagePreview />,
     },
     seoDescription:
       'Page is a container providing consistent layouts across HPE apps. See examples of standard HPE page sizes and their use cases.',
@@ -1622,14 +1570,7 @@ export const components = [
     description:
       'A component providing users a consistent, predictable layout and location for the page title, contextual navigation, and actions across all HPE applications. PageHeader is placed at the top of the page.',
     preview: {
-      image: {
-        src: {
-          light: '/componentImages/component-preview-pageheader.svg',
-          dark: '/componentImages/component-preview-pageheader-invert.svg',
-        },
-        alt: 'HPE PageHeader Preview',
-        fit: 'contain',
-      },
+      component: () => <PageHeaderPreview />,
     },
     seoDescription:
       'PageHeader is a component providing users a predictable layout and location for the page title, contextual navigation, and actions. See the obligatory elements, responsiveness, best UX practices.',
