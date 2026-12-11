@@ -21,3 +21,7 @@ exact comparison of the original v6 and v8 themes. Likewise, the legacy
 previews do not reproduce the original v5 or v6 layouts. Typography, fixed
 dimensions, component-specific defaults, and application-specific logic can
 still cause layout differences between versions.
+
+Application layout sizes follow the v6-to-v7 migration mappings. Some legacy
+values have no exact modern equivalent, so those mappings can change the
+rendered dimensions.

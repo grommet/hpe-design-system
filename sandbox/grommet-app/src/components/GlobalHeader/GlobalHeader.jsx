@@ -62,10 +62,10 @@ export const GlobalHeader = ({
               : 'background-front'
           }
           elevation={activeTheme !== 'v0' ? 'none' : 'small'}
-          pad={{ horizontal: 'xsmall', vertical: 'small' }}
+          pad={{ horizontal: '3xsmall', vertical: 'xsmall' }}
         >
           <Box direction="row" gap="medium" flex>
-            <Box direction="row" gap="xsmall">
+            <Box direction="row" gap="3xsmall">
               <Button icon={<Menu />} />
               <Box border={{ side: 'left', color: 'border-weak' }} />
             </Box>
@@ -79,7 +79,7 @@ export const GlobalHeader = ({
               </Box>
             </Link>
             {!['xsmall', 'small'].includes(breakpoint) ? (
-              <Box width={breakpoint === 'medium' ? 'medium' : 'large'}>
+              <Box width={breakpoint === 'medium' ? 'medium' : 'xlarge'}>
                 <TextInput
                   icon={<Search id="global-header-search" />}
                   placeholder="Type / to search assets, services, and more"
@@ -88,7 +88,7 @@ export const GlobalHeader = ({
               </Box>
             ) : undefined}
           </Box>
-          <Box direction="row" gap="xsmall">
+          <Box direction="row" gap="3xsmall">
             <Button icon={<Help />} />
             <Button icon={<Catalog />} />
             <Button icon={<Notification />} />

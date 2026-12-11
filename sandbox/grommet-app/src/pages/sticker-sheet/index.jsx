@@ -95,7 +95,7 @@ const StickerSheet = () => {
       themeMode={theme.dark ? 'dark' : 'light'}
     >
       <ModeContext.Provider value={contextValue}>
-        <Page kind="full" pad={{ bottom: 'xlarge' }}>
+        <Page kind="full" pad={{ bottom: '3xlarge' }}>
           <PageContent align="start" gap="medium">
             <PageHeader
               title="Sticker sheet"
@@ -135,7 +135,7 @@ const StickerSheet = () => {
             <Notification
               status="info"
               message="The left side uses the v6 theme with modern layout scales and selected layout defaults; the right side uses the v8 theme. Legacy colors and typography remain version-specific."
-              width={{ max: 'large' }}
+              width={{ max: 'xlarge' }}
             />
             <Tabs
               activeIndex={activeIndex}
