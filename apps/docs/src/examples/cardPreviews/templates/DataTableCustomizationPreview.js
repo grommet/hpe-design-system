@@ -10,10 +10,10 @@ import {
 import { useInert } from '@shared/hooks';
 
 const statuses = [
-  <StatusCritical color="status-critical" size="medium" />,
-  <StatusWarning color="status-warning" size="medium" />,
-  <StatusGood color="status-ok" size="medium" />,
-  <StatusGood color="status-ok" size="medium" />,
+  <StatusCritical color="icon-critical" size="medium" />,
+  <StatusWarning color="icon-warning" size="medium" />,
+  <StatusGood color="icon-ok" size="medium" />,
+  <StatusGood color="icon-ok" size="medium" />,
 ];
 
 const Cell = props => (
