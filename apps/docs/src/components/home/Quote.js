@@ -19,6 +19,7 @@ export const Quote = () => {
   return (
     <Box background="background-surface-tone-1">
       <PageContent
+        fill
         direction={
           !['xsmall', 'small', 'medium'].includes(size) ? 'row' : 'column'
         }
@@ -43,8 +44,8 @@ export const Quote = () => {
         <Stack alignSelf="center">
           <Box pad="medium" margin="xsmall" width={{ max: 'large' }}>
             <Paragraph size="xxlarge" textAlign="center">
-              The HPE Design System empowers developers, designers and others
-              to create consistent, accessible and flexible interfaces.
+              The HPE Design System empowers developers, designers and others to
+              create consistent, accessible and flexible interfaces.
             </Paragraph>
           </Box>
           <Box fill align="end" justify="end" />
@@ -57,7 +58,10 @@ export const Quote = () => {
                 alt="start of quote"
               />
             </Box>
-            <Box width={{ max: 'fit-content' }} alignSelf="end">
+            <Box
+              width={{ max: 'fit-content' }}
+              alignSelf="end"
+            >
               <Image
                 src="/static/images/quote.svg"
                 width="40px"
