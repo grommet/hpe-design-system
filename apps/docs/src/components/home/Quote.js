@@ -18,7 +18,6 @@ export const Quote = () => {
 
   return (
     <PageContent
-      fill
       direction={
         !['xsmall', 'small', 'medium'].includes(size) ? 'row' : 'column'
       }
