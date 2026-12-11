@@ -140,7 +140,7 @@ export const GlobalHeader = ({
                   </FormField>
                   <FormField
                     label="Theme version"
-                    help="Version numbers represent hpe-design-tokens versions. v1 is the updated theme as of February 2025. v0 is the previous theme."
+                    help="v0 and v1 use legacy themes with modern layout scales; v2 uses the v8 theme. QA uses the current token-generated theme."
                     htmlFor="theme-select__input"
                     name="theme-select"
                   >

@@ -48,7 +48,7 @@ export const Compare = ({ children, ...rest }) => {
         </Box>
       </ThemeContext.Extend>
 
-      <ThemeContext.Extend value={themes.v1}>
+      <ThemeContext.Extend value={themes.v2}>
         <Box
           align="start"
           style={mode === 'v5' ? { visibility: 'hidden' } : {}}

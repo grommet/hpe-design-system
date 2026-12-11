@@ -134,7 +134,7 @@ const StickerSheet = () => {
             />
             <Notification
               status="info"
-              message="This page provides a comparison between the existing and updated HPE theme. For each component, the version on the left is the existing styling and the verison on the right is the new styling."
+              message="The left side uses the v6 theme with modern layout scales and selected layout defaults; the right side uses the v8 theme. Legacy colors and typography remain version-specific."
               width={{ max: 'large' }}
             />
             <Tabs
