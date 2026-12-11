@@ -1,0 +1,78 @@
+import { NestingTonesExample } from '../../examples';
+import { Example } from '../../layouts';
+
+Surfaces are what a page is built from: the page itself, containers such as cards and panels, and temporary elements that appear above them. Each surface holds content or sets it apart from its surroundings. By separating sections and grouping related content, surfaces make pages cleaner, easier to read, and easier to navigate.
+
+To apply this in practice, see [Designing with surfaces](/foundation/designing-with-surfaces).
+
+## What surfaces are for
+
+Surfaces make relationships between parts of a page visible, showing what belongs together, what is separate, and what is asking for attention.
+
+Placing content on its own surface draws a boundary around it. Contrast between a surface and the one behind it signals *this is a distinct thing*. This is why the system prefers a change of surface to a divider or border when separating groups. The result is a page with fewer lines on it, and less visual noise for the reader to process.
+
+Structure typically starts with spacing, headings, and layout. Surfaces are added when those are insufficient. Dividers remain useful, especially within a group.
+
+A floating layer sits over the page rather than in it, so that a menu, a dialog, or a tooltip can appear without disturbing the layout beneath. See [what counts as floating](#what-counts-as-floating).
+
+## Surface design tokens
+
+**Root surfaces** are the starting surfaces upon which content and other surfaces sit. `background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips.
+
+**Surface tones** are used on containers needing grouping, separation, or emphasis. There are two: `background.surface.tone.1` and `background.surface.tone.2`.
+
+| Role | Design token | Example light | Example dark | Definition |
+| --- | --- | --- | --- | --- |
+| Page (root surface) | `background.surface.base` | placeholder image | placeholder image | The surface a page or canvas is built on. Content and containers sit on it. |
+| Tone | `background.surface.tone.1` | placeholder image | placeholder image | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
+| Tone | `background.surface.tone.2` | placeholder image | placeholder image | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
+| Floating (root surface) | `background.surface.floating` | placeholder image | placeholder image | <span>The root surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
+
+`background.surface.tone.2` can be the same color as the page or a floating layer, which is why it is used on `background.surface.tone.1`. A container that should match what is behind it takes no surface.
+
+## Nesting tones
+
+Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
+
+<Example width={{ max: 'xxlarge' }} plain>
+	<NestingTonesExample />
+</Example>
+
+_The tones alternate in the same way on the page and on a floating layer._
+
+### A note on the numbers
+
+Neither tone is deeper than the other, and the numbers are labels rather than levels. `background.surface.tone.2` is not "level two". What decides which tone applies is what the container is sitting on, not how far down it is.
+
+Surfaces are chosen by asking what the content needs: "Does this need grouping, separation, or emphasis?" not by asking "How far down the tree does it sit?"
+
+## What counts as floating
+
+A floating layer, such as a menu, a modal, or a tooltip, appears over the page rather than in it.
+
+The clearest test is whether it fits the layout. A container fits the space its layout gives it, and moves and scrolls with the content around it. A floating layer does not: it can be larger than the thing that opened it, and can sit over content it has nothing to do with.
+
+A navigation rail, a contextual side panel, and an inspector all take up space in the layout: content sits alongside them, not underneath. That makes them containers, not floating layers.
+
+Because a floating layer is a root surface, the tones start again from it: a container inside a modal takes `background.surface.tone.1`. For a component used in more than one place, see [reusable components](/foundation/designing-with-surfaces#reusable-components).
+
+## What is not a surface
+
+A surface is a structural fill: the page, a container, or a floating layer. It takes part in the alternation, and it changes when the surface values change. Other background design tokens do neither. They are chosen for what they mean, not for what they sit on.
+
+| Need | Use | Why it is not a surface |
+| --- | --- | --- |
+| A fill that carries meaning, such as a status banner or alert region | <span>A status background such as `background.info` or `background.critical`</span> | It signals a state, not a boundary. |
+| Emphasis through color, such as a promotional panel | <span>An accent background such as `background.accent.blue.weak`, used sparingly</span> | It draws attention with color. It does not group or separate. |
+| A small fill inside a component, such as a table header band, a card footer, or a chip | `background.contrast` | It is local to the component. |
+| A container that must stand apart from both tones | A named background design token outside the surface set. Raise it with the design system team. | It is a deliberate exception, not a third tone. |
+
+`background.default` is not a surface either. It is retained for existing work. For a page, a container, or a floating layer, use the surface design tokens.
+
+### Fills inside a component
+
+Most fills inside a component take a standard background design token, such as `background.contrast`. Where a region genuinely reads as a container in its own right, it takes a surface tone instead, whichever tone the component is not.
+
+## Existing designs
+
+For the earlier `background.back`, `background.front`, and `background.floating` design tokens, and how to move an existing design onto the surface design tokens, see [design token versioning](/design-tokens/versioning).
