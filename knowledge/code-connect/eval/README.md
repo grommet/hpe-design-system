@@ -86,7 +86,22 @@ The build only validates files reachable from the app entry. `sandbox/grommet-ap
 
 Score an output and capture its build result. Use `--fixture` to select another fixture; the default is `app-dashboard`. `--results-dir` overrides that fixture's result root. Each run is written to a new JSON file and existing records are never overwritten.
 
-Build records store the working directory relative to the repository and replace the repository's absolute path in captured output with `.`. Paths outside the repository can still appear in logs; review them before sharing records.
+The scorer runs `--build` in the system command shell: normally `cmd.exe` on
+Windows and `/bin/sh` on macOS and Linux. This applies even when you start the
+scorer from Git Bash or PowerShell. Quote the full `--build` argument for your
+current shell. If the build command contains a path with spaces, quote that
+path for the system command shell too. Quote paths passed to other options,
+such as `--cwd` and `--source`, when they contain spaces.
+
+Run records use forward slashes for paths relative to the repository, so
+repository files can be found on Windows, macOS, and Linux. Existing records
+are not changed. Paths outside the repository may not work on another machine;
+on Windows, a path on another drive is stored as an absolute path. A Unix
+filename containing a backslash cannot be used on Windows.
+
+Build records replace the repository's absolute path in captured output with
+`.`. Paths outside the repository can still appear in records and logs; review
+them before sharing.
 
 Every scored run requires a positive `--run-number`, `--model`, and the exact prompt via `--prompt-file` (or `--prompt`). Copy the locked prompt above into `eval/.scratch/prompt.txt` for the example below. Number repetitions from 1 independently for each fixture and condition. The record captures the prompt text, Figma identifiers from the fixture contract, the output path, and the current repository commit as `mappingCommit`; pass `--mapping-commit` to override the commit recorded.
 
