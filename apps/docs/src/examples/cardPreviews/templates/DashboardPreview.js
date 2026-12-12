@@ -33,7 +33,7 @@ export const DashboardPreview = () => {
             gap="xxsmall"
           >
             <Box
-              background="border-weak"
+              background="decorative-neutral"
               round="xsmall"
               pad={{ vertical: '4xsmall' }}
               width="50%"
