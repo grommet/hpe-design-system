@@ -2,15 +2,32 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Notification } from 'grommet';
 import {
+  AscendingNavigationPreview,
   ContentLayoutPreview,
   CodeBlocksPreview,
+  DashboardPreview,
+  DataTableCustomizationPreview,
   DoubleConfirmationPreview,
+  DrillDownNavigationPreview,
   EmptyStatePreview,
   FeedbackPreview,
+  FilteringPreview,
+  FormPreview,
+  GlobalHeaderPreview,
+  GlobalNotificationsPreview,
+  InternationalizationPreview,
+  ListsPreview,
+  ManagingChildObjectsPreview,
+  MatrixNavigationPreview,
+  NavigationPreview,
+  PageLayoutsPreview,
+  ScrollingPaginationPreview,
+  SideToSideNavigationPreview,
   StatusIndicatorPreview,
   ToastPreview,
   SelectorPreview,
   PopoverPreview,
+  WizardPreview,
 } from '../../../examples/cardPreviews';
 
 export const templates = [
@@ -22,14 +39,7 @@ export const templates = [
     to move up one level in an application’s hierarchy, 
     from a child page back to its parent.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/ascending-navigation.svg',
-          dark: '/templateImages/ascending-navigation-invert.svg',
-        },
-        alt: 'Ascending navigation diagram',
-        fit: 'contain',
-      },
+      component: () => <AscendingNavigationPreview />,
     },
     seoDescription: `Allows the user to navigate to a parent 
      page from a child page by moving upward in the application
@@ -93,13 +103,7 @@ export const templates = [
     description: `At-a-glance preview for operation critical information 
     with easy access to areas requiring attention.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-dashboard.svg',
-          dark: '/templateImages/template-preview-dashboard-invert.svg',
-        },
-        alt: 'HPE Dashboards Preview',
-      },
+      component: () => <DashboardPreview />,
     },
     seoDescription: `HPE Design System dashboard template for screens 
     featuring content within cards.`,
@@ -168,14 +172,7 @@ export const templates = [
     screen to drill down into more granular details.
     `,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/DrillDown.svg',
-          dark: '/templateImages/DrillDown-invert.svg',
-        },
-        alt: 'HPE Dashboards Preview',
-        fit: 'contain',
-      },
+      component: () => <DrillDownNavigationPreview />,
     },
     seoDescription: `Allows users to progressively descend 'down'
     branches of a hierarchical tree into a child 
@@ -210,14 +207,7 @@ export const templates = [
     description: `Allows users to create a focused data set by specifying 
     data attributes and values of interest.`,
     preview: {
-      image: {
-        alt: 'HPE Filtering Preview',
-        fit: 'contain',
-        src: {
-          light: '/templateImages/template-preview-filtering.svg',
-          dark: '/templateImages/template-preview-filtering-invert.svg',
-        },
-      },
+      component: () => <FilteringPreview />,
     },
     seoDescription: `Allows users to create a focused data set by specifying 
     data attributes and values of interest.`,
@@ -368,14 +358,7 @@ export const templates = [
     description: `Common form use cases from application configuration 
     to payment acceptance.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-form.svg',
-          dark: '/templateImages/template-preview-form-invert.svg',
-        },
-        alt: 'HPE Forms Preview',
-        fit: 'contain',
-      },
+      component: () => <FormPreview />,
     },
     seoDescription: 'HPE Design System form examples and templates.',
     sections: [
@@ -442,14 +425,7 @@ export const templates = [
     description: `How to show, hide, and edit details of child 
     objects related to a parent within a form context.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-child objects.svg',
-          dark: '/templateImages/template-preview-child objects-invert.svg',
-        },
-        alt: 'HPE Forms Preview',
-        fit: 'contain',
-      },
+      component: () => <ManagingChildObjectsPreview />,
     },
     seoDescription: `HPE Design System guidance for how to show, hide, and
     edit details of child objects related to a parent within a form context.`,
@@ -464,14 +440,7 @@ export const templates = [
     description: `A standardized header for use when building applications and 
     services that live in the HPE ecosystem.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-global-header.svg',
-          dark: '/templateImages/template-preview-global-header-invert.svg',
-        },
-        alt: 'HPE Design System Global Header',
-        fit: 'contain',
-      },
+      component: () => <GlobalHeaderPreview />,
     },
     seoDescription: `A standardized header for use when building applications 
     and services that live in the HPE ecosystem.`,
@@ -517,14 +486,7 @@ export const templates = [
     description: `How to internationalize a site or application that uses the 
     HPE Design System.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-i18n.svg',
-          dark: '/templateImages/template-preview-i18n-invert.svg',
-        },
-        alt: 'Internationalization',
-        fit: 'contain',
-      },
+      component: () => <InternationalizationPreview />,
     },
     seoDescription: `How to internationalize a site or application that uses
     the HPE Design System`,
@@ -556,14 +518,7 @@ export const templates = [
     description:
       'Go-to patterns for displaying many services, devices, users, and more.',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-list.svg',
-          dark: '/templateImages/template-preview-list-invert.svg',
-        },
-        alt: 'HPE Lists Preview',
-        fit: 'contain',
-      },
+      component: () => <ListsPreview />,
     },
     relatedContent: ['Dashboards', 'Card', 'Page layouts', 'Pagination'],
     seoDescription:
@@ -621,15 +576,7 @@ export const templates = [
     available: true,
     cardOrder: 100,
     preview: {
-      pad: { horizontal: 'small' },
-      image: {
-        src: {
-          light: '/templateImages/MatrixNavigation.svg',
-          dark: '/templateImages/MatrixNavigation-invert.svg',
-        },
-        alt: 'HPE Lists Preview',
-        fit: 'contain',
-      },
+      component: () => <MatrixNavigationPreview />,
     },
     relatedContent: [],
     seoDescription: `Martix Navigation is not a path that
@@ -657,14 +604,7 @@ export const templates = [
     cardOrder: 7,
     description: 'The entry point for the expansive topic of Navigation.',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-navigation.svg',
-          dark: '/templateImages/template-preview-navigation-invert.svg',
-        },
-        alt: 'HPE Navigation Preview',
-        fit: 'contain',
-      },
+      component: () => <NavigationPreview />,
     },
     seoDescription: `Navigation pattern guidance and recommendations for a 
       variety of UI use cases.`,
@@ -691,14 +631,7 @@ export const templates = [
     a user interface. These guidelines will help create a consistent user 
     experience across HPE applications and services.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-pagelayout.svg',
-          dark: '/templateImages/template-preview-pagelayout-invert.svg',
-        },
-        alt: 'HPE Page Layouts Preview',
-        fit: 'contain',
-      },
+      component: () => <PageLayoutsPreview />,
     },
     relatedContent: [
       'Content layouts',
@@ -747,15 +680,7 @@ export const templates = [
     description: `Allows users to access sibling screens sequentially from
      the same level of the hierarchy.`,
     preview: {
-      pad: { horizontal: 'small' },
-      image: {
-        src: {
-          light: '/templateImages/Side-to-Side.svg',
-          dark: '/templateImages/SideToSide-invert.svg',
-        },
-        alt: 'Side-to-Side Navigation Preview',
-        fit: 'contain',
-      },
+      component: () => <SideToSideNavigationPreview />,
     },
     seoDescription: `Allows users to access sibling screens sequentially from
     the same level of the hierarchy.`,
@@ -815,14 +740,7 @@ export const templates = [
     description: `Allows users to customize which columns are visible in a data 
     table and in what order they appear.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-table-customize.svg',
-          dark: '/templateImages/template-preview-table-customize-invert.svg',
-        },
-        alt: 'HPE Table Customization Preview',
-        fit: 'contain',
-      },
+      component: () => <DataTableCustomizationPreview />,
     },
     seoDescription: `Allows users to customize table column order and
     visibility to best suit their needs.`,
@@ -946,14 +864,7 @@ export const templates = [
     cardOrder: 6,
     description: 'Wizards are an effective way to handle multi-step forms.',
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-wizard.svg',
-          dark: '/templateImages/template-preview-wizard-invert.svg',
-        },
-        alt: 'HPE Wizard Preview',
-        fit: 'contain',
-      },
+      component: () => <WizardPreview />,
     },
     seoDescription: 'Wizards are an effective way to handle multi-step forms.',
     sections: [
@@ -1031,15 +942,7 @@ export const templates = [
     relatedContent: ['Pagination', 'Lists', 'Card', 'DataTable'],
     tags: ['scrolling', 'scroll regions', 'pagination', 'scroll vs. paginate'],
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-scrolling-pagination.svg',
-          // eslint-disable-next-line max-len
-          dark: '/templateImages/template-preview-scrolling-pagination-invert.svg',
-        },
-        alt: 'Global notifications under HPE Global Application header.',
-        fit: 'contain',
-      },
+      component: () => <ScrollingPaginationPreview />,
     },
   },
   {
@@ -1049,15 +952,7 @@ export const templates = [
     description: `Global notifications are system generated alerts that
     attract user's attention to system conditions and updates.`,
     preview: {
-      image: {
-        src: {
-          light: '/templateImages/template-preview-banner-notification.svg',
-          // eslint-disable-next-line max-len
-          dark: '/templateImages/template-preview-banner-notification-invert.svg',
-        },
-        alt: 'Global notifications under HPE Global Application header.',
-        fit: 'contain',
-      },
+      component: () => <GlobalNotificationsPreview />,
     },
     seoDescription: `Global notifications are system generated alerts
      that attract user's attention to system conditions and updates.`,

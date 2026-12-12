@@ -38,6 +38,7 @@ export * from './selector';
 export * from './skeleton';
 export * from './status-indicator';
 export * from './tabs';
+export * from './templates';
 export * from './textarea';
 export * from './textinput';
 export * from './timeinput.tsx';
