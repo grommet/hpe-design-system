@@ -12,5 +12,6 @@ export * from './ManagingChildObjectsPreview';
 export * from './NavigationPreview';
 export * from './NavigationDiagrams';
 export * from './PageLayoutsPreview';
+export * from './PreviewIcon';
 export * from './ScrollingPaginationPreview';
 export * from './WizardPreview';
