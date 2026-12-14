@@ -6,7 +6,11 @@ import { useInert } from '@shared/hooks';
 import { HpeLogo } from '../../../components/content/AppIdentity';
 
 export const PreviewAppHeader = () => (
-  <Box pad={{ horizontal: 'small', vertical: 'xsmall' }} flex={false}>
+  <Box
+    pad={{ horizontal: 'small', vertical: 'xsmall' }}
+    flex={false}
+    responsive={false}
+  >
     <HpeLogo />
   </Box>
 );
