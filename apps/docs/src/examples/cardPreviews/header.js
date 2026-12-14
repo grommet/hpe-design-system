@@ -13,7 +13,6 @@ export const HeaderPreview = () => {
       ref={ref}
       border={{ color: 'border-weak', side: 'bottom' }}
       pad={{ horizontal: '3xsmall' }}
-      background="background-front"
       fill="horizontal"
     >
       <Box direction="row" gap="xsmall">
