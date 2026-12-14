@@ -107,6 +107,29 @@ identifiable page-root `background-back` to `background-surface-base`.
 It also migrates some other locally identifiable surfaces. Review the report,
 especially nested surfaces; containment and padding are never removed.
 
+**Before/After Example:**
+```jsx
+// Before
+<Page background="background-back">
+  <Box background="background-front">
+    <Box background="background-front" />
+  </Box>
+  <Layer background="background-floating" />
+</Page>
+
+// After
+<Page background="background-surface-base">
+  <Box background="background-surface-tone-1">
+    {/* Flagged in the report for manual review due to its nested surface role */}
+    <Box background="background-surface-tone-1" />
+  </Box>
+  <Layer background="background-surface-floating" />
+</Page>
+```
+
+Nested containers may need alternating tone 2 surfaces based on their role.
+Containment, rounding, and padding are not removed automatically.
+
 ```bash
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --scan
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --dry --report .tmp/preview.md
