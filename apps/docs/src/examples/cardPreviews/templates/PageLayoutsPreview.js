@@ -3,39 +3,65 @@
 import React from 'react';
 import { Box, Grid } from 'grommet';
 import { useInert } from '@shared/hooks';
-import { PreviewAppHeader } from './GlobalHeaderPreview';
 
-// Header and navigation sit on the page; the content column is centered
-// within the page margins.
+const Bar = props => (
+  <Box
+    background="decorative-neutral"
+    round="xsmall"
+    pad={{ vertical: '4xsmall' }}
+    responsive={false}
+    {...props}
+  />
+);
+
+const Region = props => (
+  <Box
+    background="background-surface-tone-1"
+    round="xsmall"
+    pad="xsmall"
+    responsive={false}
+    {...props}
+  />
+);
+
+// The regions of an app: header, navigation and page content.
+// Spacing is not responsive and the width is capped, so the drawing keeps its
+// proportions in a thumbnail of any width.
 export const PageLayoutsPreview = () => {
   const ref = useInert();
 
   return (
-    <Grid
-      ref={ref}
-      fill
-      columns={['auto', 'flex']}
-      rows={['auto', 'flex']}
-      areas={[
-        ['header', 'header'],
-        ['nav', 'main'],
-      ]}
-    >
-      <Box gridArea="header">
-        <PreviewAppHeader />
-      </Box>
-      <Box gridArea="nav" pad="large" background="background-surface-tone-1" />
-      <Box gridArea="main" pad={{ horizontal: 'large', vertical: 'small' }}>
-        <Box gap="xsmall" flex>
+    <Box ref={ref} fill align="center" pad="small" responsive={false}>
+      <Grid
+        fill
+        width={{ max: 'medium' }}
+        columns={['5xsmall', 'flex']}
+        rows={['auto', 'flex']}
+        areas={[
+          ['header', 'header'],
+          ['nav', 'main'],
+        ]}
+        gap="xsmall"
+        responsive={false}
+      >
+        <Region gridArea="header">
+          <Bar width="25%" />
+        </Region>
+        <Region gridArea="nav" gap="xsmall">
+          <Bar />
+          <Bar />
+          <Bar />
+        </Region>
+        <Region gridArea="main" gap="xsmall">
+          <Bar width="50%" />
           <Box
+            flex
             background="decorative-brand"
             round="xxsmall"
-            pad="xsmall"
-            width="50%"
+            responsive={false}
           />
-          <Box flex background="background-surface-tone-1" round="xsmall" />
-        </Box>
-      </Box>
-    </Grid>
+        </Region>
+      </Grid>
+    </Box>
   );
 };
