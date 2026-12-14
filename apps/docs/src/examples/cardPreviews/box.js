@@ -9,7 +9,7 @@ export const BoxPreview = () => (
   <Box aria-hidden="true" fill align="center" pad="small">
     <Box
       background="background-accent-purple-weak"
-      border={{ color: 'border-accent-purple-strong' }}
+      border={{ color: 'border-strong' }}
       flex
       pad="medium"
       round="medium"

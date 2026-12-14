@@ -11,7 +11,7 @@ export const HeaderPreview = () => {
   return (
     <Header
       ref={ref}
-      border={{ color: 'background-contrast', side: 'bottom' }}
+      border={{ color: 'border-weak', side: 'bottom' }}
       pad={{ horizontal: '3xsmall' }}
       background="background-front"
       fill="horizontal"
