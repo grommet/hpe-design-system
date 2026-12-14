@@ -199,7 +199,7 @@ Avoid introducing multiple empty states unless they provide meaningful value to 
 
 | State | When to use | Recommended representation | Notes |
 | --- | --- | --- | --- |
-| Not set | The value has not been populated. | `--` | Ensure the (`--`) has a meaningful text alternative for assistive technology. See [Accessibility](#accessibility). |
+| Not set | The value has not been populated. | `--` | <span>Ensure the `--` has a meaningful text alternative for assistive technology (e.g., `aria-label="No value"`). See [Accessibility](#accessibility).</span> |
 | Not applicable | The information isn't relevant to this object. | N/A | Use sparingly. This state is primarily relevant in tables containing different types of records that share the same columns. |
 
 **When to omit a field instead**
@@ -465,7 +465,7 @@ When a column has multi-line data, it may improve readability to align the data 
 
 ## Accessibility
 
-Screen readers may announce (`--`) as “dash” or skip it entirely. Ensure that empty cells have a meaningful accessible label. For example, use `aria-label="Not set"` to provide an accessible name, or hide the visual dash with `aria-hidden="true"`.
+Screen readers may announce (`--`) as “dash” or skip it entirely. Ensure that empty cells have a meaningful accessible label. For example, use `aria-label="Value not set"` or `aria-label="No value"` to provide an accessible name, or hide the visual dash with `aria-hidden="true"`.
 
 To ensure screen readers are able to associate a page heading with a given DataTable, apply an `id` to the Heading and `aria-describedBy` to the DataTable, where the same string value is applied to both attributes. When a screen reader reaches the data table, it will announce the Heading content which provides the user with better context about the table data and purpose.
 
