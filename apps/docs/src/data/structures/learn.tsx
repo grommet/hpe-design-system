@@ -4,7 +4,7 @@
 // TODO replace with DS icon package when available
 import { Grommet } from 'grommet-icons';
 import {
-  BoxPreview,
+  BoxModelPreview,
   DataHowTo,
   DataHowToAddAdditionalControls,
   GridFundamentalsPreview,
@@ -18,7 +18,7 @@ export const learn = [
     description:
       'Build a hero section to learn about fundamental Box properties.',
     preview: {
-      component: () => <BoxPreview />,
+      component: () => <BoxModelPreview />,
     },
     seoDescription:
       'Build a hero section to learn about fundamental Box properties.',

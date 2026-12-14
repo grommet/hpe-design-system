@@ -4,6 +4,7 @@ export * from './accordion';
 export * from './avatar';
 export * from './anchor';
 export * from './box';
+export * from './box-model';
 export * from './button';
 export * from './card';
 export * from './checkbox';
