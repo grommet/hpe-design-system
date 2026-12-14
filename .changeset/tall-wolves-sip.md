@@ -1,5 +1,5 @@
 ---
-"@fake-scope/fake-pkg": patch
+"@hpe-design/knowledge-agent": patch
 ---
 
-[Docs][DataTable] - Updated guidance on how to present empty table cells
+- DataTable - Updated guidance on how to present empty table cells
