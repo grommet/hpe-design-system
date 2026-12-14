@@ -13,7 +13,12 @@ export const GridPreview = () => (
     pad="small"
   >
     {[1, 2, 3, 4, 5, 6].map(cell => (
-      <Box key={cell} background="background-surface-tone-1" round="xsmall" />
+      <Box
+        key={cell}
+        background="background-contrast"
+        border={{ color: 'border-default', style: 'dashed' }}
+        round="xsmall"
+      />
     ))}
   </Grid>
 );

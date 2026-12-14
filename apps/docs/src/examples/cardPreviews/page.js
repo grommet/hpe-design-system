@@ -3,22 +3,35 @@
 import React from 'react';
 import { Box } from 'grommet';
 
+const outline = { color: 'border-default', style: 'dashed' };
+
+// Page limits the width of its content and centers it. The two outer
+// guides mark that width. The regions inside stand for the page header
+// and the content below it.
 export const PagePreview = () => (
-  <Box
-    aria-hidden="true"
-    background="background-surface-base"
-    fill
-    gap="small"
-    pad="small"
-    responsive={false}
-  >
+  <Box aria-hidden="true" fill direction="row" justify="center">
     <Box
-      background="background-contrast"
-      width="3xsmall"
-      pad={{ vertical: '3xsmall' }}
-      round="xsmall"
-      responsive={false}
-    />
-    <Box flex background="background-surface-tone-1" round="xsmall" />
+      basis="2/3"
+      border={{ ...outline, side: 'vertical' }}
+      gap="xsmall"
+      pad={{ horizontal: 'medium', top: 'small' }}
+    >
+      <Box
+        background="background-contrast"
+        border={outline}
+        pad={{ vertical: 'xsmall' }}
+        responsive={false}
+        round="xsmall"
+      />
+      <Box
+        flex
+        background="background-contrast"
+        border={[
+          { ...outline, side: 'top' },
+          { ...outline, side: 'vertical' },
+        ]}
+        round={{ corner: 'top', size: 'xsmall' }}
+      />
+    </Box>
   </Box>
 );

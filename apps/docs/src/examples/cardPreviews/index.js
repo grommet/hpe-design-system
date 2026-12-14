@@ -27,6 +27,7 @@ export * from './double-confirmation';
 export * from './feedback';
 export * from './footer';
 export * from './grid';
+export * from './grid-fundamentals';
 export * from './header';
 export * from './layer';
 export * from './maskedinput';

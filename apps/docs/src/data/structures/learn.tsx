@@ -7,7 +7,7 @@ import {
   BoxPreview,
   DataHowTo,
   DataHowToAddAdditionalControls,
-  GridPreview,
+  GridFundamentalsPreview,
 } from '../../examples/cardPreviews';
 
 export const learn = [
@@ -33,7 +33,7 @@ export const learn = [
     description:
       'Learn how to use Grid for laying out content in responsive designs.',
     preview: {
-      component: () => <GridPreview />,
+      component: () => <GridFundamentalsPreview />,
     },
     seoDescription:
       'Learn how to use Grid for laying out content in responsive designs.',
