@@ -312,6 +312,9 @@ importers:
       hpe-design-tokens:
         specifier: 'catalog:'
         version: 3.0.0-alpha.13
+      hpe-design-tokens-workspace:
+        specifier: workspace:hpe-design-tokens@*
+        version: link:../../packages/hpe-design-tokens
       next:
         specifier: 15.5.9
         version: 15.5.9(@babel/core@8.1.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)

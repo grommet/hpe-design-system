@@ -15,6 +15,7 @@
     "grommet": "catalog:grommet-stable",
     "grommet-icons": "catalog:grommet-stable",
     "hpe-design-tokens": "catalog:",
+    "hpe-design-tokens-workspace": "workspace:hpe-design-tokens@*",
     "next": "15.5.9",
     "prop-types": "catalog:",
     "react": "catalog:",

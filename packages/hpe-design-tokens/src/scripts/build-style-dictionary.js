@@ -538,18 +538,9 @@ try {
               destination: `color.${
                 theme ? `${theme}-${mode}` : `${mode || ''}`
               }.js`,
-              filter: token => filterColor(token, file),
+              filter: token => filterColor(token, file) || filterSurface(token),
               format: 'jsonFlat',
             },
-            ...(isDefaultLight
-              ? [
-                  {
-                    destination: 'surface.default.js',
-                    format: 'jsonFlat',
-                    filter: filterSurface,
-                  },
-                ]
-              : []),
           ],
         },
       },
