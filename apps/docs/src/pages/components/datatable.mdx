@@ -193,11 +193,23 @@ Wrapping should be used when:
 
 ### Handling empty cells
 
-If the value of a cell is empty, use `--` in place of where a value would appear. This visual indicator aids the user in identifying fields that do not have values while also maintaining the scanability across rows and columns.
+Use a consistent representation for empty cells in a table. When the absence of a value has a specific meaning that affects how users interpret or interact with the data, provide an appropriate distinction.
 
-Because the HPE theme does not have borders or background color differences to differentiate between rows and columns, a visual indicator in empty cells is necessary to maintain readability and scanability.
+Avoid introducing multiple empty states unless they provide meaningful value to users.
 
-For empty cells, add an `a11yTitle="No value"` to the Text component that would otherwise render the data to ensure users of assistive technology are informed of the empty state.
+| State | When to use | Recommended representation | Notes |
+| --- | --- | --- | --- |
+| Not set | The value has not been populated. | `--` | <span>Ensure the `--` has a meaningful text alternative for assistive technology (e.g., `aria-label="No value"`). See [Accessibility](#accessibility).</span> |
+| Not applicable | The information isn't relevant to this object. | N/A | Use sparingly. This state is primarily relevant in tables containing different types of records that share the same columns. |
+
+**When to omit a field instead**
+
+Avoid displaying N/A when the information can simply be omitted.
+
+For example:
+
+- **In a DataTable:** A column may be relevant to some records but not others. Use N/A when necessary to communicate that distinction.
+- **In a focused record view:** If a field does not apply to the record, omit it rather than displaying N/A. See more in [NameValueList](/components/namevaluelist).
 
 <Example
   componentName="DataTable"
@@ -452,6 +464,8 @@ When a column has multi-line data, it may improve readability to align the data 
 </Example>
 
 ## Accessibility
+
+Screen readers may announce (`--`) as “dash” or skip it entirely. Ensure that empty cells have a meaningful accessible label. For example, use `aria-label="Value not set"` or `aria-label="No value"` to provide an accessible name, or hide the visual dash with `aria-hidden="true"`.
 
 To ensure screen readers are able to associate a page heading with a given DataTable, apply an `id` to the Heading and `aria-describedBy` to the DataTable, where the same string value is applied to both attributes. When a screen reader reaches the data table, it will announce the Heading content which provides the user with better context about the table data and purpose.
 
