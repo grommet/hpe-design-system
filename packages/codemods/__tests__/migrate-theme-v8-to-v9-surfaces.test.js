@@ -6,7 +6,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
 import transform from '../transforms/migrate-theme-v8-to-v9-surfaces';
 
 const run = (source, parser = 'babel') => {
@@ -19,7 +21,7 @@ const run = (source, parser = 'babel') => {
 };
 
 describe('surface migration', () => {
-  it('uses roles and alternating tones, including aliased imports', () => {
+  it('maps front to tone 1 even when nested and preserves floating roots', () => {
     const source = `import { Page, PageContent, Box as Surface, Layer } from 'grommet';
 const App = () => <Page background="background-back"><PageContent>
   <Surface background="background-front">
@@ -30,69 +32,275 @@ const App = () => <Page background="background-back"><PageContent>
   </Layer>
 </PageContent></Page>;`;
     const { output, records } = run(source);
-    expect(output).not.toContain('background-back');
+    expect(output).toContain('<Page background="background-surface-base">');
     expect(output).toContain('background-surface-tone-1');
-    expect(output).toContain('background-surface-tone-2');
+    expect(output).not.toContain('background-surface-tone-2');
     expect(output).toContain('background-surface-floating');
     expect(records).toHaveLength(5);
     expect(run(output).output).toBeNull();
   });
 
-  it('does not guess about collection containers, custom wrappers, or spreads', () => {
+  it('maps front across collection containers, custom wrappers and spreads', () => {
     const source = `import { Page, Box, DataTable } from 'grommet';
 const App = () => <Page><Box background="background-front" pad="medium" round="small"><DataTable /></Box>
   <Custom><Box background="background-front" /></Custom>
   <Box background="background-front" {...props} />
 </Page>;`;
     const { output, records } = run(source);
-    expect(output).toBeNull();
+    expect(output).toContain('<Custom><Box background="background-surface-tone-1" /></Custom>');
+    expect(output).toContain('<Box background="background-surface-tone-1" {...props} />');
     expect(records).toHaveLength(3);
-    expect(records.every(record => record.action === 'review')).toBe(true);
+    expect(records.every(record => record.action === 'mapped-background' && record.assumed)).toBe(true);
   });
 
-  it('handles TS generics and reports dynamic values without changing them', () => {
+  it('maps unproven front and back defaults while preserving spreads and object options', () => {
+    const source = `import { Box } from 'grommet';
+const Front = props => <Box background="background-front" {...props} />;
+const Back = props => <Box {...props} background={{ color: 'background-back', dark: true }} />;`;
+    const { output, records } = run(source);
+    expect(output).toContain('background="background-surface-tone-1" {...props}');
+    expect(output).toMatch(/\{\.\.\.props\} background=\{\{\s*color: ["']background-surface-base["'],\s*dark: true\s*\}\}/);
+    expect(records).toHaveLength(2);
+    expect(records.every(record => record.assumed && record.reason.includes('review'))).toBe(true);
+    expect(run(output).output).toBeNull();
+  });
+
+  it('keeps role-based handling for non-root back while mapping all front to tone 1', () => {
+    const source = `import { Page, Box } from 'grommet';
+const Known = props => <Page><Box background="background-back"><Box background="background-front" {...props} /></Box></Page>;
+const Unknown = () => <Box background="background-front"><Box background="background-front" /></Box>;`;
+    const { output, records } = run(source);
+    expect(output).toContain('<Page><Box background="background-surface-tone-1"><Box background="background-surface-tone-1" {...props} /></Box></Page>');
+    expect(output).toContain('<Box background="background-surface-tone-1"><Box background="background-surface-tone-1" /></Box>');
+    expect(records.map(record => !!record.assumed)).toEqual([false, true, true, true]);
+  });
+
+  it('maps conditional front values and reports unresolved non-root back values', () => {
     const source = `import { Page, Box } from 'grommet';
 const value = <T>(x: T) => x;
 const App = () => <Page><Box background={active ? 'background-front' : 'background-back'} /></Page>;`;
     const { output, records } = run(source, 'tsx');
-    expect(output).toBeNull();
-    expect(records).toHaveLength(1);
-    expect(records.every(record => record.action === 'review')).toBe(true);
+    expect(output).toMatch(/active \? ["']background-surface-tone-1["'] : ["']background-back["']/);
+    expect(records.map(record => record.action)).toEqual(['mapped-background', 'review']);
   });
 
-  it('reports native and custom collection boundaries for review', () => {
+  it('maps front for native and custom collection boundaries', () => {
     const source = `import { Page, Box } from 'grommet';
 const App = () => <Page>
   <Box background="background-front"><form /></Box>
   <Box background="background-front"><CustomContent /></Box>
 </Page>;`;
     const { output, records } = run(source);
-    expect(output).toBeNull();
+    expect(output.match(/background-surface-tone-1/g)).toHaveLength(2);
     expect(records).toHaveLength(2);
-    expect(records.every(record => record.action === 'review')).toBe(true);
+    expect(records.every(record => record.assumed)).toBe(true);
   });
 
-  it('does not interpret computed keys or duplicate props as static backgrounds', () => {
+  it('reviews computed keys but maps explicit duplicate background props', () => {
     const source = `import { Page, Box } from 'grommet';
 const App = () => <Page>
   <Box background={{ [color]: 'background-front' }} />
   <Box background="background-front" background="other" />
 </Page>;`;
     const { output, records } = run(source);
-    expect(output).toBeNull();
+    expect(output).toContain('background="background-surface-tone-1" background="other"');
     expect(records).toHaveLength(2);
-    expect(records.every(record => record.action === 'review')).toBe(true);
+    expect(records.map(record => record.action)).toEqual(['review', 'mapped-background']);
   });
 
-  it('does not transform shadowed imports or discard background object options', () => {
+  it('reviews shadowed root imports and retains background object options', () => {
     const source = `import { Page, Card } from 'grommet';
 const Shadowed = ({ Page }) => <Page background="background-back" />;
 const App = () => <Page><Card background={{ color: 'background-front', dark: true }} /></Page>;`;
     const { output, records } = run(source);
-    expect(output).toBeNull();
+    expect(output).toContain('<Page background="background-back" />');
+    expect(output).toContain('background-surface-tone-1');
+    expect(output).toContain('dark: true');
     expect(records).toHaveLength(2);
-    expect(records.every(record => record.action === 'review')).toBe(true);
+    expect(records.map(record => record.action)).toEqual(['review', 'mapped-background']);
   });
+
+  it('maps root back in static and conditional values without touching unrelated literals', () => {
+    const source = `import { Grommet as App, Main, Page, PageContent, Box } from 'grommet';
+const label = 'background-front';
+const AppView = () => <App background={enabled ? 'background-back' : undefined}>
+  <Box background="background-back"><Main background="background-back">
+    <Page background={{ color: 'background-back', dark: true }}>
+      <PageContent background="background-back" />
+    </Page>
+  </Main></Box>
+</App>;
+const CustomView = () => <Custom background={active ? 'background-front' : other} label="background-front" />;`;
+    const { output, records } = run(source);
+    expect(output.match(/background-surface-base/g)).toHaveLength(5);
+    expect(output).toMatch(/enabled \? ["']background-surface-base["'] : undefined/);
+    expect(output).toMatch(/active \? ["']background-surface-tone-1["'] : other/);
+    expect(output).toContain("const label = 'background-front'");
+    expect(output).toContain('label="background-front"');
+    expect(records.filter(record => record.action === 'mapped-background')).toHaveLength(6);
+    expect(records.filter(record => record.action === 'review')).toHaveLength(3);
+    expect(run(output).output).toBeNull();
+  });
+
+  it('does not rewrite a legacy token passed to an opaque background function', () => {
+    const source = `const View = () => <Custom background={resolve('background-front')} />;`;
+    const { output, records } = run(source);
+    expect(output).toBeNull();
+    expect(records).toHaveLength(1);
+    expect(records[0].action).toBe('review');
+  });
+
+  it('maps static template strings and light/dark color values without changing other options', () => {
+    const source = "const View = () => <Custom background={{ color: { light: `background-front`, dark: 'background-front' }, image: 'background-front' }} />;";
+    const { output, records } = run(source);
+    expect(output).toContain('`background-surface-tone-1`');
+    expect(output).toMatch(/dark: ["']background-surface-tone-1["']/);
+    expect(output).toContain("image: 'background-front'");
+    expect(records.filter(record => record.action === 'mapped-background')).toHaveLength(2);
+    expect(records.filter(record => record.action === 'review')).toHaveLength(1);
+    expect(run(output).output).toBeNull();
+  });
+
+  it('maps floating backgrounds on custom and nested components but leaves other references alone', () => {
+    const source = `import { Box } from 'grommet';
+const label = 'background-floating';
+const View = props => <Box background="background-front">
+  <Box background={{ color: 'background-floating', dark: true }} {...props}><Custom /></Box>
+  <Custom background={active ? 'background-floating' : \`background-floating\`} />
+</Box>;`;
+    const { output, records } = run(source);
+    expect(output.match(/background-surface-floating/g)).toHaveLength(3);
+    expect(output).toContain("const label = 'background-floating'");
+    expect(output).toContain('dark: true');
+    expect(records.filter(record => record.original === 'background-floating' &&
+      record.action === 'mapped-background')).toHaveLength(3);
+    expect(records.filter(record => record.original === 'background-floating' &&
+      record.action === 'review')).toHaveLength(1);
+    expect(run(output).output).toBeNull();
+  });
+
+  it('generates a portable prompt from an applied report without modifying sources', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
+    try {
+      const source = `import { Page } from 'grommet'; export const App = () => <Page background="background-back" />;`;
+      const file = path.join(dir, 'input.jsx');
+      const report = path.join(dir, 'applied.md');
+      const output = path.join(dir, 'prompt.md');
+      const cli = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
+      fs.writeFileSync(file, source);
+      const invoke = (...args) => spawnSync(process.execPath, [cli, 'migrate-theme-v8-to-v9-surfaces', file, ...args], { encoding: 'utf8' });
+      expect(invoke('--report', report).status).toBe(0);
+      const appliedSource = fs.readFileSync(file, 'utf8');
+      const generated = invoke('--report', report, '--generate-prompt', output);
+      expect(generated.status, generated.stderr).toBe(0);
+      const prompt = fs.readFileSync(output, 'utf8');
+      expect(prompt).toContain(JSON.stringify(file));
+      expect(prompt).toContain(JSON.stringify(report));
+      expect(prompt).toContain(JSON.stringify(path.join(dir, 'prompt-audit.md')));
+      expect(prompt).toContain(JSON.stringify(path.join(dir, 'prompt-audit.json')));
+      expect(prompt).toContain('start uncontained');
+      expect(prompt).toContain('The JSON audit must use this structure');
+      expect(prompt).toContain('color-use-surface-tokens-by-role');
+      expect(prompt).toContain('layout-contain-only-when-needed');
+      expect(prompt).toContain('Review mapped and removed backgrounds');
+      expect(prompt).not.toContain('knowledge/core');
+      for (const [file, id] of [
+        ['../../../knowledge/core/data/foundations/color.yaml', 'color-use-surface-tokens-by-role'],
+        ['../../../knowledge/core/data/foundations/layout.yaml', 'layout-contain-only-when-needed'],
+      ]) {
+        const foundation = parse(fs.readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8'));
+        const rule = foundation.rules.find(item => item.id === id);
+        expect(prompt).toContain(rule.statement.trim());
+        expect(prompt).toContain(rule.rationale.trim());
+      }
+      expect(fs.readFileSync(file, 'utf8')).toBe(appliedSource);
+      expect(invoke('--report', report, '--generate-prompt', output).status).not.toBe(0);
+      expect(fs.readFileSync(output, 'utf8')).toBe(prompt);
+      expect(invoke('--report', report, '--generate-prompt', path.join(dir, 'extra.md'), '--dry').status).not.toBe(0);
+      expect(invoke('--report', report, '--generate-prompt', report).status).not.toBe(0);
+      expect(invoke('--generate-prompt', path.join(dir, 'missing-report.md')).status).not.toBe(0);
+      const wrongTransform = spawnSync(process.execPath, [
+        cli, 'migrate-theme-v6-to-v7', file, '--report', report,
+        '--generate-prompt', path.join(dir, 'wrong-transform.md'),
+      ], { encoding: 'utf8' });
+      expect(wrongTransform.status).not.toBe(0);
+      expect(fs.readFileSync(file, 'utf8')).toBe(appliedSource);
+      fs.writeFileSync(report.replace(/\.md$/, '.json'), JSON.stringify({ mode: 'dry', records: [] }));
+      const dry = invoke('--report', report, '--generate-prompt', path.join(dir, 'dry.md'));
+      expect(dry.status).not.toBe(0);
+      expect(dry.stderr).toContain('applied surface migration report');
+      expect(fs.existsSync(path.join(dir, 'dry.md'))).toBe(false);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('extracts fresh rules into the package and fails packing when a rule is missing', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-package-test-'));
+    try {
+      const sourcePackage = fileURLToPath(new URL('..', import.meta.url));
+      const packageDir = path.join(dir, 'packages', 'codemods');
+      const knowledgeDir = path.join(dir, 'knowledge', 'core', 'data', 'foundations');
+      fs.mkdirSync(packageDir, { recursive: true });
+      fs.mkdirSync(knowledgeDir, { recursive: true });
+      fs.mkdirSync(path.join(dir, 'node_modules'));
+      const require = createRequire(import.meta.url);
+      fs.symlinkSync(
+        path.dirname(require.resolve('yaml/package.json')),
+        path.join(dir, 'node_modules', 'yaml'),
+        'dir',
+      );
+      fs.copyFileSync(path.join(sourcePackage, 'package.json'), path.join(packageDir, 'package.json'));
+      for (const entry of ['bin', 'migration_guides', 'transforms']) {
+        fs.cpSync(path.join(sourcePackage, entry), path.join(packageDir, entry), { recursive: true });
+      }
+      for (const file of ['color.yaml', 'layout.yaml']) {
+        fs.copyFileSync(
+          fileURLToPath(new URL(`../../../knowledge/core/data/foundations/${file}`, import.meta.url)),
+          path.join(knowledgeDir, file),
+        );
+      }
+      const colorFile = path.join(knowledgeDir, 'color.yaml');
+      const color = fs.readFileSync(colorFile, 'utf8');
+      fs.writeFileSync(colorFile, color.replace('Use the four surface tokens', 'Use the four fixture surface tokens'));
+      const pack = () => spawnSync('npm', ['pack', '--json', '--pack-destination', dir], {
+        cwd: packageDir, encoding: 'utf8',
+      });
+      const packed = pack();
+      expect(packed.status, packed.stderr).toBe(0);
+      expect(fs.existsSync(path.join(packageDir, 'migration_guides', 'surface-migration-rules.json'))).toBe(false);
+      const tarball = path.join(dir, JSON.parse(packed.stdout)[0].filename);
+      const installDir = path.join(dir, 'installed');
+      fs.mkdirSync(installDir);
+      const unpacked = spawnSync('tar', ['-xzf', tarball, '-C', installDir], { encoding: 'utf8' });
+      expect(unpacked.status, unpacked.stderr).toBe(0);
+
+      const layoutFile = path.join(knowledgeDir, 'layout.yaml');
+      fs.writeFileSync(layoutFile, fs.readFileSync(layoutFile, 'utf8')
+        .replace('layout-contain-only-when-needed', 'layout-removed'));
+      const missing = pack();
+      expect(missing.status).not.toBe(0);
+      expect(missing.stderr).toContain('layout-contain-only-when-needed');
+      expect(fs.existsSync(path.join(packageDir, 'migration_guides', 'surface-migration-rules.json'))).toBe(false);
+      fs.renameSync(path.join(dir, 'knowledge'), path.join(dir, 'offline-knowledge'));
+
+      const target = path.join(dir, 'input.jsx');
+      const report = path.join(dir, 'applied.md');
+      const prompt = path.join(dir, 'prompt.md');
+      fs.writeFileSync(target, 'export const value = 1;');
+      fs.writeFileSync(report, '# Applied report');
+      fs.writeFileSync(path.join(dir, 'applied.json'), JSON.stringify({ mode: 'apply', records: [] }));
+      const cli = path.join(installDir, 'package', 'bin', 'cli.js');
+      const generated = spawnSync(process.execPath, [
+        cli, 'migrate-theme-v8-to-v9-surfaces', target, '--report', report,
+        '--generate-prompt', prompt,
+      ], { encoding: 'utf8' });
+      expect(generated.status, generated.stderr).toBe(0);
+      expect(fs.readFileSync(prompt, 'utf8')).toContain('Use the four fixture surface tokens');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 30000);
 
   it('creates both reports, preserves sources in dry mode, and protects existing reports', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-codemod-test-'));
@@ -106,7 +314,7 @@ const App = () => <Page><Card background={{ color: 'background-front', dark: tru
       const dry = invoke('--dry', '--report', report);
       expect(dry.status, dry.stderr).toBe(0);
       expect(fs.readFileSync(file, 'utf8')).toBe(source);
-      expect(JSON.parse(fs.readFileSync(report.replace(/\.md$/, '.json'), 'utf8')).records[0].action).toBe('removed-background');
+      expect(JSON.parse(fs.readFileSync(report.replace(/\.md$/, '.json'), 'utf8')).records[0].action).toBe('mapped-background');
       expect(fs.readFileSync(report, 'utf8')).toContain('Mode: dry');
       const blocked = invoke('--report', report);
       expect(blocked.status).not.toBe(0);

@@ -101,18 +101,24 @@ npx hpe-design-system-codemods migrate-theme-v6-to-v7 src/ --dry
 
 ### migrate-theme-v8-to-v9-surfaces
 
-Migrates locally identifiable page, floating, and nested surfaces. Other cases
-are reported for manual review; the transform never removes containment or
-padding automatically.
+Maps `background-front` in background props to `background-surface-tone-1`
+and `background-floating` to `background-surface-floating`, as well as
+identifiable page-root `background-back` to `background-surface-base`.
+It also migrates some other locally identifiable surfaces. Review the report,
+especially nested surfaces; containment and padding are never removed.
 
 ```bash
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --scan
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --dry --report .tmp/preview.md
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tmp/applied.md
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tmp/applied.md --generate-prompt .tmp/surface-review.md
 ```
 
-Each invocation writes a Markdown report and an adjacent JSON report. Existing
-reports are protected unless `--overwrite-report` is supplied. See the
+The final command generates an agent handoff from the applied report without
+rerunning the migration. Give the agent access to the target, report, and
+prompt. Migration invocations write Markdown and JSON reports; existing
+reports are protected unless `--overwrite-report` is supplied. Prompt files
+are never overwritten. See the
 [surface migration guide](migration_guides/MIGRATE_THEME_V8_TO_V9_SURFACES.md)
 for decisions and limitations.
 

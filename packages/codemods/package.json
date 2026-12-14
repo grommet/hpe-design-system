@@ -21,12 +21,15 @@
     "hpe-design-system-codemods": "bin/cli.js"
   },
   "scripts": {
+    "prepack": "node bin/surface-rules.js prepare",
+    "postpack": "node bin/surface-rules.js clean",
     "test": "vitest run"
   },
   "dependencies": {
     "jscodeshift": "^17.4.0"
   },
   "devDependencies": {
-    "vitest": "^3.2.7"
+    "vitest": "^3.2.7",
+    "yaml": "^2.9.1"
   }
 }

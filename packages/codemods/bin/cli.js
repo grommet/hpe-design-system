@@ -51,6 +51,7 @@ const printHelp = () => {
     '  --quote    Set quote style (single or double). Default is double',
     '  --report   Markdown report path for surface migration (JSON alongside)',
     '  --overwrite-report  Replace existing surface migration reports',
+    '  --generate-prompt <path>  Generate a review prompt from an applied surface report',
     '  --help     Show this help message',
     '',
     'Example usage:',
@@ -97,6 +98,20 @@ if (!transforms[transform]) {
   console.error(`Unknown transform: ${transform}`);
   printHelp();
   process.exit(1);
+}
+
+if (args.includes('--generate-prompt')) {
+  if (transform !== 'migrate-theme-v8-to-v9-surfaces') {
+    console.error('--generate-prompt is only supported for the surface migration');
+    process.exit(1);
+  }
+  try {
+    require('./generate-surface-prompt')(target, args.slice(2));
+  } catch (error) {
+    console.error(`Prompt generation failed: ${error.message}`);
+    process.exitCode = 1;
+  }
+  return;
 }
 
 // Handle --dry flag
