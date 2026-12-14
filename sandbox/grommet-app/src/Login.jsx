@@ -18,7 +18,7 @@ export const Login = ({ setAuthenticated }) => {
   return (
     <Page>
       <PageContent pad={{ vertical: 'xlarge' }} align="center">
-        <ContentPane background="background-front" pad="medium" round="xlarge">
+        <ContentPane background="background-surface-tone-1" pad="medium" round="xlarge">
           <Box gap="medium">
             <Box>
               <Heading margin="none">HPE Design System Demo</Heading>

@@ -79,6 +79,7 @@ export const Form = () => {
           )}
         </Box>
         <ContentPane
+          containOnModern={false}
           width={{ min: 'medium', max: 'medium' }}
           heading="Create a new character"
           level={2}

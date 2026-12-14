@@ -30,7 +30,7 @@ function Sustainability() {
   return (
     <Grid columns={['medium', 'flex']}>
       <Box
-        background="background-front"
+        background="background-surface-tone-1"
         border={{ side: 'right', color: 'border-weak' }}
         pad="xsmall"
         gap="xsmall"

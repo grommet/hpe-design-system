@@ -40,6 +40,7 @@ const EmptyStatePage = ({ ...rest }) => {
           }
         />
         <ContentPane
+          containOnModern={false}
           heading="Las Vegas"
           level={2}
           actions={undefined}

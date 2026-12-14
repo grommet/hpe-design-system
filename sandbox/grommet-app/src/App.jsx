@@ -51,8 +51,11 @@ const App = () => {
     else localStorage.setItem('backgroundBack', 'false');
   }, [backgroundBack]);
 
-  const contextValue = useMemo(() => ({ backgroundBack }), [backgroundBack]);
   const [activeTheme, setActiveTheme] = useSessionStorage('activeTheme', Object.keys(themes)[0]);
+  const contextValue = useMemo(
+    () => ({ backgroundBack, modernSurfaces: ['v3', 'qa'].includes(activeTheme) }),
+    [backgroundBack, activeTheme],
+  );
   const { theme: qaTheme } = useThemePreview();
   const theme = useMemo(
     () => (activeTheme === 'qa' ? qaTheme : themes[activeTheme]),
@@ -84,7 +87,7 @@ const App = () => {
   return (
     <Grommet
       theme={theme}
-      background={backgroundBack ? 'background-back' : undefined}
+      background={backgroundBack && !contextValue.modernSurfaces ? 'background-back' : undefined}
       full="min"
       themeMode={darkMode ? 'dark' : 'light'}
       options={{

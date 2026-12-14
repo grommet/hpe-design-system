@@ -108,7 +108,7 @@ export const Dashboard = () => {
             gap="medium"
           >
             <Notifications />
-            <Box background="background-front" round="medium" pad="medium">
+            <Box background="background-surface-tone-1" round="medium" pad="medium">
               Locations
             </Box>
           </Grid>
