@@ -16,6 +16,7 @@ import {
   GridPreview,
   HeaderPreview,
   LayerPreview,
+  MainPreview,
   MaskedInputPreview,
   MenuPreview,
   NameValueListPreview,
@@ -1053,6 +1054,9 @@ export const components = [
     seoDescription:
       'The Main component is where you define the location and layout of the primary context of your content.',
     sections: [],
+    preview: {
+      component: () => <MainPreview />,
+    },
     relatedContent: ['Header', 'Footer', 'Grid', 'Box'],
     tags: [
       'layouts',

@@ -31,6 +31,7 @@ export * from './grid';
 export * from './grid-fundamentals';
 export * from './header';
 export * from './layer';
+export * from './main';
 export * from './maskedinput';
 export * from './menu';
 export * from './namevaluelist';
