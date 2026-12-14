@@ -8,6 +8,7 @@ import {
   DataHowTo,
   DataHowToAddAdditionalControls,
   GridPreview,
+  PreviewIcon,
 } from '../../examples/cardPreviews';
 
 export const learn = [
@@ -95,7 +96,7 @@ export const learn = [
     description:
       'Documentation on availability properties and property types for Grommet components.',
     preview: {
-      component: () => <Grommet size="xxlarge" color="plain" />,
+      component: () => <PreviewIcon icon={Grommet} color="plain" />,
     },
     seoDescription:
       'Documentation on availability properties and property types for Grommet components.',
