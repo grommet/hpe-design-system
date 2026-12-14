@@ -18,6 +18,7 @@ Use these when working in `knowledge/code-connect/` or when mapping Figma compon
 | Skill              | Use it when                                                                                                      | Main output                                  |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
 | `foundation-rules` | You are building a page from a reference, validating a design or build against the design system, or explaining why a foundation rule exists | A checklist-driven build or a rule id / result / evidence report |
+| `run-surface-color-migration` | You are migrating one example, story or page from the earlier background design tokens to the Landmark surface design tokens | The migrated target and a report of what changed |
 
 ## General Customization Skills
 
