@@ -2,7 +2,7 @@ id: page
 name: Page
 description:
   Page layout container inside Main that provides consistent responsive margins
-  and background for its PageContent.
+  for its PageContent.
 importPath: grommet
 framework: react
 props:
@@ -14,7 +14,9 @@ props:
   - name: background
     type: string
     required: false
-    description: Background color token (use 'background-back' for page backgrounds)
+    description:
+      'Background color token. Leave unset: the theme supplies the page
+      background.'
   - name: pad
     type: string | object
     required: false
@@ -24,7 +26,6 @@ usage:
     - Always place Page inside Main, with PageContent nested inside Page. When
       the application shell already renders Main, reuse it rather than adding
       another Main in the routed page.
-    - Use background='background-back' for proper visual hierarchy.
     - Pair with PageContent and PageHeader for structure.
     - Choose kind based on content density.
   whenToAvoid:
@@ -33,14 +34,13 @@ usage:
     - Do not nest Page inside Page.
     - Do not place the application's Main, global Header, or navigation inside
       Page.
+    - Do not set background on Page. The theme supplies the page background.
 examples:
   - description: Standard Page
-    code:
-      "<Page background=\"background-back\">\n  <PageContent>\n    <PageHeader title=\"\
+    code: "<Page>\n  <PageContent>\n    <PageHeader title=\"\
       Dashboard\" />\n    {/* Page content */}\n  </PageContent>\n</Page>"
   - description: Narrow Page
-    code:
-      "<Page kind=\"narrow\" background=\"background-back\">\n  <PageContent>\n\
+    code: "<Page kind=\"narrow\">\n  <PageContent>\n\
       \    <PageHeader title=\"Settings\" />\n    {/* Narrow content */}\n  </PageContent>\n\
       </Page>"
 variants:
@@ -51,7 +51,7 @@ variants:
     when:
       Dashboards, list views, detail views, and any content that benefits from a
       comfortable line length at desktop widths.
-    example: <Page background="background-back"><PageContent>{/* content */}</PageContent></Page>
+    example: <Page><PageContent>{/* content */}</PageContent></Page>
   - name: narrow
     description:
       Narrower max-width optimised for focused reading and single-column
@@ -59,9 +59,7 @@ variants:
     when:
       Settings pages, profile forms, sign-in flows, and any content where a single-column
       reading layout reduces cognitive load.
-    example:
-      <Page kind="narrow" background="background-back"><PageContent>{/* content
-      */}</PageContent></Page>
+    example: <Page kind="narrow"><PageContent>{/* content */}</PageContent></Page>
   - name: full
     description:
       Edge-to-edge layout with no side margins. Content fills the full viewport

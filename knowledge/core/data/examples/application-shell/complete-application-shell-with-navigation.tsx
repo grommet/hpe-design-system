@@ -13,10 +13,6 @@ export const AppShell = ({
   contextContent,
   setContextContent
 }) => {
-  const mainRound = contextContent
-    ? { corner: 'top', size: 'small' }
-    : { corner: 'top-left', size: 'small' };
-
   return (
     <Grid
       areas={gridAreas}
@@ -28,7 +24,7 @@ export const AppShell = ({
         gridArea="nav"
         as="aside"
         aria-label="navigation"
-        background="background-front"
+        background="background-surface-tone-1"
       >
         {navigationMenu}
       </Box>
@@ -40,14 +36,14 @@ export const AppShell = ({
           <Text weight="bold">My App</Text>
         </Button>
       </Header>
-      <Main gridArea="main" background="background-back" round={mainRound}>
+      <Main gridArea="main">
         {mainContent}
       </Main>
       {contextContent && (
         <Box
           gridArea="context-pane"
           as="aside"
-          background="background-front"
+          background="background-surface-tone-1"
           width={{ min: 'small' }}
         >
           <Header pad={{ vertical: '3xsmall', left: 'medium', right: 'xsmall' }}>

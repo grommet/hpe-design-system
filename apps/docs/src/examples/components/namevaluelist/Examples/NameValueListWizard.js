@@ -10,8 +10,8 @@ import {
   ResponsiveContext,
   Text,
 } from 'grommet';
+import { CancellationLayer } from '@shared/aries-core';
 import {
-  CancellationLayer,
   WizardContext,
   WizardHeader,
   StepContent,
@@ -27,6 +27,8 @@ const data = {
   'Initiated by': 'Jane Cooper',
   'Domain name': 'https://att.com',
 };
+
+const defaultFormValues = {};
 
 const StepThree = () => (
   <Box gap="xsmall" pad={{ vertical: 'medium' }}>
@@ -74,7 +76,7 @@ export const NameValueListWizard = ({ containerRef }) => {
 
   // store form values in state so they persist
   // when user goes back a step
-  const [formValues, setFormValues] = useState({});
+  const [formValues, setFormValues] = useState(defaultFormValues);
 
   // controls state of cancel layer
   const [open, setOpen] = useState(false);
@@ -134,7 +136,11 @@ export const NameValueListWizard = ({ containerRef }) => {
       {open && (
         <CancellationLayer
           target={containerRef && containerRef.current}
+          title="Wizard Title"
           onSetOpen={setOpen}
+          full={['xsmall', 'small'].includes(size)}
+          onClickOutside={() => setOpen(false)}
+          onExit={() => setFormValues(defaultFormValues)}
         />
       )}
     </WizardContext.Provider>

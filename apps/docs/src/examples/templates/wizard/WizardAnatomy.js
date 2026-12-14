@@ -4,8 +4,8 @@ import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import { ThemeContext } from 'styled-components';
 import { Box, Diagram, Grid, Form, ResponsiveContext, Stack } from 'grommet';
+import { CancellationLayer } from '@shared/aries-core';
 import {
-  CancellationLayer,
   StepFooter,
   StepHeader,
   WizardContext,
@@ -212,7 +212,16 @@ const WizardExample = ({ containerRef, ...rest }) => {
           <StepFooter nextId="next-step" id="step-footer" />
         </Box>
       </Box>
-      {open && <CancellationLayer target={ref?.current} onSetOpen={setOpen} />}
+      {open && (
+        <CancellationLayer
+          target={ref?.current}
+          title="Wizard Title"
+          onSetOpen={setOpen}
+          full={['xsmall', 'small'].includes(breakpoint)}
+          onClickOutside={() => setOpen(false)}
+          onExit={() => setFormValues(defaultFormValues)}
+        />
+      )}
     </WizardContext.Provider>
   );
 };

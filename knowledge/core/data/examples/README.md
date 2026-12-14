@@ -36,7 +36,7 @@ examples:
 
 ## Key Principles
 
-- **No hardcoded values** — all examples use Grommet props + HPE design tokens (`pad="medium"`, `background="background-front"`)
+- **No hardcoded values** — all examples use Grommet props + HPE design tokens (`pad="medium"`, `background="background-surface-tone-1"`)
 - **Copy-paste ready** — developers can use these as starting points when building with the design system
 - **AI-friendly** — context generator includes full example code in responses to help AI agents understand composition patterns
 - **Pattern-aligned** — each example demonstrates the documented pattern's "problem/solution/usage" rules

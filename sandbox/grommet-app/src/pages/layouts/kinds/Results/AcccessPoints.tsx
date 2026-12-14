@@ -10,10 +10,10 @@ import { MoreVertical } from '@hpe-design/icons-grommet';
 export const AcccessPoints = () => {
   const skeleton = useContext(SkeletonContext);
   return skeleton ? (
-    <Skeleton height="small" />
+    <Skeleton height="xsmall" />
   ) : (
     <Box align="center" gap="medium">
-      <Box direction="row" justify="between" gap="small" fill="horizontal">
+      <Box direction="row" justify="between" gap="xsmall" fill="horizontal">
         <Text>Denver Access Points, last 24 hours</Text>
         <Menu icon={<MoreVertical />} items={[]} />
       </Box>
@@ -39,17 +39,17 @@ export const AcccessPoints = () => {
             property: [
               {
                 property: 'storage',
-                thickness: 'small',
+                thickness: 'xsmall',
                 color: 'graph-0',
               },
               {
                 property: 'compute',
-                thickness: 'small',
+                thickness: 'xsmall',
                 color: 'graph-1',
               },
               {
                 property: 'networking',
-                thickness: 'small',
+                thickness: 'xsmall',
                 color: 'graph-2',
               },
             ],

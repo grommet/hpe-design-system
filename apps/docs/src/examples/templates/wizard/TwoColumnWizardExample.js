@@ -21,8 +21,8 @@ import {
   Stakeholder,
   UserAdd,
 } from '@hpe-design/icons-grommet';
+import { CancellationLayer } from '@shared/aries-core';
 import {
-  CancellationLayer,
   Error,
   WizardContext,
   WizardHeader,
@@ -256,7 +256,11 @@ export const TwoColumnWizardExample = ({ containerRef }) => {
       {open && (
         <CancellationLayer
           target={containerRef && containerRef.current}
+          title="Wizard Title"
           onSetOpen={setOpen}
+          full={['xsmall', 'small'].includes(size)}
+          onClickOutside={() => setOpen(false)}
+          onExit={() => setFormValues(defaultFormValues)}
         />
       )}
     </WizardContext.Provider>
