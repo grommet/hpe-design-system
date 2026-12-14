@@ -9,12 +9,13 @@ const Bar = props => (
     background="decorative-neutral"
     pad={{ vertical: '4xsmall' }}
     responsive={false}
+    round="xsmall"
     {...props}
   />
 );
 
-// The tutorial builds a hero section: a heading and text on one side and
-// an image on the other.
+// The tutorial builds a hero section: a heading and text at the top left
+// and an image on the right.
 export const BoxModelPreview = () => (
   <Box aria-hidden="true" fill pad="small">
     <Box
@@ -25,7 +26,7 @@ export const BoxModelPreview = () => (
       pad="medium"
       round="small"
     >
-      <Box flex gap="xsmall" justify="center" responsive={false}>
+      <Box flex gap="xsmall" responsive={false}>
         <Bar width="50%" />
         <Bar />
         <Bar width="75%" />
