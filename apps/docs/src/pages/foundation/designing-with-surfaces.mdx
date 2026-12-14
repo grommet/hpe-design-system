@@ -1,3 +1,9 @@
+import { Example } from '../../layouts';
+import { OverviewDashboard } from '@shared/aries-core/src/js/examples/dashboards/overview/OverviewDashboard';
+import { DevicesCollection } from '@shared/aries-core/src/js/examples/data-collections/devices/DevicesCollection';
+import { SubscriptionDetails } from '@shared/aries-core/src/js/examples/data-collections/subscription-details';
+import { AddResourceWizard } from '@shared/aries-core/src/js/examples/wizard/add-resource';
+
 Surfaces are what a page is built from: the page itself, the containers on it, and anything floating above it. This page covers how to choose between them. For what surfaces are for and the model behind them, see [Understanding surfaces](/foundation/surfaces). To move an existing design onto the surface design tokens, see [design token versioning](/design-tokens/versioning).
 
 ## Applying surfaces
@@ -140,7 +146,24 @@ Whether an element is contained. These are sensible defaults that depend on the 
 
 **Data table:** Uncontained on `background.surface.base`. It sits under its own heading, below the summary cards, so it reads as a section of its own, not as part of their set. The cards and the table do not run into each other, so the table needs no container. See [tables](#tables).
 
-placeholder image
+<Example
+  code={[
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/devices/DevicesCollection.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/devices/PowerDrawCard.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/devices/EnergyByLocationCard.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/devices/CarbonEmissionsCard.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/devices/DevicesTable.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/devices/data.ts',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/patterns/data-collections/SummaryCard/SummaryCard.tsx',
+  ]}
+  github="https://github.com/grommet/hpe-design-system/tree/master/shared/aries-core/src/js/examples/data-collections/devices"
+  showResponsiveControls={['laptop', 'mobile']}
+  template
+  screenContainer
+  width="100%"
+>
+  <DevicesCollection />
+</Example>
 
 ### Simple form
 
@@ -160,7 +183,24 @@ placeholder image
 
 **Options and inputs inside a section:** Uncontained on the section's surface. Each is a form control with its own border, so it takes no tone. See [forms](#forms).
 
-placeholder image
+<Example
+  code={[
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/AddResourceWizard.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/steps.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/FormSection.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/ResourceDetailsStep.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/NetworkingStep.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/ReviewStep.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/wizard/add-resource/data.ts',
+  ]}
+  github="https://github.com/grommet/hpe-design-system/tree/master/shared/aries-core/src/js/examples/wizard/add-resource"
+  showResponsiveControls={['laptop', 'mobile']}
+  template
+  screenContainer
+  width="100%"
+>
+  <AddResourceWizard />
+</Example>
 
 ### Data collection with assistant
 
@@ -178,7 +218,23 @@ placeholder image
 
 **Cards inside the panel:** `background.surface.tone.2`, the tone the panel is not. The same card on the page would take `background.surface.tone.1`, which is why a card's tone is set where the card is placed.
 
-placeholder image
+<Example
+  code={[
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/subscription-details/SubscriptionDetails.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/subscription-details/SubscriptionSummary.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/subscription-details/SubscribedDevices.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/subscription-details/CopilotConversation.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/subscription-details/assistant/CopilotPanel.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/data-collections/subscription-details/data.ts',
+  ]}
+  github="https://github.com/grommet/hpe-design-system/tree/master/shared/aries-core/src/js/examples/data-collections/subscription-details"
+  showResponsiveControls={['laptop', 'mobile']}
+  template
+  screenContainer
+  width="100%"
+>
+  <SubscriptionDetails />
+</Example>
 
 ### Dashboard
 
@@ -192,4 +248,23 @@ placeholder image
 
 **Charts and lists inside a card:** Uncontained on the card's own surface. The card has already drawn the boundary.
 
-placeholder image
+<Example
+  code={[
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/OverviewDashboard.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/health/HealthOverview.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/health/HealthSection.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/WeekAtAGlance.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/CostTrend.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/SlaPerformance.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/NeedsAttention.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/DiscoverServices.tsx',
+    'https://raw.githubusercontent.com/grommet/hpe-design-system/master/shared/aries-core/src/js/examples/dashboards/overview/data.ts',
+  ]}
+  github="https://github.com/grommet/hpe-design-system/tree/master/shared/aries-core/src/js/examples/dashboards/overview"
+  showResponsiveControls={['laptop', 'mobile']}
+  template
+  screenContainer
+  width="100%"
+>
+  <OverviewDashboard />
+</Example>

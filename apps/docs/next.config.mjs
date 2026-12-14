@@ -1,7 +1,11 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
+import { createRequire } from 'node:module';
+import { dirname } from 'node:path';
 import createMDX from '@next/mdx';
 import remarkGfm from 'remark-gfm';
+
+const require = createRequire(import.meta.url);
 
 const withMDX = createMDX({
   extension: /\.mdx?$/,
@@ -31,6 +35,20 @@ const nextConfig = {
   },
   output: 'export',
   transpilePackages: ['@shared/aries-core', '@shared/hooks', 'grommet-theme-hpe'],
+  // Workspace packages such as @shared/aries-core depend on their own copy
+  // of grommet. Resolve every import to this app's copy so that examples
+  // rendered from those packages share its React contexts, for example the
+  // ResponsiveContext that Example sets for its Laptop and Mobile previews.
+  webpack: config => ({
+    ...config,
+    resolve: {
+      ...config.resolve,
+      alias: {
+        ...config.resolve.alias,
+        grommet: dirname(require.resolve('grommet/package.json')),
+      },
+    },
+  }),
 };
 
 export default withMDX(nextConfig);
