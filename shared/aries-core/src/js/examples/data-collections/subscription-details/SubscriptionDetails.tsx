@@ -42,7 +42,6 @@ import { SubscribedDevices } from './SubscribedDevices';
 import { SubscriptionSummary } from './SubscriptionSummary';
 import {
   followUpPrompts,
-  pageBackground,
   subscription,
   surfaceBackground,
 } from './data';
@@ -183,7 +182,7 @@ export const SubscriptionDetails = () => {
 
   return (
     <UserContext.Provider value={contextValue}>
-      <AppContainer background={pageBackground}>
+      <AppContainer>
         {/* The shell fills the viewport and the page scrolls inside Main, so
             the header, navigation, and assistant stay in place. */}
         <Grid columns={columns} rows={rows} areas={areas} height="100vh">
@@ -204,7 +203,7 @@ export const SubscriptionDetails = () => {
               <NavigationMenu
                 items={navigation}
                 open={false}
-                background="background-front"
+                background="background-surface-tone-1"
                 fill="vertical"
                 round="large"
               />

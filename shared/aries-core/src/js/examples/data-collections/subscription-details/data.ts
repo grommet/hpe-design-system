@@ -2,12 +2,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import serversData from './servers.json';
 
-// Use the current theme's surfaces for light and dark mode until the
-// background.surface.* tokens are available.
-export const pageBackground = 'background-back';
-export const surfaceBackground = 'background-front';
+export const surfaceBackground = 'background-surface-tone-1';
 // Surfaces within the panel, such as message bubbles and cards.
-export const raisedBackground = 'background-back';
+export const raisedBackground = 'background-surface-tone-2';
 
 export const subscription = {
   key: 'K386551201',

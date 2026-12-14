@@ -19,6 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const SubscriptionDetailsWithAssistant = {
   name: 'Subscription details with assistant',
   render: () => <SubscriptionDetails />,
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {
