@@ -22,23 +22,34 @@ export const GlobalHeaderPreview = () => {
     <Box
       ref={ref}
       fill
+      align="center"
       background="background-surface-tone-1"
       pad={{ horizontal: 'large', vertical: 'medium' }}
+      responsive={false}
     >
       <Box
         flex
+        fill="horizontal"
+        width={{ max: 'medium' }}
         background="background-surface-tone-2"
         round="xsmall"
         overflow="hidden"
+        responsive={false}
       >
         <PreviewAppHeader />
-        <Grid columns={['flex', 'flex', 'flex']} gap="xsmall" pad="small">
+        <Grid
+          columns={['flex', 'flex', 'flex']}
+          gap="xsmall"
+          pad="small"
+          responsive={false}
+        >
           {[1, 2, 3, 4, 5, 6].map(item => (
             <Box
               key={item}
               background="background-surface-tone-1"
               round="xsmall"
               pad="medium"
+              responsive={false}
             />
           ))}
         </Grid>
