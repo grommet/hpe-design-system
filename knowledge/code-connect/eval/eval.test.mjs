@@ -432,7 +432,7 @@ test('scores and builds from paths with spaces without changing the source path'
     assert.equal(result.status, 0, result.stderr);
     const record = JSON.parse(result.stdout);
     assert.equal(record.build.status, 'pass');
-    assert.equal(record.build.stdout, await realpath(directory));
+    assert.equal(await realpath(record.build.stdout), await realpath(directory));
     assert.deepEqual(record.metrics.hygiene.counts, {
       'hard-coded-color': 1,
       'pixel-value': 1,
