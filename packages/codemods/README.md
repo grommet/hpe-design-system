@@ -14,6 +14,7 @@ npx hpe-design-system-codemods <transform-name> <path> [options]
 
 - **[migrate-grommet-icons-to-hpe](#migrate-grommet-icons-to-hpe)** - Migrate from `grommet-icons` to `@hpe-design/icons-grommet`
 - **[migrate-theme-v6-to-v7](#migrate-theme-v6-to-v7)** - Migrate Grommet HPE theme v6 to v7 t-shirt sizes
+- **[migrate-theme-v8-to-v9-surfaces](#migrate-theme-v8-to-v9-surfaces)** - Review and migrate legacy surface backgrounds
 
 ## Features
 
@@ -95,6 +96,25 @@ npx hpe-design-system-codemods migrate-theme-v6-to-v7 src/ --dry
 // After
 <Box pad="xsmall" margin="xlarge" />
 ```
+
+---
+
+### migrate-theme-v8-to-v9-surfaces
+
+Migrates locally identifiable page, floating, and nested surfaces. Other cases
+are reported for manual review; the transform never removes containment or
+padding automatically.
+
+```bash
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --scan
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --dry --report .tmp/preview.md
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tmp/applied.md
+```
+
+Each invocation writes a Markdown report and an adjacent JSON report. Existing
+reports are protected unless `--overwrite-report` is supplied. See the
+[surface migration guide](migration_guides/MIGRATE_THEME_V8_TO_V9_SURFACES.md)
+for decisions and limitations.
 
 ---
 

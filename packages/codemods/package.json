@@ -10,6 +10,7 @@
   "files": [
     "bin/",
     "transforms/",
+    "migration_guides/",
     "README.md",
     "LICENSE",
     "DOCUMENTATION.md",
