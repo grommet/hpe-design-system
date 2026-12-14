@@ -328,6 +328,7 @@ export const DevicesTable = () => {
         Devices
       </Heading>
       <Data
+        id="devices-data"
         data={devices}
         properties={properties}
         views={views}
