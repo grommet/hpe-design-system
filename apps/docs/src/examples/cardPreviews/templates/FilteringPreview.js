@@ -4,6 +4,7 @@ import React from 'react';
 import { Box, Button } from 'grommet';
 import { Filter } from '@hpe-design/icons-grommet';
 import { useInert } from '@shared/hooks';
+import { PreviewIcon } from './PreviewIcon';
 
 export const FilteringPreview = () => {
   const ref = useInert();
@@ -12,7 +13,7 @@ export const FilteringPreview = () => {
     <Box ref={ref}>
       <Button
         a11yTitle="Filter, 2 filters applied"
-        icon={<Filter size="xxlarge" />}
+        icon={<PreviewIcon icon={Filter} color="icon-strong" />}
         badge={2}
         kind="toolbar"
       />
