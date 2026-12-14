@@ -9,18 +9,36 @@ export const StandardBackgrounds = () => {
     <Grid columns="medium" gap="medium">
       <ContentPane background="background-contrast" gap="xsmall">
         <Text weight="bold">Surfaces</Text>
-        {/* TODO: Replace these placeholder values with surface tokens
-        when available. */}
-        <Box pad="xsmall" round="medium" background="#ffffff" width="xlarge">
+        <Box
+          pad="xsmall"
+          round="medium"
+          background="background-surface-base"
+          width="xlarge"
+        >
           <Text>color.background.surface.base</Text>
         </Box>
-        <Box pad="xsmall" round="medium" background="#f5f5f5" width="xlarge">
+        <Box
+          pad="xsmall"
+          round="medium"
+          background="background-surface-tone-1"
+          width="xlarge"
+        >
           <Text>color.background.surface.tone.1</Text>
         </Box>
-        <Box pad="xsmall" round="medium" background="#ffffff" width="xlarge">
+        <Box
+          pad="xsmall"
+          round="medium"
+          background="background-surface-tone-2"
+          width="xlarge"
+        >
           <Text>color.background.surface.tone.2</Text>
         </Box>
-        <Box pad="xsmall" round="medium" background="#ffffff" width="xlarge">
+        <Box
+          pad="xsmall"
+          round="medium"
+          background="background-surface-floating"
+          width="xlarge"
+        >
           <Text>color.background.surface.floating</Text>
         </Box>
       </ContentPane>
