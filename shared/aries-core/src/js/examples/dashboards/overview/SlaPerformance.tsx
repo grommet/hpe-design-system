@@ -5,7 +5,7 @@ import { Box, List, Tag, Text } from 'grommet';
 import { ChartCard } from '../../../patterns/cards';
 import { MetricValue } from '../../../patterns/MetricValue';
 import type { SlaStatus } from '../../../patterns/status';
-import { slaStats, surfaceBackground, type SlaStat } from './data';
+import { slaStats, type SlaStat } from './data';
 
 const TypedChartCard = ChartCard as ComponentType<
   Partial<ComponentProps<typeof ChartCard>>
@@ -36,7 +36,6 @@ export const SlaPerformance = ({ ...rest }: SlaPerformanceProps) => (
   <TypedChartCard
     title="SLA performance"
     level={3}
-    background={surfaceBackground}
     {...rest}
   >
     <List

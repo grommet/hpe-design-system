@@ -33,7 +33,6 @@ import {
 import { DiscoverServices } from './DiscoverServices';
 import { HealthOverview } from './health/HealthOverview';
 import { WeekAtAGlance } from './WeekAtAGlance';
-import { pageBackground } from './data';
 
 const navigation = [
   { label: 'Workloads', icon: <Cube /> },
@@ -81,7 +80,7 @@ export const OverviewDashboard = () => {
 
   return (
     <UserContext.Provider value={contextValue}>
-      <AppContainer background={pageBackground}>
+      <AppContainer>
         <Grid columns={columns} rows={rows} areas={areas}>
           <Box gridArea="header">
             <OverviewHeader />
@@ -90,7 +89,7 @@ export const OverviewDashboard = () => {
             <Box gridArea="nav" pad="xsmall" flex={false}>
               <NavigationMenu
                 items={navigation}
-                background="background-front"
+                background="background-surface-tone-1"
                 fill="vertical"
                 open={false}
                 round="large"

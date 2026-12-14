@@ -5,11 +5,6 @@ import type {
   SlaStatus,
 } from '../../../patterns/status';
 
-// Use the current theme's surfaces for light and dark mode until the
-// background.surface.* tokens are available.
-export const pageBackground = 'background-back';
-export const surfaceBackground = 'background-front';
-
 // This week at a glance
 export const budget = 265;
 
