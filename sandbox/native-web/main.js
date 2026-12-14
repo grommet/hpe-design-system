@@ -152,9 +152,30 @@ document.querySelector('#app').innerHTML = `
             <td>USA</td>
           </tr>
         </table>
+        <div class="surface-tone-2">
+          <span>Container using surface tone 2</span>
+        </div>
         <div class="scoped-dark-mode" data-mode="dark">
           <span>Scoped dark mode section</span>
           <span style="color: inherit;">Text with inherit for color</span>
+          <div class="surface-swatch-row">
+            <div class="surface-swatch surface-swatch-base">
+              <strong>Surface base</strong>
+              <span>Dark mode</span>
+            </div>
+            <div class="surface-swatch surface-swatch-tone-1">
+              <strong>Surface tone 1</strong>
+              <span>Dark mode</span>
+            </div>
+            <div class="surface-swatch surface-swatch-tone-2">
+              <strong>Surface tone 2</strong>
+              <span>Dark mode</span>
+            </div>
+            <div class="surface-swatch surface-swatch-floating">
+              <strong>Surface floating</strong>
+              <span>Dark mode</span>
+            </div>
+          </div>
           <div class="row gap-small">
             ${Button({ label: 'Default' })}
             ${Button({ label: 'Secondary', kind: 'secondary' })}
