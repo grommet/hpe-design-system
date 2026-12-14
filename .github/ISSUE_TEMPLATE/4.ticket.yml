@@ -1,0 +1,48 @@
+name: Ticket
+description: Plan work with a clear story and acceptance criteria.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use a clear, scannable title. Start with the project and feature when
+        applicable, followed by an action. For example:
+        `[Docs][Button] - Create anatomy diagram for button documentation`.
+  - type: textarea
+    attributes:
+      label: Story
+      description: Explain what needs to change and why. Include who will benefit when relevant.
+      placeholder: As a <who>, I want <what>, so that <why>.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Open questions
+      description: List questions and answers from refinement and development.
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: Acceptance criteria
+      description: List clear, testable outcomes in plain language. Focus on what must be true, not how to implement it.
+      placeholder: |
+        - [ ] Outcome
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Out of scope
+      description: List work that is not included, if needed to avoid confusion.
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: Dependencies
+      description: List any work or decisions that block this ticket.
+    validations:
+      required: false
+  - type: textarea
+    attributes:
+      label: Notes
+      description: Add links, related work, or suggestions for the approach.
+    validations:
+      required: false
