@@ -165,6 +165,7 @@ export const SurfaceSwatch = () => {
     <SwatchGroup>
       <ColorSwatch
         background={getBackgroundValue('hpe.color.background.surface.base')}
+        border="border-weak"
         text="background.surface.base"
       />
       <ColorSwatch
@@ -179,6 +180,7 @@ export const SurfaceSwatch = () => {
       />
       <ColorSwatch
         background={getBackgroundValue('hpe.color.background.surface.tone.2')}
+        border="border-weak"
         text="background.surface.tone.2"
       />
     </SwatchGroup>
