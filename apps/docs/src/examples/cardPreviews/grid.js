@@ -15,8 +15,8 @@ export const GridPreview = () => (
     {[1, 2, 3, 4, 5, 6].map(cell => (
       <Box
         key={cell}
-        background="background-contrast"
-        border={{ color: 'border-default', style: 'dashed' }}
+        background="background-accent-blue-weak"
+        border={{ color: 'border-strong', style: 'dashed' }}
         round="xsmall"
       />
     ))}
