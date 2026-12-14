@@ -201,7 +201,7 @@ svg .border-weak {
 }
 
 .surface-swatch-floating {
-  background: var(--hpe-drop-default-background);
+  background: var(--hpe-color-background-surface-floating);
   box-shadow: var(--hpe-shadow-medium);
 }
 
