@@ -4,24 +4,17 @@ import React from 'react';
 import { Box, Pagination } from 'grommet';
 import { useInert } from '@shared/hooks';
 
-// A placeholder row: a short label and a longer value.
-const Row = () => (
-  <Box direction="row" gap="xsmall" flex={false} responsive={false}>
-    <Box
-      background="decorative-neutral"
-      round="xsmall"
-      pad={{ vertical: '4xsmall' }}
-      width="25%"
-      responsive={false}
-    />
-    <Box
-      flex
-      background="background-surface-tone-2"
-      round="xsmall"
-      pad={{ vertical: '4xsmall' }}
-      responsive={false}
-    />
-  </Box>
+// A placeholder item. Items keep their width, so the third one is cut off, as
+// content is in a region that scrolls sideways. Items have no detail, which
+// leaves the scrollbar as the only bar in the drawing.
+const Item = () => (
+  <Box
+    background="background-surface-tone-2"
+    round="xxsmall"
+    width="40%"
+    flex={false}
+    responsive={false}
+  />
 );
 
 const Region = props => (
@@ -34,7 +27,7 @@ const Region = props => (
   />
 );
 
-// A drawn scrollbar: a track with the thumb at its start.
+// The one scrollbar in the drawing: a track with the thumb at its start.
 const Scrollbar = () => (
   <Box
     background="background-surface-tone-2"
@@ -61,12 +54,17 @@ export const ScrollingPaginationPreview = () => {
   return (
     <Box ref={ref} fill align="center" pad="small" responsive={false}>
       <Box fill width={{ max: 'medium' }} gap="xsmall" responsive={false}>
-        <Region flex gap="xsmall" justify="between">
-          <Box gap="xsmall" responsive={false}>
-            <Row />
-            <Row />
-            <Row />
-            <Row />
+        <Region flex gap="xsmall">
+          <Box
+            flex
+            direction="row"
+            gap="xsmall"
+            overflow="hidden"
+            responsive={false}
+          >
+            <Item />
+            <Item />
+            <Item />
           </Box>
           <Scrollbar />
         </Region>
