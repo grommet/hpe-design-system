@@ -17,12 +17,14 @@ export const DashboardPreview = () => {
   const ref = useInert();
 
   return (
-    <Box ref={ref} fill pad="small">
+    <Box ref={ref} fill align="center" pad="small" responsive={false}>
       <Grid
         fill
+        width={{ max: 'medium' }}
         columns={{ count: 3, size: 'auto' }}
         rows={['flex', 'flex']}
         gap="xsmall"
+        responsive={false}
       >
         {chartColors.map(color => (
           <Box
@@ -31,14 +33,16 @@ export const DashboardPreview = () => {
             round="xsmall"
             pad="xsmall"
             gap="xxsmall"
+            responsive={false}
           >
             <Box
               background="decorative-neutral"
               round="xsmall"
               pad={{ vertical: '4xsmall' }}
               width="50%"
+              responsive={false}
             />
-            <Box flex background={color} round="xxsmall" />
+            <Box flex background={color} round="xxsmall" responsive={false} />
           </Box>
         ))}
       </Grid>
