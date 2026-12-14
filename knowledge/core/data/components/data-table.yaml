@@ -71,6 +71,25 @@ usage:
     - Do not build custom tables with HTML — use DataTable.
     - Do not include too many columns — prioritize important data.
     - Avoid complex nested components in render functions.
+rules:
+  - id: data-table-clickable-row-single-action
+    statement:
+      Use onClickRow and a row hover state only when the row has a single
+      action, such as opening the record's detail view, and contains no other
+      interactive elements, such as links, buttons, or menus.
+    rationale:
+      Combining a clickable row with other interactive elements makes click
+      behavior ambiguous and can create keyboard and screen reader accessibility
+      issues. For example, clicking Delete could also open the record's detail
+      view.
+  - id: data-table-anchor-for-row-navigation
+    statement:
+      Use a standard Anchor in the primary column instead of onClickRow when the
+      row contains other interactive elements, such as checkboxes, action
+      buttons, or menus.
+    rationale:
+      An anchor makes navigation clear without relying on hover and keeps it
+      distinct from other row actions.
 examples:
   - description: Simple Table
     code:

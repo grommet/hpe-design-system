@@ -331,6 +331,9 @@ When table rows represent records that have their own detail view, there are two
 Clicking on a data table row takes the user to a context where the most prominent heading matches the primary column text.
 This context could either be a page or a [layer](/components/layer).
 
+Limit a clickable row to a single action, for example navigating to a details page.
+Other interactive elements make it unclear what a click will do, and are harder to use with a keyboard or screen reader.
+
 <Example
   code="https://raw.githubusercontent.com/grommet/hpe-design-system/master/apps/docs/src/examples/components/datatable/DataTableSingleSelectExample.js"
   docs="https://v2.grommet.io/datatable?theme=hpe#props"
@@ -344,8 +347,10 @@ This context could either be a page or a [layer](/components/layer).
 
 When making the entire row clickable is not an option, use a standard [Anchor](/components/anchor) in the primary column to navigate to the record's detail view.
 
+A default-styled link is recognizable without hovering and clearly indicates navigation.
+
 - Keep default Anchor styling so the link is clearly recognizable as navigable. Do not restyle it to appear as plain or bold text.
-- Do not apply a row `onClick` or row hover state when using in-cell anchors. Hover on the row should only appear when the entire row is clickable.
+- Do not apply a row `onClick` or row hover state when using in-cell anchors, so it stays clear what a click will do. Hover on the row should only appear when the entire row is clickable.
 - This is the pattern applied when checkboxes enable multi-select — see [Selecting multiple records & batch actions](#selecting-multiple-records-and-batch-actions).
 
 ### Selecting multiple records & batch actions
