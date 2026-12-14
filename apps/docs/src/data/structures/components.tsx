@@ -1571,6 +1571,7 @@ export const components = [
       'A component providing users a consistent, predictable layout and location for the page title, contextual navigation, and actions across all HPE applications. PageHeader is placed at the top of the page.',
     preview: {
       component: () => <PageHeaderPreview />,
+      justify: 'start',
     },
     seoDescription:
       'PageHeader is a component providing users a predictable layout and location for the page title, contextual navigation, and actions. See the obligatory elements, responsiveness, best UX practices.',

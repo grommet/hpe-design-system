@@ -5,7 +5,7 @@ import { Box, Skeleton } from 'grommet';
 
 export const SkeletonPreview = () => (
   <Box fill="horizontal" gap="xsmall">
-    {['full', '75%', '50%'].map((width) => (
+    {['full', '75%', '50%'].map(width => (
       <Skeleton
         key={width}
         width={width}

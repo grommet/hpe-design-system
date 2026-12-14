@@ -9,8 +9,8 @@ export const AccordionPreview = () => {
 
   return (
     <Box ref={ref} fill="horizontal" width={{ max: 'small' }}>
-      <Accordion activeIndex={1}>
-        {['Panel 1', 'Panel 2', 'Panel 3'].map(label => (
+      <Accordion activeIndex={0}>
+        {['Panel 1', 'Panel 2'].map(label => (
           <AccordionPanel
             key={label}
             label={
@@ -19,10 +19,12 @@ export const AccordionPreview = () => {
               </Heading>
             }
           >
-            <Paragraph size="xsmall" margin="none">
-              The HPE Design System was created to empower designers and
-              developers.
-            </Paragraph>
+            <Box pad={{ bottom: 'small' }}>
+              <Paragraph size="xsmall" margin="none">
+                The HPE Design System was created to empower designers and
+                developers.
+              </Paragraph>
+            </Box>
           </AccordionPanel>
         ))}
       </Accordion>

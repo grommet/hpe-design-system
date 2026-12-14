@@ -8,13 +8,12 @@ export const PageHeaderPreview = () => {
   const ref = useInert();
 
   return (
-    <Box ref={ref} fill="horizontal" pad={{ horizontal: 'medium' }}>
+    <Box ref={ref} fill="horizontal" pad={{ horizontal: 'large' }}>
       <PageHeader
         title="Page title"
         subtitle="Page subtitle"
         level={2}
         size="small"
-        pad="none"
       />
     </Box>
   );

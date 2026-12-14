@@ -7,13 +7,13 @@ export const GridPreview = () => (
   <Grid
     aria-hidden="true"
     fill
-    columns={{ count: 4, size: 'flex' }}
+    columns={{ count: 3, size: 'flex' }}
     rows={['flex', 'flex']}
     gap="small"
     pad="small"
   >
-    {[1, 2, 3, 4, 5, 6, 7, 8].map((cell) => (
-      <Box key={cell} background="background-surface-tone-1" />
+    {[1, 2, 3, 4, 5, 6].map(cell => (
+      <Box key={cell} background="background-surface-tone-1" round="xsmall" />
     ))}
   </Grid>
 );

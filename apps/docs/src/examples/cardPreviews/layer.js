@@ -4,11 +4,18 @@ import React from 'react';
 import { Box } from 'grommet';
 
 export const LayerPreview = () => (
-  <Box fill direction="row" justify="end" background="background-screenOverlay">
+  <Box
+    fill
+    align="center"
+    justify="center"
+    background="background-screenOverlay"
+  >
     <Box
-      basis="1/4"
       background="background-surface-floating"
       elevation="large"
+      height="3xsmall"
+      round="medium"
+      width="xsmall"
     />
   </Box>
 );
