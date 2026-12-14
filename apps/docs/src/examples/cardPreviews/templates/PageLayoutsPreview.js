@@ -52,14 +52,8 @@ export const PageLayoutsPreview = () => {
           <Bar />
           <Bar />
         </Region>
-        <Region gridArea="main" gap="xsmall">
+        <Region gridArea="main">
           <Bar width="50%" />
-          <Box
-            flex
-            background="decorative-brand"
-            round="xxsmall"
-            responsive={false}
-          />
         </Region>
       </Grid>
     </Box>
