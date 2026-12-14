@@ -8,7 +8,7 @@ version: 1.0.0
 
 Migrate the target to the Landmark surface design tokens.
 
-- Target: [the example, story or page to migrate]
+- Target: [the example, story, page, or application to migrate]
 - Issue: [most related issue]
 
 Before you start
