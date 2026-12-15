@@ -51,7 +51,7 @@ type UserMessageProps = MessageProps & {
 
 // Message authored by the user, shown as a bubble aligned to the end.
 export const UserMessage = ({
-  background = 'background-back',
+  background = 'background-surface-tone-2',
   children,
 }: UserMessageProps) => (
   <Box pad={{ left: 'medium' }}>
@@ -139,7 +139,7 @@ type CopilotPanelProps = Omit<
 // transcript, optional follow-up prompts, and a composer pinned to the end.
 // `background` is the pane surface.
 export const CopilotPanel = ({
-  background = 'background-front',
+  background = 'background-surface-tone-1',
   children,
   disclaimer,
   onClose,
