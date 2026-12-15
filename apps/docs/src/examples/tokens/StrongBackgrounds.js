@@ -39,7 +39,7 @@ export const StrongBackgrounds = () => {
           </Box>
         </Box>
         <Box
-          background="background-contrast"
+          background="background-surface-tone-1"
           pad="medium"
           round="xlarge"
           align="center"
@@ -73,7 +73,7 @@ export const StrongBackgrounds = () => {
           </Box>
         </Box>
         <Box
-          background="background-contrast"
+          background="background-surface-tone-1"
           pad="medium"
           round="xlarge"
           align="center"
