@@ -84,9 +84,9 @@ rules:
       view.
   - id: data-table-anchor-for-row-navigation
     statement:
-      Use a standard Anchor in the primary column instead of onClickRow when the
+      Use a standard Anchor in the primary column to communicate record detail reveal or navigation when a
       row contains other interactive elements, such as checkboxes, action
-      buttons, or menus.
+      buttons, or menus. Do not use a row-level click.
     rationale:
       An anchor makes navigation clear without relying on hover,  keeps it
       distinct from other row actions, and avoids inaccessible nested interactions.
