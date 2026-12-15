@@ -6,11 +6,13 @@ import jscodeshift from 'jscodeshift';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'cross-spawn';
+import crossSpawn from 'cross-spawn';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import transform from '../transforms/migrate-theme-v8-to-v9-surfaces';
+
+const { sync: spawnSync } = crossSpawn;
 
 const createDirectoryLink = (target, linkPath) => {
   fs.symlinkSync(target, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
@@ -192,7 +194,8 @@ const View = () => <Box background={\`background-floating\`} />;`;
   });
 
   it('leaves interpolated background templates unchanged and reports their use', () => {
-    const source = 'const token = `background-${variant}`; const View = () => <Box background={token} />;';
+    const identifier = 'variant';
+    const source = `const token = \`background-\${${identifier}}\`; const View = () => <Box background={token} />;`;
     const { output, records } = run(source);
     expect(output).toBeNull();
     expect(records).toHaveLength(1);

@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
+/* eslint-disable no-param-reassign */
 const legacyColors = new Set([
   'background-back',
   'background-front',
@@ -14,12 +15,15 @@ const collectionComponents = new Set([
   'DataForm',
 ]);
 
-const literalValue = node =>
-  node && (node.type === 'Literal' || node.type === 'StringLiteral')
-    ? node.value
-    : node?.type === 'TemplateLiteral' && node.expressions.length === 0
-      ? node.quasis[0].value.cooked
-    : undefined;
+const literalValue = node => {
+  if (node && (node.type === 'Literal' || node.type === 'StringLiteral')) {
+    return node.value;
+  }
+  if (node?.type === 'TemplateLiteral' && node.expressions.length === 0) {
+    return node.quasis[0].value.cooked;
+  }
+  return undefined;
+};
 
 const propName = node =>
   node && (node.type === 'Identifier' || node.type === 'JSXIdentifier')
@@ -46,20 +50,27 @@ module.exports = (file, api, options = {}) => {
   root.find(j.JSXElement).forEach(path => elementPaths.set(path.node, path));
 
   const component = element => {
-    const name = element.openingElement.name;
-    if (name.type !== 'JSXIdentifier' || !imports.has(name.name)) return undefined;
+    const { name } = element.openingElement;
+    if (name.type !== 'JSXIdentifier' || !imports.has(name.name)) {
+      return undefined;
+    }
     const binding = elementPaths.get(element)?.scope.lookup(name.name);
-    return binding?.path.node.type === 'Program' ? imports.get(name.name) : undefined;
+    return binding?.path.node.type === 'Program'
+      ? imports.get(name.name)
+      : undefined;
   };
   const attribute = (element, name) =>
     element.openingElement.attributes.find(
       item => item.type === 'JSXAttribute' && item.name.name === name,
     );
   const hasSpread = element =>
-    element.openingElement.attributes.some(item => item.type === 'JSXSpreadAttribute');
+    element.openingElement.attributes.some(
+      item => item.type === 'JSXSpreadAttribute',
+    );
   const hasDuplicateBackground = element =>
     element.openingElement.attributes.filter(item =>
-      item.type === 'JSXAttribute' && item.name.name === 'background').length > 1;
+      item.type === 'JSXAttribute' && item.name.name === 'background')
+      .length > 1;
   const valueNode = attr => {
     if (!attr || !attr.value) return undefined;
     return attr.value.type === 'JSXExpressionContainer'
@@ -71,7 +82,9 @@ module.exports = (file, api, options = {}) => {
     if (value?.type !== 'ObjectExpression') return value;
     if (value.properties.some(property =>
       property.type === 'SpreadElement' || property.computed)) return undefined;
-    const colors = value.properties.filter(property => propName(property.key) === 'color');
+    const colors = value.properties.filter(
+      property => propName(property.key) === 'color',
+    );
     return colors.length === 1 ? colors[0].value : undefined;
   };
   const report = (node, action, reason, extra = {}) => {
@@ -95,20 +108,29 @@ module.exports = (file, api, options = {}) => {
   };
   const role = path => {
     let depth = 0;
-    for (const ancestor of ancestorElements(path)) {
+    const ancestors = ancestorElements(path);
+    for (let index = 0; index < ancestors.length; index += 1) {
+      const ancestor = ancestors[index];
       const name = component(ancestor);
-      if (!name || hasSpread(ancestor) || hasDuplicateBackground(ancestor)) return null;
+      if (!name || hasSpread(ancestor) || hasDuplicateBackground(ancestor)) {
+        return null;
+      }
       if (name === 'Layer') return { depth, root: 'floating' };
       const background = attribute(ancestor, 'background');
       if (background) {
         const color = literalValue(backgroundLiteral(background));
         const assumed = assumedSurfaces.has(ancestor);
-        if (color === 'background-surface-tone-1') return { depth: depth + 1, assumed };
-        else if (color === 'background-surface-tone-2') return { depth: depth + 2, assumed };
-        else if (color === 'background-surface-base' ||
+        if (color === 'background-surface-tone-1') {
+          return { depth: depth + 1, assumed };
+        }
+        if (color === 'background-surface-tone-2') {
+          return { depth: depth + 2, assumed };
+        }
+        if (color === 'background-surface-base' ||
           color === 'background-surface-floating') return { depth, assumed };
-        else return null;
-      } else if (name === 'Card') {
+        return null;
+      }
+      if (name === 'Card') {
         depth += 1;
       } else if (!['Box', ...pageComponents].includes(name)) {
         return null;
@@ -153,7 +175,8 @@ module.exports = (file, api, options = {}) => {
       if (value !== undefined) {
         if (value === 'background-front') {
           setLiteral(node, 'background-surface-tone-1',
-            'Default mapping: review nesting, surface role, and any spread overrides.', true);
+            'Default mapping: review nesting, surface role, ' +
+              'and any spread overrides.', true);
         } else if (value === 'background-floating') {
           setLiteral(node, 'background-surface-floating',
             'The legacy floating background maps to the floating surface.');
@@ -180,21 +203,25 @@ module.exports = (file, api, options = {}) => {
             dynamic = true;
           } else if (propName(property.key) === 'color') {
             dynamic = mapDirect(property.value, true) || dynamic;
-          } else if (colorObject && ['light', 'dark'].includes(propName(property.key))) {
+          } else if (colorObject &&
+            ['light', 'dark'].includes(propName(property.key))) {
             dynamic = mapDirect(property.value) || dynamic;
           }
         });
         return dynamic;
       }
-      if (['TSAsExpression', 'TSTypeAssertion', 'TSNonNullExpression',
-        'TSSatisfiesExpression', 'ParenthesizedExpression'].includes(node.type)) {
+      if ([
+        'TSAsExpression', 'TSTypeAssertion', 'TSNonNullExpression',
+        'TSSatisfiesExpression', 'ParenthesizedExpression',
+      ].includes(node.type)) {
         return mapDirect(node.expression, colorObject);
       }
       return !(node.type === 'Identifier' && node.name === 'undefined');
     };
 
-    element.openingElement.attributes.filter(item =>
-      item.type === 'JSXAttribute' && item.name.name === 'background').forEach(attr => {
+    const backgrounds = element.openingElement.attributes.filter(item =>
+      item.type === 'JSXAttribute' && item.name.name === 'background');
+    backgrounds.forEach(attr => {
       const dynamic = mapDirect(valueNode(attr));
       const literal = backgroundLiteral(attr);
       const original = literalValue(literal);
@@ -203,13 +230,21 @@ module.exports = (file, api, options = {}) => {
         const extra = { ...common, original };
         if (!name || hasDuplicateBackground(element) ||
           (hasSpread(element) && !['Box', 'Card'].includes(name))) {
-          report(element, 'review', 'Component identity or spread props make the background uncertain.', extra);
+          report(element, 'review',
+            'Component identity or spread props make the background uncertain.',
+            extra);
           return;
         }
-        const descendants = j(element).find(j.JSXElement).nodes().filter(child => child !== element);
-        if (descendants.some(child => collectionComponents.has(component(child)) ||
-          ['form', 'table', 'ul', 'ol'].includes(child.openingElement.name.name))) {
-          report(element, 'review', 'Review whether the table, list, or form container is needed and which padding serves its surface.', extra);
+        const descendants = j(element).find(j.JSXElement).nodes()
+          .filter(child => child !== element);
+        if (descendants.some(child =>
+          collectionComponents.has(component(child)) ||
+          ['form', 'table', 'ul', 'ol'].includes(
+            child.openingElement.name.name,
+          ))) {
+          report(element, 'review',
+            'Review whether the table, list, or form container is needed ' +
+              'and which padding serves its surface.', extra);
           return;
         }
         if (descendants.some(child => {
@@ -217,7 +252,9 @@ module.exports = (file, api, options = {}) => {
           return childName.type !== 'JSXIdentifier' ||
             (/^[A-Z]/.test(childName.name) && !component(child));
         })) {
-          report(element, 'review', 'A custom descendant may hide a collection or affect the surface role.', extra);
+          report(element, 'review',
+            'A custom descendant may hide a collection or affect the ' +
+              'surface role.', extra);
           return;
         }
 
@@ -228,28 +265,43 @@ module.exports = (file, api, options = {}) => {
           const parent = role(path);
           if (parent === null) {
             setLiteral(literal, 'background-surface-base',
-              'Fallback mapping: review the surface role, nesting, and any spread props.', true);
-          } else if (name === 'Card' && parent.depth === 0 && parent.root === 'page') {
+              'Fallback mapping: review the surface role, nesting, ' +
+                'and any spread props.', true);
+          } else if (name === 'Card' && parent.depth === 0 &&
+            parent.root === 'page') {
             if (valueNode(attr)?.type === 'ObjectExpression' &&
               valueNode(attr).properties.length !== 1) {
-              report(element, 'review', 'Removing this background would also remove additional background options.', extra);
+              report(element, 'review',
+                'Removing this background would also remove additional ' +
+                  'background options.', extra);
             } else {
-              element.openingElement.attributes = element.openingElement.attributes.filter(item => item !== attr);
+              element.openingElement.attributes =
+                element.openingElement.attributes.filter(item => item !== attr);
               changed = true;
-              report(element, 'removed-background', 'The theme supplies the background for a card on a root surface.', {
-                ...extra, replacement: null,
-              });
+              report(element, 'removed-background',
+                'The theme supplies the background for a card on a root ' +
+                  'surface.', {
+                  ...extra, replacement: null,
+                });
             }
           } else {
             const replacement = parent.depth % 2 === 0
               ? 'background-surface-tone-1'
               : 'background-surface-tone-2';
-            setLiteral(literal, replacement,
-              `The container surface alternates by its known parent surface.${parent.assumed ? ' Review the assumed ancestor surface role.' : ''}${hasSpread(element) ? ' Review any spread props.' : ''}`,
-              parent.assumed);
+            const reason =
+              'The container surface alternates by its known parent surface.';
+            const ancestorReview = parent.assumed
+              ? ' Review the assumed ancestor surface role.' : '';
+            const spreadReview = hasSpread(element)
+              ? ' Review any spread props.' : '';
+            setLiteral(
+              literal, replacement, `${reason}${ancestorReview}${spreadReview}`,
+              parent.assumed,
+            );
           }
         } else {
-          report(element, 'review', 'This component requires a manual surface-role decision.', extra);
+          report(element, 'review',
+            'This component requires a manual surface-role decision.', extra);
         }
       } else if (original === undefined) {
         let remaining = false;
@@ -266,9 +318,10 @@ module.exports = (file, api, options = {}) => {
           }
         });
         if (dynamic || remaining) {
-          report(element, 'review', 'A dynamic or unsupported background requires manual review.', {
-            ...common, original: '<dynamic>',
-          });
+          report(element, 'review',
+            'A dynamic or unsupported background requires manual review.', {
+              ...common, original: '<dynamic>',
+            });
         }
       }
     });
@@ -276,16 +329,20 @@ module.exports = (file, api, options = {}) => {
 
   root.find(j.Literal).forEach(({ node }) => {
     if (!handled.has(node) && legacyColors.has(literalValue(node))) {
-      report(node, 'review', 'A legacy token outside a supported static background needs manual review.', {
-        original: node.value,
-      });
+      report(node, 'review',
+        'A legacy token outside a supported static background needs ' +
+          'manual review.', {
+          original: node.value,
+        });
     }
   });
   root.find(j.TemplateLiteral).forEach(({ node }) => {
     if (!handled.has(node) && legacyColors.has(literalValue(node))) {
-      report(node, 'review', 'A legacy token outside a supported static background needs manual review.', {
-        original: literalValue(node),
-      });
+      report(node, 'review',
+        'A legacy token outside a supported static background needs ' +
+          'manual review.', {
+          original: literalValue(node),
+        });
     }
   });
   return changed ? root.toSource({ quote: options.quote || 'double' }) : null;
