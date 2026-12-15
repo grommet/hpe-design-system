@@ -79,9 +79,8 @@ rules:
       interactive elements, such as links, buttons, or menus.
     rationale:
       Combining a clickable row with other interactive elements makes click
-      behavior ambiguous and can create keyboard and screen reader accessibility
-      issues. For example, clicking Delete could also open the record's detail
-      view.
+            behavior ambiguous and creates nested interactive elements, a significant accessibility
+      issue. 
   - id: data-table-anchor-for-row-navigation
     statement:
       Use a standard Anchor in the primary column to communicate record detail reveal or navigation when a
