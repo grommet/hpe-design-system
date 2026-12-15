@@ -30,9 +30,9 @@ function Sustainability() {
         <Box gap="medium" animation="fadeIn">
           <Tabs alignControls="start">
             <Tab title="Insights">
-              <Box pad={{ vertical: 'medium' }}>
+              <Box gap="large" pad={{ vertical: 'medium' }}>
                 <SustainabilityInsights />
-                <ContentPane heading="Devices" level={2}>
+                <ContentPane id="devices-table" heading="Devices" level={2} containOnModern={false}>
                   <Devices />
                 </ContentPane>
               </Box>
