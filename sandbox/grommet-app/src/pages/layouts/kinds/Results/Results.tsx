@@ -162,12 +162,11 @@ export const Results = () => {
             </Toolbar>
             <List
               defaultItemProps={{
-                pad: 'none',
+                pad: '3xsmall',
               }}
             >
               {(datum: { title: string; description: string; tags: {} }) => (
                 <Card
-                  background="none"
                   onClick={() =>
                     setShowSupporting(<ResultDetail datum={datum} />)
                   }

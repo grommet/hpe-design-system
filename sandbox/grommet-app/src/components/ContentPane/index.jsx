@@ -9,14 +9,14 @@ const ContentPane = ({
   actions,
   children,
   contain: containProp,
-  containOnModern = true,
   heading,
   level,
   skeleton,
   ...rest
 }) => {
   const { backgroundBack, modernSurfaces } = useContext(BackgroundContext);
-  const contain = backgroundBack && (containProp ?? (!modernSurfaces || containOnModern));
+  const contain = backgroundBack &&
+    (containProp === 'legacy' ? !modernSurfaces : (containProp ?? true));
 
   return (
     <Box
@@ -47,8 +47,7 @@ const ContentPane = ({
 ContentPane.propTypes = {
   actions: PropTypes.node,
   children: PropTypes.node.isRequired,
-  contain: PropTypes.bool,
-  containOnModern: PropTypes.bool,
+  contain: PropTypes.oneOfType([PropTypes.bool, PropTypes.oneOf(['legacy'])]),
   heading: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   level: PropTypes.number,
   skeleton: PropTypes.oneOfType([

@@ -34,7 +34,7 @@ use their own surface colors; the page background and selected table and form
 containers change accordingly. The background toggle still controls
 `ContentPane` containment; explicit caller props take precedence.
 
-The `ContentPane` `containOnModern={false}` option removes its default
-background, rounding, and edge padding in v3/QA while keeping legacy
-containment. Explicit `contain`, background, padding, and rounding props are
-preserved. The sticker sheet continues comparing v1 and v2.
+`ContentPane` accepts `contain={true}` (the default), `contain={false}`, or
+`contain="legacy"` to contain only in v0-v2. The background toggle can disable
+containment in any preview; explicit background, padding, and rounding props
+still take precedence. The sticker sheet continues comparing v1 and v2.

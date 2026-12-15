@@ -201,17 +201,22 @@ test('ContentPane preserves legacy containment and respects explicit overrides',
         sheet.seal();
       }
     };
-    const legacy = renderPane(false, true, { containOnModern: false });
-    assert.match(legacy, /background-color:/);
-    assert.match(legacy, /padding:/);
-    assert.match(legacy, /border-radius:/);
-    const modern = renderPane(true, true, { containOnModern: false });
-    assert.doesNotMatch(modern, /background-color:|padding:|border-radius:/);
-    assert.doesNotMatch(renderPane(false, false), /background-color:|padding:|border-radius:/);
-    assert.doesNotMatch(renderPane(false, true, { contain: false }), /background-color:|padding:|border-radius:/);
-    assert.match(renderPane(true, true, { containOnModern: false, contain: true }), /background-color:/);
+    for (const modernSurfaces of [false, true]) {
+      for (const contain of [undefined, null, true, false, 'legacy']) {
+        const style = renderPane(modernSurfaces, true, { contain });
+        const contained = contain !== false && (contain !== 'legacy' || !modernSurfaces);
+        for (const property of [/background-color:/, /padding:/, /border-radius:/]) {
+          if (contained) assert.match(style, property);
+          else assert.doesNotMatch(style, property);
+        }
+        assert.doesNotMatch(
+          renderPane(modernSurfaces, false, { contain }),
+          /background-color:|padding:|border-radius:/,
+        );
+      }
+    }
     const overrides = renderPane(true, true, {
-      containOnModern: false, background: 'background-info', pad: 'small', round: 'small',
+      contain: 'legacy', background: 'background-info', pad: 'small', round: 'small',
     });
     assert.match(overrides, /background-color:/);
     assert.match(overrides, /padding:/);

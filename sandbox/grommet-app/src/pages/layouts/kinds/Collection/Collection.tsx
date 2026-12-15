@@ -143,7 +143,7 @@ export const Collection = ({ ...rest }) => {
         {collectionMenu}
       </ContentPane>
       <ContentPane
-        containOnModern={false}
+        contain="legacy"
         heading={dataSet.name}
         level={2}
         actions={undefined}

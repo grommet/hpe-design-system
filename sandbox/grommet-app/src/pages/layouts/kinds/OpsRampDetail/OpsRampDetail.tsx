@@ -78,7 +78,7 @@ export const OpsRampDetail: React.FC = () => {
             gap={{ column: gap.column }}
           >
             <ContentPane
-              containOnModern={false}
+              contain="legacy"
               heading={undefined}
               level={undefined}
               actions={undefined}

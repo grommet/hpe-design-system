@@ -32,7 +32,7 @@ function Sustainability() {
             <Tab title="Insights">
               <Box gap="large" pad={{ vertical: 'medium' }}>
                 <SustainabilityInsights />
-                <ContentPane id="devices-table" heading="Devices" level={2} containOnModern={false}>
+                <ContentPane id="devices-table" heading="Devices" level={2} contain="legacy">
                   <Devices />
                 </ContentPane>
               </Box>
