@@ -28,10 +28,10 @@ Choose a surface for the role it plays, not for its color. The values differ bet
 The surface design tokens are in a new `surface` collection, and in every output of the package:
 
 - CSS: `--hpe-color-background-surface-base`, `--hpe-color-background-surface-tone-1`, `--hpe-color-background-surface-tone-2`, and `--hpe-color-background-surface-floating`. They are in `color.light.css` and `color.dark.css`, so there is no new stylesheet to import.
-- JavaScript: a new `surface` export beside `color`, `dimension`, and the others. For example, `import { surface } from 'hpe-design-tokens'`, then `surface.hpe.color.background['surface-base']`.
+- JavaScript: a new `surface` export beside `color`, `dimension`, and the others. For example, `import { surface } from 'hpe-design-tokens'`, then `surface.hpe.color.background['surface-base']`. The `hpe-design-tokens/docs` export has a matching `surface` entry.
 - Grommet: `background-surface-base`, `background-surface-tone-1`, `background-surface-tone-2`, and `background-surface-floating`, in the `light` and `dark` exports of `hpe-design-tokens/grommet`. Grommet applications get them through `grommet-theme-hpe` 9.
 
-Three reference design tokens, `color.surface.10`, `color.surface.20`, and `color.surface.30`, hold the colors that the surface design tokens point to. They appear in the outputs, for example as `--hpe-color-surface-10`, but they are internal. Use the four surface design tokens instead.
+Three reference design tokens, `color.surface.10`, `color.surface.20`, and `color.surface.30`, hold the colors that the surface design tokens point to. They ship in the CSS, JavaScript, and Grommet outputs, for example as `--hpe-color-surface-10`, and only Figma hides them. They are still internal, so use the four surface design tokens rather than applying these directly.
 
 **What changes when you upgrade**
 
@@ -61,11 +61,13 @@ No design token is deprecated or removed in this release, and no removal version
 
 **In Figma**
 
-- The Semantic library has a new `surface` collection holding the four surface design tokens.
-- `color.background.back`, `color.background.front`, and `color.background.floating` are no longer suggested when you fill a frame or a shape. You can still find them by searching, and apply them. A later release, planned as 3.1, will hide them from the published library.
+- The Semantic library has a new `surface` collection holding the four surface design tokens. It has one mode, `default`. The colors follow light and dark through the `color` collection.
+- `color.background.back`, `color.background.front`, and `color.background.floating` are no longer suggested when you fill a frame or a shape. You can still find them by searching, and apply them. They are planned to be hidden from the published library in a later release.
 - In the v2, v1, and v0 modes, existing design tokens keep their released values. The surface design tokens are transparent in those modes, because those themes came before surfaces.
 
 **Design token reference**
+
+Names are shortened here, as they are in the documentation. In the token files, the surface design tokens and the three references end in `.DEFAULT.REST`, for example `color.background.surface.base.DEFAULT.REST`.
 
 Surface (new collection)
 
