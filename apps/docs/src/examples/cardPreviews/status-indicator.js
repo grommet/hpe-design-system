@@ -14,7 +14,7 @@ import {
 import { Box } from 'grommet';
 
 export const StatusIndicatorPreview = () => (
-  <Box align="center" justify="center" fill background="background-back">
+  <Box align="center" justify="center" fill>
     <Box direction="row" gap="xsmall">
       <StatusGood color="status-ok" />
       <StatusWarning color="status-warning" />
