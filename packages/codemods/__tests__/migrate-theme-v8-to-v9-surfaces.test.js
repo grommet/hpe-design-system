@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
+/* eslint-disable max-len */
 import { describe, expect, it } from 'vitest';
 import jscodeshift from 'jscodeshift';
 import fs from 'node:fs';
@@ -10,6 +11,10 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import transform from '../transforms/migrate-theme-v8-to-v9-surfaces';
+
+const createDirectoryLink = (target, linkPath) => {
+  fs.symlinkSync(target, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
+};
 
 const run = (source, parser = 'babel') => {
   const records = [];
@@ -143,7 +148,7 @@ const CustomView = () => <Custom background={active ? 'background-front' : other
   });
 
   it('does not rewrite a legacy token passed to an opaque background function', () => {
-    const source = `const View = () => <Custom background={resolve('background-front')} />;`;
+    const source = 'const View = () => <Custom background={resolve(\'background-front\')} />;';
     const { output, records } = run(source);
     expect(output).toBeNull();
     expect(records).toHaveLength(1);
@@ -182,7 +187,7 @@ const View = props => <Box background="background-front">
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {
-      const source = `import { Page } from 'grommet'; export const App = () => <Page background="background-back" />;`;
+      const source = 'import { Page } from \'grommet\'; export const App = () => <Page background="background-back" />;';
       const file = path.join(dir, 'input.jsx');
       const report = path.join(dir, 'applied.md');
       const output = path.join(dir, 'prompt.md');
@@ -204,15 +209,18 @@ const View = props => <Box background="background-front">
       expect(prompt).toContain('layout-contain-only-when-needed');
       expect(prompt).toContain('Review mapped and removed backgrounds');
       expect(prompt).not.toContain('knowledge/core');
-      for (const [file, id] of [
+      [
         ['../../../knowledge/core/data/foundations/color.yaml', 'color-use-surface-tokens-by-role'],
         ['../../../knowledge/core/data/foundations/layout.yaml', 'layout-contain-only-when-needed'],
-      ]) {
-        const foundation = parse(fs.readFileSync(fileURLToPath(new URL(file, import.meta.url)), 'utf8'));
-        const rule = foundation.rules.find(item => item.id === id);
+      ].forEach(([fixtureFile, ruleId]) => {
+        const foundation = parse(fs.readFileSync(
+          fileURLToPath(new URL(fixtureFile, import.meta.url)),
+          'utf8',
+        ));
+        const rule = foundation.rules.find(item => item.id === ruleId);
         expect(prompt).toContain(rule.statement.trim());
         expect(prompt).toContain(rule.rationale.trim());
-      }
+      });
       expect(fs.readFileSync(file, 'utf8')).toBe(appliedSource);
       expect(invoke('--report', report, '--generate-prompt', output).status).not.toBe(0);
       expect(fs.readFileSync(output, 'utf8')).toBe(prompt);
@@ -245,21 +253,24 @@ const View = props => <Box background="background-front">
       fs.mkdirSync(knowledgeDir, { recursive: true });
       fs.mkdirSync(path.join(dir, 'node_modules'));
       const require = createRequire(import.meta.url);
-      fs.symlinkSync(
+      fs.cpSync(
         path.dirname(require.resolve('yaml/package.json')),
         path.join(dir, 'node_modules', 'yaml'),
-        'dir',
+        { recursive: true },
       );
       fs.copyFileSync(path.join(sourcePackage, 'package.json'), path.join(packageDir, 'package.json'));
-      for (const entry of ['bin', 'migration_guides', 'transforms']) {
+      ['bin', 'migration_guides', 'transforms'].forEach(entry => {
         fs.cpSync(path.join(sourcePackage, entry), path.join(packageDir, entry), { recursive: true });
-      }
-      for (const file of ['color.yaml', 'layout.yaml']) {
+      });
+      ['color.yaml', 'layout.yaml'].forEach(foundationFile => {
         fs.copyFileSync(
-          fileURLToPath(new URL(`../../../knowledge/core/data/foundations/${file}`, import.meta.url)),
-          path.join(knowledgeDir, file),
+          fileURLToPath(new URL(
+            `../../../knowledge/core/data/foundations/${foundationFile}`,
+            import.meta.url,
+          )),
+          path.join(knowledgeDir, foundationFile),
         );
-      }
+      });
       const colorFile = path.join(knowledgeDir, 'color.yaml');
       const color = fs.readFileSync(colorFile, 'utf8');
       fs.writeFileSync(colorFile, color.replace('Use the four surface tokens', 'Use the four fixture surface tokens'));
@@ -305,7 +316,7 @@ const View = props => <Box background="background-front">
   it('creates both reports, preserves sources in dry mode, and protects existing reports', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-codemod-test-'));
     try {
-      const source = `import { Page } from 'grommet';\nexport const App = () => <Page background="background-back" />;\n`;
+      const source = 'import { Page } from \'grommet\';\nexport const App = () => <Page background="background-back" />;\n';
       const file = path.join(dir, 'input.tsx');
       const report = path.join(dir, 'reports', 'migration.md');
       const cli = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
@@ -330,7 +341,7 @@ const View = props => <Box background="background-front">
   it('skips generated directories and symlinks, and fails safely on invalid syntax', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-codemod-test-'));
     try {
-      const source = `import { Page } from 'grommet'; export const App = () => <Page background="background-back" />;`;
+      const source = 'import { Page } from \'grommet\'; export const App = () => <Page background="background-back" />;';
       const file = path.join(dir, 'input.jsx');
       const generated = path.join(dir, 'node_modules');
       const report = path.join(dir, 'report.md');
@@ -338,7 +349,7 @@ const View = props => <Box background="background-front">
       fs.writeFileSync(file, source);
       fs.mkdirSync(generated);
       fs.writeFileSync(path.join(generated, 'broken.js'), 'this is not valid javascript !!');
-      fs.symlinkSync(generated, path.join(dir, 'linked'));
+      createDirectoryLink(generated, path.join(dir, 'linked'));
       const invoke = (...args) => spawnSync(process.execPath, [cli, 'migrate-theme-v8-to-v9-surfaces', dir, ...args], { encoding: 'utf8' });
       const scan = invoke('--scan', '--report', report);
       expect(scan.status, scan.stderr).toBe(0);
