@@ -18,16 +18,16 @@ A floating layer sits over the page rather than in it, so that a menu, a dialog,
 
 ## Surface design tokens
 
-**Root surfaces** are the starting surfaces upon which content and other surfaces sit. `background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips.
+`background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips. Content and containers sit on them.
 
-**Surface tones** are used on containers needing grouping, separation, or emphasis. There are two: `background.surface.tone.1` and `background.surface.tone.2`.
+Containers needing grouping, separation, or emphasis take a surface tone. There are two: `background.surface.tone.1` and `background.surface.tone.2`.
 
-| Role | Design token | Example light | Example dark | Definition |
-| --- | --- | --- | --- | --- |
-| Page (root surface) | `background.surface.base` | <ColorSwatch background="background-surface-base" mode="light" /> | <ColorSwatch background="background-surface-base" mode="dark" /> | The surface a page or canvas is built on. Content and containers sit on it. |
-| Tone | `background.surface.tone.1` | <ColorSwatch background="background-surface-tone-1" mode="light" /> | <ColorSwatch background="background-surface-tone-1" mode="dark" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
-| Tone | `background.surface.tone.2` | <ColorSwatch background="background-surface-tone-2" mode="light" /> | <ColorSwatch background="background-surface-tone-2" mode="dark" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
-| Floating (root surface) | `background.surface.floating` | <ColorSwatch background="background-surface-floating" mode="light" /> | <ColorSwatch background="background-surface-floating" mode="dark" /> | <span>The root surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
+| Design token | Example light | Example dark | Definition |
+| --- | --- | --- | --- |
+| `background.surface.base` | <ColorSwatch background="background-surface-base" mode="light" /> | <ColorSwatch background="background-surface-base" mode="dark" /> | The surface a page or canvas is built on. Content and containers sit on it. |
+| `background.surface.tone.1` | <ColorSwatch background="background-surface-tone-1" mode="light" /> | <ColorSwatch background="background-surface-tone-1" mode="dark" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
+| `background.surface.tone.2` | <ColorSwatch background="background-surface-tone-2" mode="light" /> | <ColorSwatch background="background-surface-tone-2" mode="dark" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
+| `background.surface.floating` | <ColorSwatch background="background-surface-floating" mode="light" /> | <ColorSwatch background="background-surface-floating" mode="dark" /> | <span>The surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
 
 `background.surface.tone.2` can be the same color as the page or a floating layer, which is why it is used on `background.surface.tone.1`. A container that should match what is behind it takes no surface.
 
@@ -55,7 +55,7 @@ The clearest test is whether it fits the layout. A container fits the space its 
 
 A navigation rail, a contextual side panel, and an inspector all take up space in the layout: content sits alongside them, not underneath. That makes them containers, not floating layers.
 
-Because a floating layer is a root surface, the tones start again from it: a container inside a modal takes `background.surface.tone.1`. For a component used in more than one place, see [reusable components](/foundation/designing-with-surfaces#reusable-components).
+The tones start again on a floating layer: a container inside a modal takes `background.surface.tone.1`, as it would on the page. For a component used in more than one place, see [reusable components](/foundation/designing-with-surfaces#reusable-components).
 
 ## What is not a surface
 
