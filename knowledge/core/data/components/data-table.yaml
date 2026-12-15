@@ -74,7 +74,7 @@ usage:
 rules:
   - id: data-table-clickable-row-single-action
     statement:
-      Use onClickRow and a row hover state only when the row has a single
+      Use a row hover state only when the row has a single
       action, such as opening the record's detail view, and contains no other
       interactive elements, such as links, buttons, or menus.
     rationale:
