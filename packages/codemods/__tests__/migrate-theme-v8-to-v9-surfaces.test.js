@@ -166,6 +166,39 @@ const CustomView = () => <Custom background={active ? 'background-front' : other
     expect(run(output).output).toBeNull();
   });
 
+  it.each([
+    ['string', 'const cardBackground = "background-front";'],
+    ['template', 'const cardBackground = `background-front`;'],
+  ])('reports a static %s variable once', (_, source) => {
+    const { output, records } = run(source);
+    expect(output).toBeNull();
+    expect(records).toHaveLength(1);
+    expect(records[0]).toMatchObject({
+      action: 'review', original: 'background-front', line: 1,
+    });
+  });
+
+  it('reports each unhandled string or template once without duplicating mapped templates', () => {
+    const source = `const back = 'background-back';
+const floating = 'background-floating';
+const front = \`background-front\`;
+const View = () => <Box background={\`background-floating\`} />;`;
+    const { output, records } = run(source);
+    expect(output).toContain('`background-surface-floating`');
+    expect(output).toContain('const front = `background-front`');
+    expect(records.filter(record => record.action === 'review').map(record => record.original))
+      .toEqual(['background-back', 'background-floating', 'background-front']);
+    expect(records.filter(record => record.action === 'mapped-background')).toHaveLength(1);
+  });
+
+  it('leaves interpolated background templates unchanged and reports their use', () => {
+    const source = 'const token = `background-${variant}`; const View = () => <Box background={token} />;';
+    const { output, records } = run(source);
+    expect(output).toBeNull();
+    expect(records).toHaveLength(1);
+    expect(records[0]).toMatchObject({ action: 'review', original: '<dynamic>' });
+  });
+
   it('maps floating backgrounds on custom and nested components but leaves other references alone', () => {
     const source = `import { Box } from 'grommet';
 const label = 'background-floating';

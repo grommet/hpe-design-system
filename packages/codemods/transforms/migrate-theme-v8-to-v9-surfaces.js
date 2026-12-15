@@ -279,12 +279,12 @@ module.exports = (file, api, options = {}) => {
       report(node, 'review', 'A legacy token outside a supported static background needs manual review.', {
         original: node.value,
       });
-      root.find(j.TemplateLiteral).forEach(({ node }) => {
-        if (!handled.has(node) && legacyColors.has(literalValue(node))) {
-          report(node, 'review', 'A legacy token outside a supported static background needs manual review.', {
-            original: literalValue(node),
-          });
-        }
+    }
+  });
+  root.find(j.TemplateLiteral).forEach(({ node }) => {
+    if (!handled.has(node) && legacyColors.has(literalValue(node))) {
+      report(node, 'review', 'A legacy token outside a supported static background needs manual review.', {
+        original: literalValue(node),
       });
     }
   });
