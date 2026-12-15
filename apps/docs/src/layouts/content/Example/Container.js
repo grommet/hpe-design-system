@@ -1,8 +1,8 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
-import React from 'react';
+import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
-import { Box, defaultProps } from 'grommet';
+import { Box, ThemeContext, defaultProps } from 'grommet';
 
 // This creates the overall canvas/frame that the Example sits inside of
 export const Container = ({
@@ -24,9 +24,14 @@ export const Container = ({
   // to maintain aspect ratio, so this is small + medium
   const { small, medium } = defaultProps.theme.global.size;
   const aspectHeight = `${parseInt(medium, 10) + parseInt(small, 10)}px`;
+  // A template fills the container, so add the default bottom padding to the
+  // height to keep the full aspect height for the template itself
+  const { edgeSize } = useContext(ThemeContext).global;
+  const templateHeight = `calc(${aspectHeight} + ${edgeSize.xlarge})`;
 
   let height;
   if (heightProp) height = heightProp;
+  else if (template && !pad) height = templateHeight;
   else if (template || screenContainer) height = heightProp || aspectHeight;
   else if (!plain) height = { min: 'medium' };
   else height = undefined;
