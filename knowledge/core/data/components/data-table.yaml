@@ -88,8 +88,8 @@ rules:
       row contains other interactive elements, such as checkboxes, action
       buttons, or menus.
     rationale:
-      An anchor makes navigation clear without relying on hover and keeps it
-      distinct from other row actions.
+      An anchor makes navigation clear without relying on hover,  keeps it
+      distinct from other row actions, and avoids inaccessible nested interactions.
 examples:
   - description: Simple Table
     code:
