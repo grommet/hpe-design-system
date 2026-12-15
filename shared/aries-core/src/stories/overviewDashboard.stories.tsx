@@ -19,6 +19,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Overview = {
   render: () => <OverviewDashboard />,
+  // The surface tokens this example uses exist only in the v9 alpha theme,
+  // which the workspace catalog pins and the "stable" theme source loads.
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {

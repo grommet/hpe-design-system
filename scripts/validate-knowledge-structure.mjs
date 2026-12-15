@@ -24,6 +24,7 @@ const requiredPaths = [
   'knowledge/core/instructions/code-connect/component-guidelines.instructions.md',
   'knowledge/core/instructions/code-connect/figma-mcp.instructions.md',
   'knowledge/core/prompts/code-connect-component.prompt.md',
+  'knowledge/core/skills/run-surface-color-migration/SKILL.md',
 ];
 
 const staleReferenceChecks = [
@@ -79,6 +80,11 @@ const thinPromptChecks = [
     path: '.github/instructions/code-connect/code-connect-figma-mcp.instructions.md',
     requiredReference: 'knowledge/core/instructions/code-connect/figma-mcp.instructions.md',
     forbiddenHeadings: ['## Implementation Rules'],
+  },
+  {
+    path: '.github/skills/run-surface-color-migration/SKILL.md',
+    requiredReference: 'knowledge/core/skills/run-surface-color-migration/SKILL.md',
+    forbiddenHeadings: ['Before you start', 'Then work in this order.'],
   },
 ];
 

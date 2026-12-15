@@ -14,6 +14,7 @@ const semanticModes = new Set([
   'light',
   'dark',
   'small',
+  'surface',
 ]);
 
 const getCollectionFromMode = mode => {
@@ -54,11 +55,6 @@ const addStructuredTokens = (
       const category = token.split('.')[1];
       const level = getCollectionFromMode(mode);
 
-      const normalizedMode =
-        level === 'semantic' && mode !== 'global' && mode !== 'dimension'
-          ? mode
-          : 'default';
-
       // Transform token name if a transformer is provided
       const transformedTokenName = transformTokenName
         ? transformTokenName(token)
@@ -79,8 +75,29 @@ const addStructuredTokens = (
       if (!('modes' in targetLevel[level][category][transformedTokenName]))
         targetLevel[level][category][transformedTokenName].modes = {};
 
-      targetLevel[level][category][transformedTokenName].modes[normalizedMode] =
-        transformedTokenData;
+      const targetModes =
+        targetLevel[level][category][transformedTokenName].modes;
+      if (mode === 'surface') {
+        ['light', 'dark'].forEach(colorMode => {
+          const referencedToken = Object.values(tokens[colorMode]).find(
+            candidate => candidate.key === currentToken.original?.$value,
+          );
+          if (!referencedToken)
+            throw new Error(
+              `Unable to resolve ${token} for ${colorMode} mode`,
+            );
+          targetModes[colorMode] = {
+            ...transformedTokenData,
+            $value: referencedToken.$value,
+          };
+        });
+      } else {
+        const normalizedMode =
+          level === 'semantic' && mode !== 'global' && mode !== 'dimension'
+            ? mode
+            : 'default';
+        targetModes[normalizedMode] = transformedTokenData;
+      }
     });
   });
 };

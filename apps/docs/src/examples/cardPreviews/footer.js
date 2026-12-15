@@ -3,19 +3,19 @@
 import React from 'react';
 import { Box, Footer, Text } from 'grommet';
 
+const year = new Date().getFullYear();
+
 export const FooterPreview = () => (
-    <Footer
-      background="background-front"
-      border={{ color: 'background-contrast', side: 'top' }}
-      fill="horizontal"
-    >
-      <Box direction="row" gap="3xsmall">
-        <Text size="small">&copy; 2020 HPE</Text>
-      </Box>
-      <Box direction="row" gap="3xsmall">
-        <Text size="small">Terms</Text>
-        <Text size="small">Privacy</Text>
-        <Text size="small">Security</Text>
-      </Box>
-    </Footer>
-  );
+  <Footer
+    aria-hidden="true"
+    border={{ color: 'border-weak', side: 'top' }}
+    fill="horizontal"
+    pad={{ horizontal: 'medium', vertical: 'small' }}
+  >
+    <Text size="small">&copy; {year} HPE</Text>
+    <Box direction="row" gap="xsmall">
+      <Text size="small">Terms</Text>
+      <Text size="small">Privacy</Text>
+    </Box>
+  </Footer>
+);

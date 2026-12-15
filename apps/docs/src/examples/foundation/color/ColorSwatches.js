@@ -5,6 +5,8 @@ import { Box, Text, Grid } from 'grommet';
 import PropTypes from 'prop-types';
 import { ThemeContext } from 'styled-components';
 import { Add } from '@hpe-design/icons-grommet';
+// eslint-disable-next-line import/no-unresolved
+import { dark, light } from 'hpe-design-tokens/grommet';
 import {
   structuredTokens,
   getTokens,
@@ -20,6 +22,29 @@ const useColorTokens = () => {
 
 const filterByPrefix = (tokens, prefix) =>
   tokens.filter(t => t.id.startsWith(prefix));
+
+const useBackgroundValue = () => {
+  const theme = useContext(ThemeContext);
+  const colorTokens = useColorTokens();
+  // Surface tokens are exported separately from the docs light/dark data.
+  const backgroundColors = (theme?.dark ? dark : light).hpe.color.background;
+  const surfaceTokens = Object.entries(backgroundColors)
+    .filter(([name]) => name.startsWith('surface-'))
+    .map(([name, value]) => ({
+      id: `hpe.color.background.${name.replaceAll('-', '.')}`,
+      value,
+    }));
+  const backgroundTokens = [
+    ...filterByPrefix(colorTokens, 'hpe.color.background.'),
+    ...surfaceTokens,
+  ];
+
+  return id => {
+    const token = backgroundTokens.find(item => item.id === id);
+    if (!token || !token.value) throw new Error(`Missing color token: ${id}`);
+    return token.value;
+  };
+};
 
 const filterByPath = (tokens, path) =>
   tokens.filter(token =>
@@ -56,7 +81,7 @@ ColorSwatch.propTypes = {
 
 const SwatchGroup = ({ children }) => (
   <Box
-    background="background-front"
+    background="background-surface-tone-1"
     margin={{ bottom: 'medium' }}
     pad="medium"
     gap="medium"
@@ -108,27 +133,58 @@ TokenSwatchList.propTypes = {
 };
 
 export const BackgroundSwatch = () => {
-  const backgroundTokens = filterByPrefix(
-    useColorTokens(),
-    'hpe.color.background.',
+  const getBackgroundValue = useBackgroundValue();
+
+  return (
+    <SwatchGroup>
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.surface.base')}
+        border="border-weak"
+        text="background.surface.base"
+      />
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.hover')}
+        text="background.hover"
+      />
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.info')}
+        text="background.info"
+      />
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.primary.strong')}
+        text="background.primary.strong"
+      />
+    </SwatchGroup>
   );
-  // Choosing to highlight most frequently used backgrounds and use
-  // cross-link to all background colors reference table for full list.
-  const sampleBackgroundTokens = pickTokens(backgroundTokens, [
-    'hpe.color.background.default',
-    'hpe.color.background.back',
-    'hpe.color.background.front',
-    'hpe.color.background.screenOverlay',
-  ]);
+};
 
-  const border = token =>
-    ['hpe.color.background.default', 'hpe.color.background.front'].includes(
-      token.id,
-    )
-      ? 'border-weak'
-      : undefined;
+export const SurfaceSwatch = () => {
+  const getBackgroundValue = useBackgroundValue();
 
-  return <TokenSwatchList border={border} tokens={sampleBackgroundTokens} />;
+  return (
+    <SwatchGroup>
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.surface.base')}
+        border="border-weak"
+        text="background.surface.base"
+      />
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.surface.tone.1')}
+        border="border-weak"
+        text="background.surface.tone.1"
+      />
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.surface.floating')}
+        border="border-weak"
+        text="background.surface.floating"
+      />
+      <ColorSwatch
+        background={getBackgroundValue('hpe.color.background.surface.tone.2')}
+        border="border-weak"
+        text="background.surface.tone.2"
+      />
+    </SwatchGroup>
+  );
 };
 
 export const BorderSwatch = () => {
@@ -143,7 +199,7 @@ export const BorderSwatch = () => {
 
   return (
     <TokenSwatchList
-      background={() => 'background-front'}
+      background={() => 'background-surface-tone-1'}
       border={t => t.value}
       borderSize="small"
       tokens={sampleBorderTokens}
@@ -154,7 +210,9 @@ export const BorderSwatch = () => {
 export const AccentSwatch = () => (
   <TokenSwatchList
     background={t =>
-      t.id.startsWith('hpe.color.border.') ? 'background-front' : t.value
+      t.id.startsWith('hpe.color.border.')
+        ? 'background-surface-tone-1'
+        : t.value
     }
     border={t =>
       t.id.startsWith('hpe.color.border.') ? t.value : undefined

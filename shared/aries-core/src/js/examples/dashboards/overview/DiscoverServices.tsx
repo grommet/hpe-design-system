@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Box, Grid, Heading, Tab, Tabs } from 'grommet';
 import { ServiceCard } from '../../../patterns/ServiceCard';
-import { serviceGroups, services, surfaceBackground } from './data';
+import { serviceGroups, services } from './data';
 
 export const DiscoverServices = () => {
   return (
@@ -27,7 +27,6 @@ export const DiscoverServices = () => {
                     title={service.title}
                     description={service.description}
                     tag={service.tag}
-                    background={surfaceBackground}
                     a11yTitle={`Explore ${service.title}`}
                     // Typically this would route to the service's page.
                     onClick={() => {}}

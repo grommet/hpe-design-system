@@ -2,12 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import { Anchor } from 'grommet';
 import { ShieldCheck } from '@hpe-design/icons-grommet';
+import { MetricCard } from '../../../../patterns/cards';
 import {
   MetricValue,
 } from '../../../../patterns/MetricValue';
 import { formatCount } from '../utils';
 import { Bar } from './Bar';
-import { HealthSection, HealthTile } from './HealthSection';
+import { HealthSection } from './HealthSection';
 import { QuietStatusRow } from './status';
 import {
   availabilityStatus,
@@ -39,7 +40,7 @@ export const HealthOverview = () => {
 
   return (
     <HealthSection>
-      <HealthTile
+      <MetricCard
         title="Availability"
         description={
           <>
@@ -63,8 +64,8 @@ export const HealthOverview = () => {
             Below {targets.availability}% target
           </QuietStatusRow>
         )}
-      </HealthTile>
-      <HealthTile
+      </MetricCard>
+      <MetricCard
         title="Capacity used"
         description={`90% capacity within ${capacity.monthsTo90} months.`}
       >
@@ -84,8 +85,8 @@ export const HealthOverview = () => {
             threshold
           </QuietStatusRow>
         )}
-      </HealthTile>
-      <HealthTile
+      </MetricCard>
+      <MetricCard
         title="Volume protection"
         description={`Policies verified ${volumes.verified}.`}
       >
@@ -100,8 +101,8 @@ export const HealthOverview = () => {
         >
           {unprotected ? `${unprotected} unprotected volumes` : 'All protected'}
         </QuietStatusRow>
-      </HealthTile>
-      <HealthTile
+      </MetricCard>
+      <MetricCard
         title="Failed drives"
         description={`${drives.spares} hot spares available.`}
       >
@@ -114,7 +115,7 @@ export const HealthOverview = () => {
             ? `${drives.failed} rebuilds in progress`
             : 'No rebuilds in progress'}
         </QuietStatusRow>
-      </HealthTile>
+      </MetricCard>
     </HealthSection>
   );
 };
