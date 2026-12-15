@@ -589,6 +589,9 @@ importers:
       grommet-theme-hpe-v8:
         specifier: npm:grommet-theme-hpe@^8.2.0
         version: grommet-theme-hpe@8.3.0(grommet@2.59.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      grommet-theme-hpe-v9:
+        specifier: npm:grommet-theme-hpe@9.0.0-alpha.1
+        version: grommet-theme-hpe@9.0.0-alpha.1(grommet@2.59.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       gsap:
         specifier: ^3.15.0
         version: 3.15.0

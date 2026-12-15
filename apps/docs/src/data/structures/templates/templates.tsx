@@ -139,7 +139,6 @@ export const templates = [
       'A double confirmation exists to ensure that a high-impact action is deliberate and to prevent loss of any unsaved or user-entered information.',
     preview: {
       component: () => <DoubleConfirmationPreview />,
-      background: 'background-back',
     },
     seoDescription: `HPE Design System double confirmation template for screens 
     featuring content within cards.`,
@@ -781,7 +780,6 @@ export const templates = [
           status="warning"
         />
       ),
-      background: 'background-back',
     },
     seoDescription: `Inline notifications help application users by delivering 
     timely, contextual information and feedback related to their actions.`,
@@ -813,7 +811,6 @@ export const templates = [
       component: () => (
         <ToastPreview card title="Hooray" message="Your toast is done!" />
       ),
-      background: 'background-back',
     },
     seoDescription: `Toast notifications are used to communicate low 
     severity level information to users in an unobtrusive way.`,
@@ -908,7 +905,6 @@ export const templates = [
     description: 'A standardized style for displaying code.',
     preview: {
       component: () => <CodeBlocksPreview />,
-      background: 'background-back',
     },
     seoDescription: 'A standardized style for displaying code.',
     sections: ['Guidance', 'Theming', 'Scrolling', 'Line Wrapping'],
@@ -1012,7 +1008,6 @@ export const templates = [
     devoid of any data or information.`,
     preview: {
       component: () => <EmptyStatePreview />,
-      background: 'background-back',
     },
     seoDescription: `An empty state refers to when the UI is devoid of any 
     data or information.`,

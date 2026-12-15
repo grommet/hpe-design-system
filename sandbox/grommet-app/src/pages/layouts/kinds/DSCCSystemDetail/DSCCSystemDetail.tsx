@@ -24,7 +24,7 @@ export const DSCCSystemDetail = () => {
 
   const summaryColumns = ['flex', 'flex', 'auto'];
 
-  const summaryRows = [['xsmall', 'auto']];
+  const summaryRows = [['3xsmall', 'auto']];
 
   const summaryAreas = ['xsmall', 'small'].includes(breakpoint)
     ? [
@@ -52,7 +52,7 @@ export const DSCCSystemDetail = () => {
     : 'medium';
 
   return (
-    <Page pad={{ bottom: 'xlarge' }} flex={false}>
+    <Page pad={{ bottom: '3xlarge' }} flex={false}>
       <PageContent>
         <PageHeader
           title="System detail page"
@@ -65,12 +65,12 @@ export const DSCCSystemDetail = () => {
             />
           }
         />
-        <Box gap="large">
+        <Box gap="xlarge">
           <Grid
             areas={summaryAreas}
             columns={summaryColumns}
             rows={summaryRows}
-            gap={['large', 'xlarge'].includes(breakpoint) ? 'medium' : 'small'}
+            gap={['large', 'xlarge'].includes(breakpoint) ? 'medium' : 'xsmall'}
           >
             <SystemSummary gridArea="summary-1" size={metricSize} />
             <PhysicalCapacity gridArea="summary-2" size={metricSize} />
@@ -80,7 +80,7 @@ export const DSCCSystemDetail = () => {
             areas={detailAreas}
             columns={detailColumns}
             rows={detailRows}
-            gap={['large', 'xlarge'].includes(breakpoint) ? 'large' : 'medium'}
+            gap={['large', 'xlarge'].includes(breakpoint) ? 'xlarge' : 'medium'}
           >
             <DetailPane gridArea="detail-1" />
             <PropertiesGeneral gridArea="detail-2" />

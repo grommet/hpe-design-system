@@ -29,7 +29,7 @@ const StyledBox = styled(Box)`
 
 // match focus indicator rounding to container
 const StyledButton = styled(Button)`
-  border-radius: ${props => props.theme.global.edgeSize[props.round]};
+  border-radius: ${props => props.theme.global.radius[props.round]};
 `;
 
 const Selector = ({
@@ -62,7 +62,7 @@ const Selector = ({
         pad={pad}
         round={round}
         selected={selected}
-        gap="xsmall"
+        gap="3xsmall"
         border={{
           color: selected ? 'brand' : 'border',
         }}

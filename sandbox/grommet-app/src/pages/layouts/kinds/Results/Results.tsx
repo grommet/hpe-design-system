@@ -62,14 +62,14 @@ const ResultDetail = ({ datum }) => {
   const { setShowSupporting } = useContext(SupportingContext);
   return (
     <Box
-      width="large"
+      width="xlarge"
       border={{ color: 'border-weak', side: 'left' }}
-      round={{ corner: 'left', size: 'small' }}
+      round={{ corner: 'left', size: 'medium' }}
       overflow="auto"
       fill="vertical"
     >
-      <Box direction="row" pad="small" align="center" justify="between">
-        <Box direction="row" align="center" gap="small">
+      <Box direction="row" pad="xsmall" align="center" justify="between">
+        <Box direction="row" align="center" gap="xsmall">
           <Button
             icon={<Close />}
             onClick={() => setShowSupporting(undefined)}
@@ -105,7 +105,7 @@ const ResultDetail = ({ datum }) => {
           configuration issues. Immediate diagnostic and optimization actions
           required
         </Paragraph>
-        <Box pad="medium" background="background-front" round="small">
+        <Box pad="medium" background="background-front" round="medium">
           <AcccessPoints />
         </Box>
         <Notification
@@ -116,7 +116,7 @@ const ResultDetail = ({ datum }) => {
           Agent will analyze IOPS telemetry, isolate problematic access points,
           and execute targeted QoS and workload optimization actions.
         </Paragraph>
-        <Box align="start" gap="small">
+        <Box align="start" gap="xsmall">
           <Button
             label="Run pre-deployment"
             size="large"
@@ -149,13 +149,13 @@ const ResultDetail = ({ datum }) => {
 export const Results = () => {
   const { setShowSupporting } = useContext(SupportingContext);
   return (
-    <Page pad={{ bottom: 'large' }}>
+    <Page pad={{ bottom: 'xlarge' }}>
       <PageContent>
         <PageHeader title="Insights" />
         <Data data={insights.insights} properties={properties}>
           <Box gap="medium">
             <Toolbar>
-              <Box width="large">
+              <Box width="xlarge">
                 <DataSearch placeholder="Search insights" />
               </Box>
               <DataFilters layer />
@@ -172,19 +172,19 @@ export const Results = () => {
                     setShowSupporting(<ResultDetail datum={datum} />)
                   }
                 >
-                  <CardBody gap="small">
+                  <CardBody gap="xsmall">
                     <Heading level={2} size="medium" margin="none">
                       {datum.title}
                     </Heading>
                     <Paragraph color="text-weak" margin="none" fill>
                       {datum.description}
                     </Paragraph>
-                    <Box direction="row" gap="small" wrap>
+                    <Box direction="row" gap="xsmall" wrap>
                       {Object.keys(datum.tags).map(key => (
                         <Tag name={key} value={datum.tags[key]} />
                       ))}
                     </Box>
-                    <Box direction="row" justify="between" gap="small">
+                    <Box direction="row" justify="between" gap="xsmall">
                       <Text size="xsmall" color="text-weak">
                         4 min ago
                       </Text>

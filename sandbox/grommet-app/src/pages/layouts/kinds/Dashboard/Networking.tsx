@@ -6,17 +6,17 @@ import { AIGenFill } from '@hpe-design/icons-grommet';
 
 export const Networking = () => (
   <Card onClick={() => {}}>
-    <CardBody direction="row" gap="small">
+    <CardBody direction="row" gap="xsmall">
       <Box
         alignSelf="start"
-        round="small"
-        pad="small"
+        round="medium"
+        pad="xsmall"
         background="background-contrast"
         flex={false}
       >
         <AIGenFill />
       </Box>
-      <Box gap="xsmall">
+      <Box gap="3xsmall">
         <Heading level={2} size="small" margin="none">
           Networking
         </Heading>
