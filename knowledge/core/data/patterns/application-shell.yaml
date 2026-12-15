@@ -13,8 +13,8 @@ problem:
 solution: Use Grid with named areas for layout structure. Place a NavigationMenu
   pattern in the nav sidebar slot — do not build ad-hoc Anchor-based navigation.
   Navigation sidebar collapses to a Layer on mobile. Header contains branding and
-  context controls. Main content area uses rounded corners. Optional context pane
-  slides in from the right for help, user preferences, or AI assistance.
+  context controls. Optional context pane slides in from the right for help, user
+  preferences, or AI assistance.
 relatedComponents:
   - grid
   - box
@@ -31,9 +31,9 @@ usage:
     - 'Use semantic HTML elements: aside for navigation, Header for app header, Main
       for content.'
     - Use ResponsiveContext to adapt layout for mobile breakpoints.
-    - Use background='background-front' for navigation and context panes, background='background-back'
-      for main content.
-    - Round the top corners of Main content for visual polish.
+    - "Use background='background-surface-tone-1' for the navigation sidebar and
+      the context pane. Set no background on Header or Main: they read as the
+      page."
     - Implement navigation as a Layer on mobile with proper focus management.
     - Use context pane for non-modal, secondary content like help or settings.
   whenToAvoid:
@@ -86,7 +86,7 @@ graph:
       props:
         gridArea: 'nav'
         as: 'aside'
-        background: 'background-front'
+        background: 'background-surface-tone-1'
       children: [slot-nav-menu]
       binding: static
 
@@ -146,14 +146,8 @@ graph:
       role: main content area
       props:
         gridArea: 'main'
-        background: 'background-back'
-        roundCorner: 'top'
-        roundSize: 'small'
       children: [slot-main-content]
       binding: static
-      notes: >
-        Top-right corner un-rounds to top-left when the context pane is closed,
-        creating a seamless edge with the context pane opening.
 
     - id: slot-main-content
       componentId: box
@@ -170,7 +164,7 @@ graph:
       props:
         gridArea: 'context-pane'
         as: 'aside'
-        background: 'background-front'
+        background: 'background-surface-tone-1'
         widthMin: 'small'
       children: [slot-context-content]
       binding: state

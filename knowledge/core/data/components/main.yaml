@@ -7,7 +7,9 @@ props:
   - name: background
     type: string
     required: false
-    description: Background color token (use 'background-back' for main areas)
+    description:
+      'Background color token. Leave unset: the theme supplies the page
+      background.'
   - name: pad
     type: string | object
     required: false
@@ -34,43 +36,46 @@ usage:
   whenToUse:
     - Use Main for the primary content area of an app layout.
     - Reuse the application shell's Main rather than adding another in the routed page.
-    - Use background='background-back' for proper visual hierarchy.
     - Place inside Grid when building app shell layouts.
-    - Use round prop on top corners for polished app shell look.
   whenToAvoid:
     - Do not use Box as='main' — use Main component.
     - Do not use more than one Main per page.
     - Do not nest Main inside Main.
     - Do not place Main inside Page or PageContent.
+    - Do not set background on Main. The theme supplies the page background.
 examples:
   - description: Main in App Shell
-    code:
-      "<Main\n  gridArea=\"main\"\n  background=\"background-back\"\n  round={{\
-      \ corner: 'top-left', size: 'small' }}\n  pad=\"medium\"\n>\n  <Page>\n    <PageContent>\n\
-      \      {/* Page content here */}\n    </PageContent>\n  </Page>\n</Main>"
+    code: |-
+      <Main gridArea="main" pad="medium">
+        <Page>
+          <PageContent>
+            {/* Page content here */}
+          </PageContent>
+        </Page>
+      </Main>
   - description: App Shell with SkipLinks (accessibility best practice)
-    code:
-      "// Place SkipLinks as the very first child of the root Grommet/Box\n<SkipLinks>\n\
-      \  <SkipLink id=\"main-content\" label=\"Skip to main content\" />\n</SkipLinks>\n\
-      <Header>...</Header>\n<Main id=\"main-content\" gridArea=\"main\" background=\"\
-      background-back\" overflow=\"auto\">\n  {/* page content */}\n</Main>"
+    code: |-
+      // Place SkipLinks as the very first child of the root Grommet/Box
+      <SkipLinks>
+        <SkipLink id="main-content" label="Skip to main content" />
+      </SkipLinks>
+      <Header>...</Header>
+      <Main id="main-content" gridArea="main" overflow="auto">
+        {/* page content */}
+      </Main>
 variants:
   - name: default
     description: Standalone main content wrapper with no visual decoration.
     when:
       Simple page layouts where Main wraps all page content and is not part of an
       app shell grid.
-    example: <Main background="background-back" pad="medium">{/* page content */}</Main>
+    example: <Main pad="medium">{/* page content */}</Main>
   - name: app-shell
-    description:
-      Main used as a named grid area in an app shell layout. Typically styled
-      with a rounded top-left corner to complement a fixed sidebar.
+    description: Main used as a named grid area in an app shell layout.
     when:
       Application shell patterns with a fixed Header and sidebar Nav where the main
       area scrolls independently.
-    example:
-      '<Main gridArea="main" background="background-back" round={{ corner: ''top-left'',
-      size: ''small'' }} fill>{/* content */}</Main>'
+    example: <Main gridArea="main" fill>{/* content */}</Main>
 anatomy:
   - label: main landmark
     region: root

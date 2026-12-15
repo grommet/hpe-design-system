@@ -24,6 +24,9 @@ usage:
     - Place branding on the left and utility controls on the right.
     - Use within Grid for app shell layouts.
     - Apply semantic pad and height tokens.
+    - "The header reads as the page: leave background unset. If it stays in
+      place while content scrolls beneath it, set
+      background='background-surface-base' so it stays opaque."
   whenToAvoid:
     - Do not use Box for app headers — use Header.
     - Do not nest multiple Header components.
@@ -31,15 +34,13 @@ usage:
 examples:
   - description: App Header (brand + utility controls)
     code:
-      "<Header\n  pad={{ horizontal: 'medium', vertical: 'small' }}\n  background=\"\
-      background-front\"\n>\n  <Button plain>\n    <Text><Text weight=\"bold\">HPE</Text>\
+      "<Header pad={{ horizontal: 'medium', vertical: 'small' }}>\n  <Button plain>\n    <Text><Text weight=\"bold\">HPE</Text>\
       \ App Name</Text>\n  </Button>\n  <Box direction=\"row\" gap=\"small\">\n    <Button\
       \ icon={<Notification />} tip=\"Notifications\" />\n    <Button icon={<User />}\
       \ tip=\"Account\" />\n  </Box>\n</Header>"
   - description: Header with inline search
     code:
-      "<Header\n  pad={{ horizontal: 'medium', vertical: 'small' }}\n  background=\"\
-      background-front\"\n  border=\"bottom\"\n>\n  <Button plain label={<Text weight=\"\
+      "<Header pad={{ horizontal: 'medium', vertical: 'small' }}>\n  <Button plain label={<Text weight=\"\
       bold\">HPE App</Text>} />\n  <Box flex direction=\"row\" justify=\"center\">\n\
       \    <TextInput\n      icon={<Search />}\n      placeholder=\"Search...\"\n  \
       \    style={{ maxWidth: '320px' }}\n    />\n  </Box>\n  <Box direction=\"row\"\
@@ -56,7 +57,7 @@ examples:
         const size = useContext(ResponsiveContext);
         const isSmall = size === 'small' || size === 'xsmall';
         return (
-          <Header pad={{ horizontal: 'medium', vertical: 'small' }} background="background-front" border="bottom">
+          <Header pad={{ horizontal: 'medium', vertical: 'small' }}>
             <Button plain label={<Text weight="bold">HPE App</Text>} />
             {isSmall ? (
               <Menu
@@ -83,7 +84,7 @@ variants:
       Default for all apps. Use as the starting point and add nav or search zones
       as needed.
     example:
-      '<Header pad={{ horizontal: ''medium'', vertical: ''small'' }} background="background-front"><Button
+      '<Header pad={{ horizontal: ''medium'', vertical: ''small'' }}><Button
       plain label="HPE App" /><Box direction="row" gap="small"><Button icon={<Notification
       />} /><Button icon={<User />} /></Box></Header>'
   - name: with-search

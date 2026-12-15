@@ -111,8 +111,7 @@ graph:
     - id: card-metric
       componentId: card
       role: metric card
-      props:
-        background: 'background-front'
+      props: {}
       children: [card-body-metric]
       binding: slot
       notes: >
@@ -195,8 +194,7 @@ graph:
     - id: card-activity-feed
       componentId: card
       role: activity feed card
-      props:
-        background: 'background-front'
+      props: {}
       children: [card-header-activity, card-body-activity]
       binding: static
 

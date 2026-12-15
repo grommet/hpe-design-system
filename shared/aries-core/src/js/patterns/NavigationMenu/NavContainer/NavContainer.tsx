@@ -41,6 +41,9 @@ export const NavContainer = ({
           navigationId={navigationId}
           open={open}
           setOpen={setOpen}
+          // The sticky header covers items as they scroll, so it matches a
+          // background set on the menu.
+          background={rest.background}
         />
       )}
       {/* Items scroll independently of the sticky header above. pad.top

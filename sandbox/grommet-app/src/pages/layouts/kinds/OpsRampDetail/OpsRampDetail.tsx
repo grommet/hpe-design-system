@@ -34,13 +34,13 @@ export const OpsRampDetail: React.FC = () => {
   // width than the table.
   const gridColumns = [
     ['medium', 'auto'],
-    ['small', 'medium'],
+    ['xsmall', 'medium'],
   ];
 
   const columnsGap = {
-    xsmall: 'xsmall',
-    small: 'xsmall',
-    medium: 'small',
+    xsmall: '3xsmall',
+    small: '3xsmall',
+    medium: 'xsmall',
     large: 'medium',
     xlarge: 'medium',
   };
@@ -59,7 +59,7 @@ export const OpsRampDetail: React.FC = () => {
         setExpanded={() => {}}
         sideBarOpen={!isSidebarCollapsed}
       />
-      <Page pad={{ bottom: 'xlarge' }}>
+      <Page pad={{ bottom: '3xlarge' }}>
         <PageContent>
           <PageHeader
             title="Kubernetes"

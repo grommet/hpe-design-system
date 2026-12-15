@@ -1,10 +1,11 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import { execFileSync, spawnSync } from 'node:child_process';
-import { createHash } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
 const name = 'hpe-design-tokens';
@@ -26,6 +27,7 @@ export async function publishAlpha({
   npm,
   smoke,
   isAncestor,
+  sleep = setTimeout,
 }) {
   const number = runNumber(metadata.version);
   if (
@@ -47,12 +49,22 @@ export async function publishAlpha({
     }
     return state;
   };
+  const waitForState = async (ready, message) => {
+    for (let attempt = 0; attempt <= 30; attempt += 1) {
+      const state = await readState();
+      if (ready(state)) return state;
+      if (attempt === 30) throw new Error(message);
+      console.log(`${message} Retrying in 10 seconds (${attempt + 1}/30).`);
+      await sleep(10000);
+    }
+  };
   let state = await readState();
   const temporaryVersion = state['dist-tags'][temporaryTag];
   if (temporaryVersion && temporaryVersion !== metadata.version) {
     throw new Error(`Temporary tag ${temporaryTag} points to another version.`);
   }
-  if (!state.versions[metadata.version]) {
+  const needsPublish = !state.versions[metadata.version];
+  if (needsPublish) {
     await npm([
       'publish',
       '--ignore-scripts',
@@ -61,18 +73,14 @@ export async function publishAlpha({
       '--tag',
       temporaryTag,
     ]);
-    for (let attempt = 0; attempt < 5; attempt += 1) {
-      state = await readState();
-      if (state.versions?.[metadata.version]) break;
-      if (attempt < 4) await new Promise(resolve => setTimeout(resolve, 10000));
-    }
   }
+  state = await waitForState(
+    state =>
+      Boolean(state.versions[metadata.version]?.dist?.tarball) &&
+      (!needsPublish || state['dist-tags'][temporaryTag] === metadata.version),
+    `Published version ${metadata.version} is not visible in the registry.`,
+  );
   const published = state.versions?.[metadata.version];
-  if (!published?.dist?.tarball) {
-    throw new Error(
-      `Published version ${metadata.version} is not visible in the registry.`,
-    );
-  }
   if (
     published.hpeDesignTokensAlpha?.commit !== metadata.commit_sha ||
     published.hpeDesignTokensAlpha?.runId !== metadata.run_id
@@ -109,15 +117,20 @@ export async function publishAlpha({
   }
   if (advance) {
     await npm(['dist-tag', 'add', `${name}@${metadata.version}`, 'alpha']);
-    state = await readState();
-    if (state['dist-tags']?.alpha !== metadata.version) {
-      throw new Error(
-        'Registry alpha tag does not point to the published version.',
-      );
-    }
+    state = await waitForState(
+      state => state['dist-tags'].alpha === metadata.version,
+      'Registry alpha tag does not point to the published version.',
+    );
   }
   if (state['dist-tags']?.[temporaryTag] === metadata.version) {
     await npm(['dist-tag', 'rm', name, temporaryTag]);
+    state = await waitForState(state => {
+      const version = state['dist-tags'][temporaryTag];
+      if (version && version !== metadata.version) {
+        throw new Error(`Temporary tag ${temporaryTag} changed unexpectedly.`);
+      }
+      return !version;
+    }, `Temporary tag ${temporaryTag} is still visible in the registry.`);
   } else if (state['dist-tags']?.[temporaryTag]) {
     throw new Error(`Temporary tag ${temporaryTag} changed unexpectedly.`);
   }
@@ -125,7 +138,11 @@ export async function publishAlpha({
 }
 
 async function request(url) {
-  const response = await fetch(url, { cache: 'no-store' });
+  const response = await fetch(url, {
+    cache: 'no-store',
+    headers: { 'Cache-Control': 'no-cache' },
+    signal: AbortSignal.timeout(30000),
+  });
   if (!response.ok)
     throw new Error(`Registry request failed: ${response.status} ${url}`);
   return response;
@@ -154,7 +171,8 @@ async function main(directory) {
   const result = await publishAlpha({
     metadata,
     bytes: fs.readFileSync(tarball),
-    getPackage: async () => (await request(registry)).json(),
+    getPackage: async () =>
+      (await request(`${registry}?cache-bust=${randomUUID()}`)).json(),
     getTarball: async url => {
       const parsed = new URL(url);
       if (
