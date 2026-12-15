@@ -6,7 +6,7 @@ import { SubscriptionDetails } from '../js/examples/data-collections/subscriptio
 import SubscriptionDetailsSource from '../js/examples/data-collections/subscription-details/SubscriptionDetails.tsx?raw';
 
 const meta = {
-  title: 'Patterns/Data collections',
+  title: 'Examples/Data collections',
   parameters: {
     layout: 'fullscreen',
     controls: { disable: true },
