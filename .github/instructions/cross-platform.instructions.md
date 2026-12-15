@@ -23,6 +23,7 @@ operable on macOS, Linux, and Windows.
   syntax.
 - Do not use Unix-only utilities or constructs in scripts run across platforms.
 - Resolve executables through the package manager or Node.js where possible.
+- Use cross-env to set environment variables in package.json scripts so they work across operating systems.
 - When shell commands are unavoidable, keep them separate from cross-platform
   Node.js code and document the platform requirement.
 
