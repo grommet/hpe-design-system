@@ -1,6 +1,6 @@
 ---
 name: run-surface-color-migration
-description: 'Migrate one example, story or page from the earlier background design tokens (background-back, background-front, background-floating) to the Landmark surface design tokens. Use when asked to migrate existing work to the surface design tokens.'
+description: 'Perform a scoped migration (e.g., example, story, or page) from the earlier background design tokens (`background-back`, `background-front`, `background-floating`) to the Landmark surface design tokens. Use when asked to migrate existing work to the surface design tokens.'
 argument-hint: '[the example, story or page to migrate] [most related issue]'
 license: Apache-2.0
 version: 1.0.0
