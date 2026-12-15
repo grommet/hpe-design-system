@@ -159,7 +159,7 @@ export const Devices = () => {
       </Box>
       <Box overflow={{ horizontal: 'auto' }} skeleton={skeleton}>
         <DataTable
-          aria-labelledby="devices-table"
+          aria-describedby="devices-table"
           columns={tableColumns}
           onSelect={() => {}}
           sortable

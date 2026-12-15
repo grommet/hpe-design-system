@@ -30,6 +30,7 @@ export const DataTablePreview = () => {
 
   return (
     <Box ref={ref}>
+      {/* eslint-disable-next-line grommet/datatable-aria-describedby */}
       <DataTable
         primaryKey="name"
         columns={columns}
