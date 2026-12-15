@@ -15,6 +15,8 @@ The four enabled states of the handle now share one background. Before, they wer
 | `selected.rest.background` | `color.background.default` | `color.background.surface.floating` | Stays `#ffffff` | `#1d1f27` becomes `#22252e` |
 | `selected.hover.background` | `color.background.default` | `color.background.surface.floating` | Stays `#ffffff` | `#1d1f27` becomes `#22252e` |
 
+`grommet-theme-hpe` uses the rest background for the handle in every state, so Grommet applications see one change in dark mode: `#292d3a` becomes `#22252e`. The other three rows matter when you use the design tokens directly.
+
 `switch.default.control.handle.disabled.rest.background` is unchanged.
 
 **Drop: no visible change**
