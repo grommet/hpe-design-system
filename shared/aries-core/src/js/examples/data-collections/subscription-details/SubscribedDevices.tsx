@@ -22,10 +22,8 @@ import {
 import { DataContext } from 'grommet';
 import { Search, StatusCritical } from '@hpe-design/icons-grommet';
 import { EmptyState } from '../../../patterns/EmptyState';
-import { ContentPane } from './layout/ContentPane';
 import {
   devices,
-  surfaceBackground,
   type SubscribedDevice,
   supportStatuses,
   type SupportStatus as SupportStatusValue,
@@ -140,7 +138,7 @@ const DevicesContent = () => {
 };
 
 export const SubscribedDevices = () => (
-  <ContentPane as="section" background={surfaceBackground} gap="small">
+  <Box as="section" gap="small">
     <Heading id={headingId} level={2} margin="none" tabIndex={-1}>
       Subscribed devices
     </Heading>
@@ -169,5 +167,5 @@ export const SubscribedDevices = () => (
       <DataSummary />
       <DevicesContent />
     </Data>
-  </ContentPane>
+  </Box>
 );

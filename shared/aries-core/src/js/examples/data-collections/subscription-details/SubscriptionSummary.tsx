@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react';
 import { Box, Card, CardBody, CardHeader, Grid, Heading, Text } from 'grommet';
 import { MetricValue } from '../../../patterns/MetricValue';
-import { formatDate, subscription, surfaceBackground } from './data';
+import { formatDate, subscription } from './data';
 
 type SummaryCardProps = {
   children: ReactNode;
@@ -14,7 +14,7 @@ type SummaryCardProps = {
 // One fact about the subscription: a title, a headline value, and an
 // optional line of supporting detail beneath it.
 const SummaryCard = ({ children, detail, title }: SummaryCardProps) => (
-  <Card background={surfaceBackground}>
+  <Card>
     {/* The header's bottom padding is removed so the title and headline
         value are separated by the body's padding alone (one step). */}
     <CardHeader pad={{ horizontal: 'medium', top: 'medium', bottom: 'none' }}>

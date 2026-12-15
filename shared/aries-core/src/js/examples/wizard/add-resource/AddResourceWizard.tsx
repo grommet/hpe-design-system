@@ -36,9 +36,7 @@ export const AddResourceWizard = ({
   const bodyRef = useRef<HTMLDivElement>(null);
 
   return (
-    // Wizard only paints its own background-back page surface when it
-    // renders the default layout, so the custom composition supplies it here.
-    <Box fill background="background-back">
+    <Box fill>
       <Wizard<ResourceFormValues>
         key={wizardKey}
         id="add-resource-wizard"

@@ -123,13 +123,14 @@ rules:
       reads as distinct only when it differs from what is behind it, which
       is why the two tones alternate. `background-surface-tone-2` can share a
       value with the page or a floating layer, so it is used only on
-      `background-surface-tone-1`. A floating layer is a root surface like the
-      page, so the tones start again inside it. The earlier `background-back`,
-      `background-front`, and `background-floating` tokens are retained for
-      pre-existing work. To move existing work onto the surface tokens, follow
-      the design token versioning guidance: replace each earlier token by
-      role, then check that each container is still needed, because some
-      existed only to separate content from the page behind it.
+      `background-surface-tone-1`. A floating layer opens over the page rather
+      than in it, so the tones start again inside it. The earlier
+      `background-back`, `background-front`, and `background-floating` tokens
+      are retained for pre-existing work. To move existing work onto the
+      surface tokens, follow the design token versioning guidance: replace
+      each earlier token by role, then check that each container is still
+      needed, because some existed only to separate content from the page
+      behind it.
     relatedTo:
       - kind: external
         label: HPE Design System understanding surfaces

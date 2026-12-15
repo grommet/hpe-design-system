@@ -5,7 +5,11 @@ import { Code, Book, Table } from '@hpe-design/icons-grommet';
 // TODO replace with DS icon package when available
 import { Figma } from 'grommet-icons';
 import { Box, Text } from 'grommet';
-import { ButtonStates, ContentLayoutPreview } from '../../examples';
+import {
+  ButtonStates,
+  ContentLayoutPreview,
+  PreviewIcon,
+} from '../../examples';
 
 export const tokens = [
   {
@@ -13,7 +17,7 @@ export const tokens = [
     type: 'Getting started',
     description: 'The what and why of design tokens.',
     preview: {
-      component: () => <Book size="xxlarge" color="text-strong" />,
+      component: () => <PreviewIcon icon={Book} color="icon-strong" />,
     },
     seoDescription: 'The what and why of design tokens.',
     sections: [],
@@ -172,7 +176,7 @@ export const tokens = [
     type: 'Building with tokens',
     description: 'How to map design tokens to code.',
     preview: {
-      component: () => <Code size="xxlarge" color="text-strong" />,
+      component: () => <PreviewIcon icon={Code} color="icon-strong" />,
     },
     seoDescription: 'How to map design tokens to code.',
     sections: [],
@@ -188,7 +192,7 @@ export const tokens = [
     type: 'Building with tokens',
     description: 'How to use design tokens with Figma variables.',
     preview: {
-      component: () => <Figma size="xxlarge" color="plain" />,
+      component: () => <PreviewIcon icon={Figma} color="plain" />,
     },
     seoDescription: 'How to use design tokens with Figma variables.',
     sections: [],
@@ -222,7 +226,7 @@ export const tokens = [
     type: 'Building with tokens',
     description: 'An overview of all available design tokens.',
     preview: {
-      component: () => <Table size="xxlarge" />,
+      component: () => <PreviewIcon icon={Table} color="icon-strong" />,
     },
     seoDescription: 'An overview of all available design tokens.',
     sections: [],

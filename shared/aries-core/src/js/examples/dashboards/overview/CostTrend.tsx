@@ -6,7 +6,7 @@ import { Box, Chart, Stack, Text, ThemeContext } from 'grommet';
 import styled from 'styled-components';
 import { ChartCard } from '../../../patterns/cards';
 import { MetricValue } from '../../../patterns/MetricValue';
-import { budget, costTrend, surfaceBackground } from './data';
+import { budget, costTrend } from './data';
 
 const TypedChartCard = ChartCard as ComponentType<
   Partial<ComponentProps<typeof ChartCard>>
@@ -106,7 +106,6 @@ export const CostTrend = ({ ...rest }: CostTrendProps) => (
     title="Cost trend"
     level={3}
     subtitle={<Text size="small">Monthly · all services</Text>}
-    background={surfaceBackground}
     {...rest}
   >
     <Box gap="xxsmall">
