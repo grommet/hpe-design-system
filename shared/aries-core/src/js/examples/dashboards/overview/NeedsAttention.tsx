@@ -5,7 +5,7 @@ import { Box, Button, Text } from 'grommet';
 import { LinkNext } from '@hpe-design/icons-grommet';
 import { ChartCard } from '../../../patterns/cards';
 import { StatusCount } from '../../../patterns/status';
-import { attentionItems, surfaceBackground } from './data';
+import { attentionItems } from './data';
 import { formatCount } from './utils';
 
 const TypedChartCard = ChartCard as ComponentType<
@@ -30,7 +30,6 @@ export const NeedsAttention = ({ ...rest }: NeedsAttentionProps) => (
         tip="View all"
       />
     }
-    background={surfaceBackground}
     {...rest}
   >
     <Box flex justify="between" gap="medium">

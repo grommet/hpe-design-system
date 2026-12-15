@@ -59,8 +59,8 @@
   definition: >
     Surfaces are what a page is built from: the page itself, containers such
     as cards and panels, and floating layers that appear above them. Each
-    surface holds content or sets it apart from its surroundings. The page
-    and a floating layer are root surfaces, which containers sit on. A
+    surface holds content or sets it apart from its surroundings. Containers
+    sit on the page, on a floating layer, or inside another container. A
     container is a surface when its background sets it apart from what is
     behind it. HPE minimizes borders and Card has no elevation at rest, so
     background and corner radius are what make a surface read as one.

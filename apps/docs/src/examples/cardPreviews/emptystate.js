@@ -14,7 +14,7 @@ export const EmptyStatePreview = () => {
     <Box ref={ref} pad="small">
       <EmptyState
         title="Empty state title"
-        description="Empty state message will be displayed here."
+        description="Message will be displayed here."
         icon={<Info />}
         actions={
           <Button label="action item" primary size="small" />

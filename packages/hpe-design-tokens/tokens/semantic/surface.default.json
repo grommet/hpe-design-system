@@ -5,7 +5,7 @@
         "base": {
           "DEFAULT": {
             "REST": {
-              "$description": "Root surface for the page, app background or canvas. Content and containers sit on it. A container placed on it takes `background-surface-tone-1`. Keywords: page, canvas, root",
+              "$description": "Surface for the page, app background or canvas. Content and containers sit on it. A container placed on it takes background-surface-tone-1. Keywords: page, canvas",
               "$extensions": {
                 "com.figma": {
                   "codeSyntax": {},
@@ -55,7 +55,7 @@
         "floating": {
           "DEFAULT": {
             "REST": {
-              "$description": "Root surface for UI that renders over the page rather than in it: modals, drawers, menus, tooltips. Not for panels that are part of the layout. A container inside it takes background-surface-tone-1. Keywords: layer, dialog, popover, drawer, floating, dropdown, elevated",
+              "$description": "Surface for UI that renders over the page rather than in it: modals, drawers, menus, tooltips. Not for panels that are part of the layout. A container inside it takes background-surface-tone-1. Keywords: layer, dialog, popover, drawer, floating, dropdown, elevated",
               "$extensions": {
                 "com.figma": {
                   "codeSyntax": {},
