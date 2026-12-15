@@ -67,7 +67,7 @@ A table being large, dense, or scrollable is not, on its own, a reason to contai
 
 Leave a short form, or a wizard step with one section, uncontained. Spacing and labels already carry the structure, and it is usually alone on its surface.
 
-When a form or a wizard step has several sections, give each section a container by default. Sections of fields hold similar content, so they run together without one. Avoid wrapping the whole form instead, because that restates a boundary the page already provides.
+When a form or a wizard step has several sections, headings and spacing separate them by default. In a long form with clear sections, a container for each section can help by binding each heading to the fields it governs. Avoid wrapping the whole form instead, because that restates a boundary the page already provides.
 
 Inputs carry their own fill and border, so they can stay distinct on a toned container without adjustment.
 
@@ -129,9 +129,9 @@ Whether an element is contained. These are sensible defaults that depend on the 
 | Page header (title, breadcrumbs, actions) | uncontained             | Sits directly on the page.                                |
 | Card                                      | toned                   | [Cards and card sets](#cards-and-card-sets)               |
 | Data table or list                        | uncontained             | [Tables](#tables)                                         |
-| Simple linear form                        | uncontained             | Contain per section when it has several sections.         |
+| Simple linear form                        | uncontained             | [Forms](#forms)                                           |
 | Metadata block (key/value)                | uncontained             | Contain when its peers are contained.                     |
-| Wizard step body                          | uncontained on the page | Contain each section when a step has several.             |
+| Wizard step body                          | uncontained on the page | [Forms](#forms)                                           |
 | Tabs                                      | uncontained             | [Tabs and containment scope](#tabs-and-containment-scope) |
 
 ## Page examples using surfaces
@@ -179,7 +179,7 @@ placeholder image
 
 **Step header:** Uncontained. Spacing and typography already group the step count, the title, and the description.
 
-**Form sections:** Each section takes its own container using `background.surface.tone.1`. The form has several sections, and each carries its own heading and set of inputs, so the container binds the heading to the fields it governs.
+**Form sections:** Each section takes its own container using `background.surface.tone.1`. Headings and spacing are the default, and a container is optional. This form is long, and each section carries its own heading and set of inputs, so the container binds the heading to the fields it governs.
 
 **Options and inputs inside a section:** Uncontained on the section's surface. Each is a form control with its own border, so it takes no tone. See [forms](#forms).
 
