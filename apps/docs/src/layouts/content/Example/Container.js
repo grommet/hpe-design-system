@@ -10,6 +10,7 @@ export const Container = ({
   docs, // link to grommet doc for component
   figma, // link to figma design
   guidance, // link to Design System guidance
+  hasControls, // controls bar below completes the bottom edge
   height: heightProp,
   horizontalLayout,
   pad,
@@ -38,12 +39,9 @@ export const Container = ({
       height={height}
       justify="center"
       margin={showResponsiveControls ? { top: '3xsmall' } : undefined}
-      pad={
-        pad || (template ? { horizontal: 'xlarge', top: 'xlarge' } : 'xlarge')
-      }
+      pad={pad || 'xlarge'}
       round={
-        !horizontalLayout &&
-        (designer || docs || figma || guidance || screenContainer || template)
+        !horizontalLayout && hasControls
           ? { corner: 'top', size: 'medium' }
           : 'medium'
       }
@@ -57,6 +55,7 @@ Container.propTypes = {
   docs: PropTypes.string,
   figma: PropTypes.string,
   guidance: PropTypes.string,
+  hasControls: PropTypes.bool,
   height: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
   horizontalLayout: PropTypes.bool,
   pad: PropTypes.oneOfType([PropTypes.string, PropTypes.object]),
