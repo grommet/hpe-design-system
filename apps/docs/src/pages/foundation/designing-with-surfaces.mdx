@@ -14,7 +14,7 @@ When applying surfaces to a page, decide in this order:
 2. **Which design token it takes.** This follows from where it sits:
    - A page or canvas is `background.surface.base`. Modals, drawers, menus, and tooltips are `background.surface.floating`, and are typically pre-styled.
    - The first container on the page, or on a floating layer, takes `background.surface.tone.1`. A container inside it takes `background.surface.tone.2`. There are two tones, and they keep alternating.
-   - A container that should match what is behind it takes no surface.
+   - Don't specify surface background for a container that should match what is behind it.
 
 Choose each surface for the role it plays, not for its color. The values behind the design tokens differ between light and dark modes and can change.
 
