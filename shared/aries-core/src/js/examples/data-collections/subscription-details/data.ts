@@ -2,10 +2,6 @@
 // SPDX-License-Identifier: Apache-2.0
 import serversData from './servers.json';
 
-export const surfaceBackground = 'background-surface-tone-1';
-// Surfaces within the panel, such as message bubbles and cards.
-export const raisedBackground = 'background-surface-tone-2';
-
 export const subscription = {
   key: 'K386551201',
   tier: 'Enhanced-ProLiant',
