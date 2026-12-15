@@ -3,6 +3,19 @@
 import React from 'react';
 import { Box } from 'grommet';
 
+// One Box with a background, a border, rounded corners and padding. The
+// block inside it makes the padding visible.
 export const BoxPreview = () => (
-    <Box fill border={{ color: 'border', size: 'large' }} pad="medium" />
-  );
+  <Box aria-hidden="true" fill align="center" pad="small">
+    <Box
+      background="background-accent-purple-weak"
+      border={{ color: 'border-strong' }}
+      flex
+      pad="medium"
+      round="medium"
+      width="small"
+    >
+      <Box flex background="background-surface-tone-2" round="small" />
+    </Box>
+  </Box>
+);

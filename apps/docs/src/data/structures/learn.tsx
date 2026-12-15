@@ -4,10 +4,10 @@
 // TODO replace with DS icon package when available
 import { Grommet } from 'grommet-icons';
 import {
-  BoxPreview,
+  BoxModelPreview,
   DataHowTo,
   DataHowToAddAdditionalControls,
-  GridPreview,
+  GridFundamentalsPreview,
 } from '../../examples/cardPreviews';
 
 export const learn = [
@@ -18,7 +18,7 @@ export const learn = [
     description:
       'Build a hero section to learn about fundamental Box properties.',
     preview: {
-      component: () => <BoxPreview />,
+      component: () => <BoxModelPreview />,
     },
     seoDescription:
       'Build a hero section to learn about fundamental Box properties.',
@@ -33,7 +33,7 @@ export const learn = [
     description:
       'Learn how to use Grid for laying out content in responsive designs.',
     preview: {
-      component: () => <GridPreview />,
+      component: () => <GridFundamentalsPreview />,
     },
     seoDescription:
       'Learn how to use Grid for laying out content in responsive designs.',
