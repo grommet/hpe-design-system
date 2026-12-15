@@ -2,8 +2,25 @@
 'hpe-design-tokens': minor
 ---
 
-Point `drop.default.background` and the four enabled `switch.default.control.handle` backgrounds (`rest`, `hover`, `selected.rest`, `selected.hover`) at `color.background.surface.floating`.
+Move Drop and the Switch handle onto `color.background.surface.floating`. The Switch handle changes color in dark mode. Nothing else changes appearance.
 
-In dark mode the Switch handle becomes `base.color.grey.1200` in all four states, where it was `grey.1000` at rest and `grey.1300` otherwise; check its appearance when upgrading.
+**Switch handle: check it in dark mode**
 
-Point the seven Figma-only Tip, Calendar drop-container and notification toast backgrounds at the same Surface floating alias. Their resolved light/dark colors and the published package output are unchanged; no application migration is required.
+The four enabled states of the handle now share one background. Before, they were split across two design tokens, so in dark mode the handle was a different color at rest than in its other states. This is the only change you will see on upgrade without migrating anything.
+
+| `switch.default.control.handle` | Before | Now | Light | Dark |
+| --- | --- | --- | --- | --- |
+| `rest.background` | `color.background.front` | `color.background.surface.floating` | Stays `#ffffff` | `#292d3a` becomes `#22252e` |
+| `hover.background` | `color.background.default` | `color.background.surface.floating` | Stays `#ffffff` | `#1d1f27` becomes `#22252e` |
+| `selected.rest.background` | `color.background.default` | `color.background.surface.floating` | Stays `#ffffff` | `#1d1f27` becomes `#22252e` |
+| `selected.hover.background` | `color.background.default` | `color.background.surface.floating` | Stays `#ffffff` | `#1d1f27` becomes `#22252e` |
+
+`switch.default.control.handle.disabled.rest.background` is unchanged.
+
+**Drop: no visible change**
+
+`drop.default.background` now points to `color.background.surface.floating`, where it pointed to `color.background.floating`. The color is the same in light and dark. `menu.default.drop.background` and `select.default.drop.background` follow it, as they did before.
+
+**In Figma only**
+
+Seven Figma-only backgrounds move to `color.background.surface.floating` in the same way, with no change of color: Tip, the Calendar drop container, and the five notification toast statuses. They are not part of the published package.
