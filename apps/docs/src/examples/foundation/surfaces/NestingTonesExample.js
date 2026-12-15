@@ -4,13 +4,12 @@ import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import { Box, ResponsiveContext, Text } from 'grommet';
 
-// TODO: replace with the background.surface.* design tokens once they are in
-// the theme (#5969). The values are those of surface.default.json.
+// The surface design tokens, by their color names in the theme.
 const SURFACE = {
-  base: { light: '#FFFFFF', dark: '#1D1F27' },
-  floating: { light: '#FFFFFF', dark: '#22252E' },
-  tone1: { light: '#F7F7F7', dark: '#292D3A' },
-  tone2: { light: '#FFFFFF', dark: '#22252E' },
+  base: 'background-surface-base',
+  floating: 'background-surface-floating',
+  tone1: 'background-surface-tone-1',
+  tone2: 'background-surface-tone-2',
 };
 
 // The names of the tones are still being decided. Change them here.
@@ -36,7 +35,7 @@ const PLACEHOLDER = {
 const OVERLAP = { across: '20%', down: '12px' };
 
 const Surface = ({ name, ...rest }) => (
-  <Box background={{ color: SURFACE[name] }} {...rest} />
+  <Box background={SURFACE[name]} {...rest} />
 );
 
 Surface.propTypes = {
