@@ -6,6 +6,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import { ServerStyleSheet } from 'styled-components';
 import { Box, Grommet } from 'grommet';
+import { createServer } from 'vite';
 import { hpe as hpeV5 } from 'grommet-theme-hpe-v5';
 import { hpe as hpeV6 } from 'grommet-theme-hpe-v6';
 import { hpe as hpeV8 } from 'grommet-theme-hpe-v8';
@@ -83,7 +84,10 @@ test('legacy previews use modern page, header, and card layout defaults', () => 
 });
 
 test('composition leaves the source themes and modern preview untouched', () => {
-  assert.equal(themes.v2, hpeV8);
+  assert.notEqual(themes.v2, hpeV8);
+  for (const [name, value] of Object.entries(hpeV8.global.colors)) {
+    assert.deepEqual(themes.v2.global.colors[name], value, name);
+  }
   assert.deepEqual(
     [hpeV5, hpeV6, hpeV8].map(theme =>
       JSON.stringify({
@@ -98,6 +102,26 @@ test('composition leaves the source themes and modern preview untouched', () => 
     ),
     originalScales,
   );
+});
+
+test('legacy surface aliases render their legacy colors in both modes', () => {
+  for (const theme of [themes.v0, themes.v1, themes.v2]) {
+    for (const mode of ['light', 'dark'] as const) {
+      const sheet = new ServerStyleSheet();
+      try {
+        renderToString(sheet.collectStyles(React.createElement(
+          Grommet,
+          { theme, themeMode: mode },
+          React.createElement(Box, { background: 'background-surface-tone-1' }),
+        )));
+        const color = theme.global.colors['background-front'];
+        const expected = typeof color === 'string' ? color : color[mode];
+        assert.ok(sheet.getStyleTags().toLowerCase().includes(`background-color:${expected.toLowerCase()}`));
+      } finally {
+        sheet.seal();
+      }
+    }
+  }
 });
 
 test('Grommet emits modern sizing and responsive styles for legacy previews', () => {
@@ -148,5 +172,56 @@ test('v3 renders using the v9 theme and its v3 surface colors', () => {
     assert.match(sheet.getStyleTags(), /background-color:#f7f7f7/i);
   } finally {
     sheet.seal();
+  }
+});
+
+test('ContentPane preserves legacy containment and respects explicit overrides', async () => {
+  const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+  try {
+    const { default: ContentPane } = await server.ssrLoadModule('/src/components/ContentPane/index.jsx');
+    const { BackgroundContext } = await server.ssrLoadModule('/src/contexts/BackgroundContext.jsx');
+    const renderPane = (modernSurfaces: boolean, backgroundBack: boolean, props = {}) => {
+      const sheet = new ServerStyleSheet();
+      try {
+        const html = renderToString(sheet.collectStyles(React.createElement(
+          Grommet,
+          { theme: themes.v3 },
+          React.createElement(
+            BackgroundContext.Provider,
+            { value: { modernSurfaces, backgroundBack } },
+            React.createElement(ContentPane, { 'data-testid': 'pane', ...props }, 'content'),
+          ),
+        )));
+        const className = html.match(/data-testid="pane" class="[^"]* (\w+)"/)?.[1];
+        assert.ok(className);
+        const rule = sheet.getStyleTags().match(new RegExp(`\\.${className}\\{([^}]+)\\}`));
+        assert.ok(rule);
+        return rule[1];
+      } finally {
+        sheet.seal();
+      }
+    };
+    for (const modernSurfaces of [false, true]) {
+      for (const contain of [undefined, null, true, false, 'legacy']) {
+        const style = renderPane(modernSurfaces, true, { contain });
+        const contained = contain !== false && (contain !== 'legacy' || !modernSurfaces);
+        for (const property of [/background-color:/, /padding:/, /border-radius:/]) {
+          if (contained) assert.match(style, property);
+          else assert.doesNotMatch(style, property);
+        }
+        assert.doesNotMatch(
+          renderPane(modernSurfaces, false, { contain }),
+          /background-color:|padding:|border-radius:/,
+        );
+      }
+    }
+    const overrides = renderPane(true, true, {
+      contain: 'legacy', background: 'background-info', pad: 'small', round: 'small',
+    });
+    assert.match(overrides, /background-color:/);
+    assert.match(overrides, /padding:/);
+    assert.match(overrides, /border-radius:/);
+  } finally {
+    await server.close();
   }
 });

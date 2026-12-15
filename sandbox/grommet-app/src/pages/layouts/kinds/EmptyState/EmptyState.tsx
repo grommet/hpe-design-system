@@ -40,6 +40,7 @@ const EmptyStatePage = ({ ...rest }) => {
           }
         />
         <ContentPane
+          contain="legacy"
           heading="Las Vegas"
           level={2}
           actions={undefined}

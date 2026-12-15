@@ -12,19 +12,22 @@ import {
   Microphone,
   NewWindow,
 } from '@hpe-design/icons-grommet';
-import { SupportingContext } from '../contexts/SupportingContext';
+import { BackgroundContext, SupportingContext } from '../contexts';
 
-const UserMessage = ({ message }) => (
-  <Box
-    flex={false}
-    alignSelf="end"
-    background="background-front"
-    round="medium"
-    pad="xsmall"
-  >
-    <Text>{message}</Text>
-  </Box>
-);
+const UserMessage = ({ message }) => {
+  const { modernSurfaces } = useContext(BackgroundContext);
+  return (
+    <Box
+      flex={false}
+      alignSelf="end"
+      background={modernSurfaces ? 'background-surface-tone-2' : 'background-front'}
+      round="medium"
+      pad="xsmall"
+    >
+      <Text>{message}</Text>
+    </Box>
+  );
+};
 
 const ResponseMessage = ({ message }) => (
   <Box flex={false} alignSelf="start">
@@ -68,6 +71,7 @@ const AgentWorking = () => (
 );
 export const Chat = () => {
   const { setShowSupporting } = useContext(SupportingContext);
+  const { modernSurfaces } = useContext(BackgroundContext);
   const scrollRef = React.useRef<any>(null);
 
   useEffect(() => {
@@ -77,7 +81,7 @@ export const Chat = () => {
   }, []);
   return (
     <Box
-      background="background-back"
+      background={modernSurfaces ? 'background-surface-tone-1' : 'background-back'}
       width="medium"
       flex={false}
       // fill="vertical"
@@ -126,7 +130,7 @@ export const Chat = () => {
       {/* footer */}
       <Box flex={false} pad="xsmall">
         <Box
-          background="background-front"
+          background={modernSurfaces ? 'background-surface-tone-2' : 'background-front'}
           round="medium"
           pad="3xsmall"
           elevation="small"

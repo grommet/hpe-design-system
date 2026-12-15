@@ -11,6 +11,7 @@ import {
   Tabs,
 } from 'grommet';
 import ContentPane from '../../../../components/ContentPane';
+import { BackgroundContext } from '../../../../contexts';
 import { DataView } from './DataView';
 import { CollectionMenu } from './CollectionMenu';
 import { PageActions } from './PageActions';
@@ -83,6 +84,7 @@ export const Collection = ({ ...rest }) => {
   const [dataSet, setDataSet] = React.useState(defaultPrivate);
   const [tableColumns, setTableColumns] = React.useState(privateCloudColumns);
   const breakpoint = useContext(ResponsiveContext);
+  const { modernSurfaces } = useContext(BackgroundContext);
 
   // Set the default data set based on the cloud type
   useEffect(() => {
@@ -141,11 +143,12 @@ export const Collection = ({ ...rest }) => {
         {collectionMenu}
       </ContentPane>
       <ContentPane
+        contain="legacy"
         heading={dataSet.name}
         level={2}
         actions={undefined}
         skeleton={undefined}
-        round="medium"
+        round={modernSurfaces ? undefined : 'medium'}
       >
         <DataView data={dataSet.data} columns={responsiveColumns} />
       </ContentPane>

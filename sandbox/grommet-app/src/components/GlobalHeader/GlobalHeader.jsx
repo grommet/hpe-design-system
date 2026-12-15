@@ -59,7 +59,7 @@ export const GlobalHeader = ({
               ? 'transparent'
               : activeTheme === 'v1'
               ? 'background-primary-xstrong'
-              : 'background-front'
+              : 'background-surface-tone-1'
           }
           elevation={activeTheme !== 'v0' ? 'none' : 'small'}
           pad={{ horizontal: '3xsmall', vertical: 'xsmall' }}
@@ -97,7 +97,7 @@ export const GlobalHeader = ({
               dropContent={
                 <Box
                   background={{
-                    color: 'background-floating',
+                    color: 'background-surface-floating',
                     dark: dark ? true : false,
                   }}
                   pad="medium"

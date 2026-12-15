@@ -31,7 +31,7 @@ export const NavSidebar = ({
 
   return (
     <Sidebar
-      background="background-front"
+      background="background-surface-tone-1"
       gap="xsmall"
       header={
         <SidebarHeader expanded={open} setExpanded={setOpen} title={title} />

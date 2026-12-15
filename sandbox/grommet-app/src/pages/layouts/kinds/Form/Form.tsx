@@ -63,22 +63,8 @@ export const Form = () => {
             />
           }
         />
-        <Box gap="xsmall">
-          {levels.map(level => (
-            <Heading level={level} margin="none">
-              Heading {level}
-            </Heading>
-          ))}
-          {['xlarge', 'large', 'medium', 'small', 'xsmall', 'xxsmall'].map(
-            size =>
-              levels.map(level => (
-                <Heading size={size} level={level} margin="none">
-                  Heading {level} - {size}
-                </Heading>
-              )),
-          )}
-        </Box>
         <ContentPane
+          contain="legacy"
           width={{ min: 'medium', max: 'medium' }}
           heading="Create a new character"
           level={2}

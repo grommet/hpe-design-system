@@ -98,9 +98,20 @@ const modernLayout = {
   },
 };
 
+const legacySurfaceColors = {
+  global: {
+    colors: {
+      'background-surface-base': 'background-back',
+      'background-surface-tone-1': 'background-front',
+      'background-surface-tone-2': 'background-back',
+      'background-surface-floating': 'background-floating',
+    },
+  },
+};
+
 export const themes = {
-  v0: deepMerge(v5, modernLayout),
-  v1: deepMerge(hpeV6, modernLayout),
-  v2: hpeV8,
+  v0: deepMerge(deepMerge(v5, modernLayout), legacySurfaceColors),
+  v1: deepMerge(deepMerge(hpeV6, modernLayout), legacySurfaceColors),
+  v2: deepMerge(hpeV8, legacySurfaceColors),
   v3: hpeV9,
 };
