@@ -6,7 +6,7 @@ import jscodeshift from 'jscodeshift';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { spawnSync } from 'node:child_process';
+import { spawnSync } from 'cross-spawn';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
@@ -283,7 +283,11 @@ const View = props => <Box background="background-front">
       const tarball = path.join(dir, JSON.parse(packed.stdout)[0].filename);
       const installDir = path.join(dir, 'installed');
       fs.mkdirSync(installDir);
-      const unpacked = spawnSync('tar', ['-xzf', tarball, '-C', installDir], { encoding: 'utf8' });
+     const unpacked = spawnSync(
+        'tar',
+        ['-xzf', path.basename(tarball), '-C', path.basename(installDir)],
+        { cwd: dir, encoding: 'utf8' },
+      );
       expect(unpacked.status, unpacked.stderr).toBe(0);
 
       const layoutFile = path.join(knowledgeDir, 'layout.yaml');
