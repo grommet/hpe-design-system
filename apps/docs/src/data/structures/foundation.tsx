@@ -409,7 +409,6 @@ export const foundation = [
       'What surfaces are for',
       'Surface design tokens',
       'Nesting tones',
-      'A note on the numbers',
       'What counts as floating',
       'What is not a surface',
       'Fills inside a component',
