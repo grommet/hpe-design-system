@@ -6,7 +6,7 @@ import { SubscriptionDetails } from '../js/examples/data-collections/subscriptio
 import SubscriptionDetailsSource from '../js/examples/data-collections/subscription-details/SubscriptionDetails.tsx?raw';
 
 const meta = {
-  title: 'Patterns/Data collections',
+  title: 'Examples/Data collections',
   parameters: {
     layout: 'fullscreen',
     controls: { disable: true },
@@ -19,6 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const SubscriptionDetailsWithAssistant = {
   name: 'Subscription details with assistant',
   render: () => <SubscriptionDetails />,
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {

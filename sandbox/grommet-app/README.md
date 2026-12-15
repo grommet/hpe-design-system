@@ -26,3 +26,15 @@ still cause layout differences between versions.
 Application layout sizes follow the v6-to-v7 migration mappings. Some legacy
 values have no exact modern equivalent, so those mappings can change the
 rendered dimensions.
+
+The `v0`-`v2` previews also define sandbox-only surface aliases so modern surface
+names can render with legacy colors. These aliases are preview approximations,
+not universal mappings between the two token systems. The v3 and QA previews
+use their own surface colors; the page background and selected table and form
+containers change accordingly. The background toggle still controls
+`ContentPane` containment; explicit caller props take precedence.
+
+`ContentPane` accepts `contain={true}` (the default), `contain={false}`, or
+`contain="legacy"` to contain only in v0-v2. The background toggle can disable
+containment in any preview; explicit background, padding, and rounding props
+still take precedence. The sticker sheet continues comparing v1 and v2.

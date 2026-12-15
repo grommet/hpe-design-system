@@ -40,12 +40,7 @@ import { SubscriptionHeader } from './GlobalHeader/SubscriptionHeader';
 import { CopilotConversation } from './CopilotConversation';
 import { SubscribedDevices } from './SubscribedDevices';
 import { SubscriptionSummary } from './SubscriptionSummary';
-import {
-  followUpPrompts,
-  pageBackground,
-  subscription,
-  surfaceBackground,
-} from './data';
+import { followUpPrompts, subscription } from './data';
 
 const assistantName = 'GreenLake Copilot';
 const assistantToggleId = 'copilot-toggle';
@@ -174,7 +169,7 @@ export const SubscriptionDetails = () => {
   const panelProps = {
     id: assistantPanelId,
     title: assistantName,
-    background: surfaceBackground,
+    background: 'background-surface-tone-1',
     disclaimer: `${assistantName} is AI and can make mistakes.`,
     placeholder: 'Ask anything about HPE GreenLake...',
     prompts: followUpPrompts,
@@ -183,7 +178,7 @@ export const SubscriptionDetails = () => {
 
   return (
     <UserContext.Provider value={contextValue}>
-      <AppContainer background={pageBackground}>
+      <AppContainer>
         {/* The shell fills the viewport and the page scrolls inside Main, so
             the header, navigation, and assistant stay in place. */}
         <Grid columns={columns} rows={rows} areas={areas} height="100vh">
@@ -204,7 +199,7 @@ export const SubscriptionDetails = () => {
               <NavigationMenu
                 items={navigation}
                 open={false}
-                background="background-front"
+                background="background-surface-tone-1"
                 fill="vertical"
                 round="large"
               />

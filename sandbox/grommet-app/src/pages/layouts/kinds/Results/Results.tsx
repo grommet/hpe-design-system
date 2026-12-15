@@ -105,7 +105,7 @@ const ResultDetail = ({ datum }) => {
           configuration issues. Immediate diagnostic and optimization actions
           required
         </Paragraph>
-        <Box pad="medium" background="background-front" round="medium">
+        <Box pad="medium" background="background-surface-tone-1" round="medium">
           <AcccessPoints />
         </Box>
         <Notification
@@ -162,12 +162,11 @@ export const Results = () => {
             </Toolbar>
             <List
               defaultItemProps={{
-                pad: 'none',
+                pad: '3xsmall',
               }}
             >
               {(datum: { title: string; description: string; tags: {} }) => (
                 <Card
-                  background="none"
                   onClick={() =>
                     setShowSupporting(<ResultDetail datum={datum} />)
                   }

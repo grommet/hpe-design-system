@@ -8,7 +8,7 @@ import { ContentPane } from '../../layouts';
 export const StandardForegrounds = () => {
   return (
     <Grid columns="medium" gap="medium">
-      <ContentPane background="background-contrast">
+      <ContentPane background="background-surface-tone-1">
         {[
           'color.text.default',
           'color.text.strong',
@@ -29,7 +29,7 @@ export const StandardForegrounds = () => {
           </Box>
         ))}
       </ContentPane>
-      <ContentPane background="background-contrast">
+      <ContentPane background="background-surface-tone-1">
         {[
           'color.icon.default',
           'color.icon.strong',
