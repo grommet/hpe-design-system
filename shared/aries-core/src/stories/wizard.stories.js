@@ -58,6 +58,7 @@ export const AddResource = {
       <AddResourceWizard />
     </Box>
   ),
+  globals: { themeSource: 'stable' },
   parameters: {
     layout: 'fullscreen',
     docs: {

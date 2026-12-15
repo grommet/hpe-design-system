@@ -20,12 +20,12 @@ export const FormSection = ({
   ...rest
 }: FormSectionProps) => {
   const theme = useContext(ThemeContext) as ThemeType;
-  const { background, pad, round } = theme.wizard?.content ?? {};
+  const { pad, round } = theme.wizard?.content ?? {};
 
   return (
     <Box
       as="section"
-      background={background}
+      background="background-surface-tone-1"
       pad={pad}
       round={round}
       gap="small"
