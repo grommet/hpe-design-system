@@ -127,6 +127,27 @@ jobs:
         if: ${{ failure() }}
         run: echo "::error title=Knowledge Contract Checks Failed::Run 'pnpm validate:knowledge-schema', 'pnpm --filter @hpe-design/knowledge-agent typecheck', and 'pnpm --filter @hpe-design/knowledge-agent test' locally for details."
 
+  test-code-connect-eval:
+    name: Code Connect evaluation (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.30.3
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24.15.0'
+          cache: 'pnpm'
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Test evaluation scorer
+        run: pnpm --filter '@hpe-design/code-connect' eval:test
+
   test-knowledge-package:
     name: Packed knowledge consumer (${{ matrix.os }}, Node ${{ matrix.node }})
     runs-on: ${{ matrix.os }}

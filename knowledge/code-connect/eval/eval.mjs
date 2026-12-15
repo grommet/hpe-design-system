@@ -36,6 +36,9 @@ const COLOR_PATTERN =
   /#(?:[\da-f]{3,4}|[\da-f]{6}|[\da-f]{8})\b|\brgba?\(\s*[^)]*\)/gi;
 const PIXEL_PATTERN = /\b\d+(?:\.\d+)?px\b/gi;
 
+const repositoryPath = filePath =>
+  path.relative(REPO_ROOT, filePath).split(path.sep).join('/') || '.';
+
 const packageNameFromSpecifier = specifier => {
   if (
     specifier.startsWith('.') ||
@@ -88,7 +91,9 @@ const collectStringLiterals = (node, checker) => {
   return values;
 };
 
-export const scoreSource = (source, fixture, fileName = 'Example.jsx') => {
+export const scoreSource = (source, fixture) => {
+  // The compiler analyzes one in-memory source, not a filesystem path.
+  const fileName = 'Example.jsx';
   const sourceFile = ts.createSourceFile(
     fileName,
     source,
@@ -304,7 +309,7 @@ export const runBuild = (command, cwd = process.cwd()) => {
   };
   return {
     command,
-    cwd: path.relative(REPO_ROOT, path.resolve(cwd)) || '.',
+    cwd: repositoryPath(path.resolve(cwd)),
     status: !result.error && result.status === 0 ? 'pass' : 'fail',
     exitCode: result.status,
     signal: result.signal,
@@ -496,7 +501,7 @@ const scoreRun = async options => {
   const source = await readFile(sourcePath, 'utf8');
   const prompt = await resolvePrompt(options);
   const mappingCommit = resolveMappingCommit(options['mapping-commit']);
-  const metrics = scoreSource(source, fixture, sourcePath);
+  const metrics = scoreSource(source, fixture);
   const cwd = path.resolve(options.cwd ?? process.cwd());
   const build = runBuild(options.build, cwd);
   const runId =
@@ -517,17 +522,15 @@ const scoreRun = async options => {
       }),
       model: options.model,
       prompt: prompt.text,
-      promptFile: prompt.filePath
-        ? path.relative(REPO_ROOT, prompt.filePath)
-        : null,
+      promptFile: prompt.filePath ? repositoryPath(prompt.filePath) : null,
       promptVersion: options['prompt-version'] ?? null,
       figmaFileKey: fixture.figmaFileKey ?? null,
       figmaNodeId: fixture.figmaNodeId ?? fixture.figmaTargetNodeId ?? null,
       figmaFrameNodeId: fixture.figmaFrameNodeId ?? null,
       mappingCommit,
-      outputPath: path.relative(REPO_ROOT, sourcePath),
-      source: path.relative(REPO_ROOT, sourcePath),
-      fixtureFile: path.relative(REPO_ROOT, fixturePath),
+      outputPath: repositoryPath(sourcePath),
+      source: repositoryPath(sourcePath),
+      fixtureFile: repositoryPath(fixturePath),
     },
     metrics,
     build,
