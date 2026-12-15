@@ -561,7 +561,9 @@ const AllTokens = () => {
       return;
     }
 
-    const nextPath = tokenFromQuery.replaceAll('/', '.');
+    const nextPath = tokenFromQuery
+      .replaceAll('/', '.')
+      .replace(/^surface\.color$/, 'semantic.color');
     const activePrefixFromUrl = getActivePrefix(primaryTokenType);
     const nextActive = activePrefixFromUrl
       ? `${activePrefixFromUrl}.${nextPath}`
