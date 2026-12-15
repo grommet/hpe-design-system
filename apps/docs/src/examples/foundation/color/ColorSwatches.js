@@ -199,7 +199,7 @@ export const BorderSwatch = () => {
 
   return (
     <TokenSwatchList
-      background={() => 'background-front'}
+      background={() => 'background-surface-tone-1'}
       border={t => t.value}
       borderSize="small"
       tokens={sampleBorderTokens}
@@ -210,7 +210,9 @@ export const BorderSwatch = () => {
 export const AccentSwatch = () => (
   <TokenSwatchList
     background={t =>
-      t.id.startsWith('hpe.color.border.') ? 'background-front' : t.value
+      t.id.startsWith('hpe.color.border.')
+        ? 'background-surface-tone-1'
+        : t.value
     }
     border={t =>
       t.id.startsWith('hpe.color.border.') ? t.value : undefined
