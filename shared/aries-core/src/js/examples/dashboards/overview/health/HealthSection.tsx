@@ -2,8 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import type { ComponentProps } from 'react';
 import { Box, Heading } from 'grommet';
-import { MetricCard, MetricCards } from '../../../../patterns/cards';
-import { surfaceBackground } from '../data';
+import { MetricCards } from '../../../../patterns/cards';
 
 export const HealthSection = ({
   children,
@@ -15,9 +14,4 @@ export const HealthSection = ({
     </Heading>
     <MetricCards>{children}</MetricCards>
   </Box>
-);
-
-// Tile with the section's surface applied, so tiles only describe content.
-export const HealthTile = (props: ComponentProps<typeof MetricCard>) => (
-  <MetricCard background={surfaceBackground} {...props} />
 );
