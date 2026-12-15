@@ -81,7 +81,7 @@ ColorSwatch.propTypes = {
 
 const SwatchGroup = ({ children }) => (
   <Box
-    background="background-front"
+    background="background-surface-tone-1"
     margin={{ bottom: 'medium' }}
     pad="medium"
     gap="medium"
