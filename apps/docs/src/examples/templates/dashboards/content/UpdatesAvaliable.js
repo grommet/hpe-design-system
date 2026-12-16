@@ -30,7 +30,6 @@ export const UpdatesAvaliable = () => {
         { label: 'Move', onClick: () => {} },
         { label: 'Share', onClick: () => {} },
       ]}
-      background="background-front"
       title="Updates available!"
     >
       {updates && (

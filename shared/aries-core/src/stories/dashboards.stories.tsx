@@ -57,6 +57,8 @@ export const ThreeColumn = {
 
 export const TwoColumn = {
   render: () => <TwoColumnDashboard />,
+  // Use the catalog's v9 alpha card defaults instead of production's v8 theme.
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {
