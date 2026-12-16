@@ -234,6 +234,17 @@ const View = props => <>
     expect(run(output).output).toBeNull();
   });
 
+  it('counts each ancestor once when alternating tones under a card', () => {
+    const source = `import { Page, PageContent, Card, Box } from 'grommet';
+const App = () => <Page><PageContent>
+  <Card><Box background="background-back" /></Card>
+  <Card><Card background="background-back"><Box background="background-back" /></Card></Card>
+</PageContent></Page>;`;
+    const { output } = run(source);
+    expect(output).toContain('<Card><Box background="background-surface-tone-2" /></Card>');
+    expect(output).toContain('<Card><Card background="background-surface-tone-2"><Box background="background-surface-tone-1" /></Card></Card>');
+  });
+
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {

@@ -102,7 +102,7 @@ module.exports = (file, api, options = {}) => {
   const ancestorElements = path => {
     const result = [];
     for (let parent = path.parentPath; parent; parent = parent.parentPath) {
-      if (parent.node?.type === 'JSXElement') result.push(parent.node);
+      if (parent.value?.type === 'JSXElement') result.push(parent.value);
       if (/Function|Program/.test(parent.node?.type || '')) break;
     }
     return result;
