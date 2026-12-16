@@ -1,5 +1,8 @@
 import { ColorSwatch } from '../../components';
-import { NestingTonesExample } from '../../examples';
+import {
+  FillsInsideComponentExample,
+  NestingTonesExample,
+} from '../../examples';
 import { Example } from '../../layouts';
 
 Surfaces are what a page is built from: the page itself, containers such as cards and panels, and temporary elements that appear above them. Each surface holds content or sets it apart from its surroundings. By separating sections and grouping related content, surfaces make pages cleaner, easier to read, and easier to navigate.
@@ -71,6 +74,12 @@ A surface is a structural fill: the page, a container, or a floating layer. It t
 ### Fills inside a component
 
 Most fills inside a component take a standard background design token, such as `background.contrast`. Where a region genuinely reads as a container in its own right, it takes a surface tone instead, whichever tone the component is not.
+
+<Example width={{ max: 'xxlarge' }} plain>
+	<FillsInsideComponentExample />
+</Example>
+
+_In a card on `background.surface.tone.1`, the two small tiles take `background.contrast`, and the panel within the card takes `background.surface.tone.2`._
 
 ## Existing designs
 

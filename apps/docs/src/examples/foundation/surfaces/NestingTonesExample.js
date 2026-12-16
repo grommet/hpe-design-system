@@ -3,6 +3,7 @@
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
 import { Box, ResponsiveContext, Text } from 'grommet';
+import { BACKDROP, Bar, Lines } from './utils';
 
 // The surface design tokens, by their color names in the theme.
 const SURFACE = {
@@ -18,16 +19,6 @@ const LABEL = {
   floating: 'floating',
   tone1: 'tone 1',
   tone2: 'tone 2',
-};
-
-// What the example is laid out on. It is not a surface design token. It
-// keeps white and near-white surfaces visible against each other.
-const BACKDROP = { light: '#EBEBEB', dark: '#121419' };
-
-// Stand-ins for content, so that the example stays about the surfaces.
-const PLACEHOLDER = {
-  light: 'rgba(0, 0, 0, 0.1)',
-  dark: 'rgba(255, 255, 255, 0.14)',
 };
 
 // How far the floating layer sits over the page: across it when the two are
@@ -46,34 +37,6 @@ const Label = ({ name }) => <Text size="small">{LABEL[name]}</Text>;
 
 Label.propTypes = {
   name: PropTypes.oneOf(Object.keys(LABEL)).isRequired,
-};
-
-const Bar = ({ width = '100%', ...rest }) => (
-  <Box
-    background={{ color: PLACEHOLDER }}
-    height="12px"
-    width={width}
-    round="xxsmall"
-    responsive={false}
-    flex={false}
-    {...rest}
-  />
-);
-
-Bar.propTypes = {
-  width: PropTypes.string,
-};
-
-const Lines = ({ widths }) => (
-  <Box gap="xsmall">
-    {widths.map(width => (
-      <Bar key={width} width={width} />
-    ))}
-  </Box>
-);
-
-Lines.propTypes = {
-  widths: PropTypes.arrayOf(PropTypes.string).isRequired,
 };
 
 const ButtonShape = () => <Bar width="72px" height="24px" round="xsmall" />;
