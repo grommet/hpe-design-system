@@ -143,7 +143,6 @@ export const Results = ({
         <ContentPane
           level={2}
           heading="Spacing sizes"
-          contain
           actions={
             <CopyButton content={tshirtSpacing} tip="Copy spacing values" />
           }
@@ -153,7 +152,6 @@ export const Results = ({
         <ContentPane
           level={2}
           heading="Content sizes"
-          contain
           actions={
             <CopyButton content={tshirtContent} tip="Copy content sizes" />
           }
