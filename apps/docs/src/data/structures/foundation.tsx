@@ -391,7 +391,7 @@ export const foundation = [
     render: 'Understanding surfaces',
     category: 'Color',
     cardOrder: 4,
-    description: `Understand how surfaces and alternating surface tones 
+    description: `Understand how surface colors and their alternating tones 
     group, separate, and emphasize content.`,
     preview: {
       image: {

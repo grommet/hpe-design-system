@@ -5,7 +5,9 @@ import {
 } from '../../examples';
 import { Example } from '../../layouts';
 
-Surfaces are what a page is built from: the page itself, containers such as cards and panels, and temporary elements that appear above them. Each surface holds content or sets it apart from its surroundings. By separating sections and grouping related content, surfaces make pages cleaner, easier to read, and easier to navigate.
+Surface colors paint the backgrounds of an interface: the page itself, containers such as cards and panels, and floating layers that open over the page, such as a menu or a drawer. By separating sections and grouping related content, they give a page visual structure and make it cleaner, easier to read, and easier to navigate.
+
+A surface is any part of a page that takes a surface color: the page, a container, or a floating layer.
 
 To apply this in practice, see [Designing with surfaces](/foundation/designing-with-surfaces).
 
@@ -21,7 +23,7 @@ A floating layer sits over the page rather than in it, so that a menu, a dialog,
 
 ## Surface design tokens
 
-`background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips. Content and containers sit on them.
+Each surface color is a design token. `background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips. Content and containers sit on them.
 
 Containers needing grouping, separation, or emphasis take a surface tone. There are two: `background.surface.tone.1` and `background.surface.tone.2`.
 
@@ -58,7 +60,7 @@ The tones start again on a floating layer: a container inside a modal takes `bac
 
 ## What is not a surface
 
-A surface is a structural fill: the page, a container, or a floating layer. It takes part in the alternation. Other background design tokens do not. They are chosen for what they mean, not for what they sit on.
+A surface color is a structural fill for the page, a container, or a floating layer. It takes part in the alternation. Other background design tokens do not. They are chosen for what they mean, not for what they sit on.
 
 | Need | Use | Why it is not a surface |
 | --- | --- | --- |
