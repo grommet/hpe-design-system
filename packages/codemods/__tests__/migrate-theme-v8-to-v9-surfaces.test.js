@@ -218,6 +218,22 @@ const View = props => <Box background="background-front">
     expect(run(output).output).toBeNull();
   });
 
+  it('maps every legacy background on a floating root to the floating surface', () => {
+    const source = `import { Layer, Drop as Popover, Box } from 'grommet';
+const View = props => <>
+  <Layer background="background-front"><CustomForm /></Layer>
+  <Layer background={{ color: 'background-back', opacity: 'strong' }} {...props} />
+  <Popover background={open ? 'background-front' : 'background-floating'} />
+  <Layer><Box background="background-front" /></Layer>
+</>;`;
+    const { output, records } = run(source);
+    expect(output.match(/background-surface-floating/g)).toHaveLength(4);
+    expect(output).toContain('<Layer><Box background="background-surface-tone-1" /></Layer>');
+    expect(records.filter(record => record.replacement === 'background-surface-floating')
+      .every(record => record.action === 'mapped-background' && !record.assumed)).toBe(true);
+    expect(run(output).output).toBeNull();
+  });
+
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {

@@ -7,6 +7,7 @@ const legacyColors = new Set([
   'background-floating',
 ]);
 const pageComponents = new Set(['Grommet', 'Page', 'Main', 'PageContent']);
+const floatingComponents = new Set(['Layer', 'Drop']);
 const collectionComponents = new Set([
   'DataTable',
   'Table',
@@ -115,7 +116,7 @@ module.exports = (file, api, options = {}) => {
       if (!name || hasSpread(ancestor) || hasDuplicateBackground(ancestor)) {
         return null;
       }
-      if (name === 'Layer') return { depth, root: 'floating' };
+      if (floatingComponents.has(name)) return { depth, root: 'floating' };
       const background = attribute(ancestor, 'background');
       if (background) {
         const color = literalValue(backgroundLiteral(background));
@@ -149,6 +150,7 @@ module.exports = (file, api, options = {}) => {
       (parentElement && component(parentElement) === 'Grommet')
     );
     const pageRoot = pageComponents.has(name) || rootBox;
+    const floatingRoot = floatingComponents.has(name);
     const common = {
       component: name || 'unknown',
       padding: attribute(element, 'pad') ? 'retained' : 'none specified',
@@ -173,7 +175,11 @@ module.exports = (file, api, options = {}) => {
       if (!node) return false;
       const value = literalValue(node);
       if (value !== undefined) {
-        if (value === 'background-front') {
+        if (floatingRoot && legacyColors.has(value) &&
+          value !== 'background-floating') {
+          setLiteral(node, 'background-surface-floating',
+            `A ${name.toLowerCase()} is a floating root surface.`);
+        } else if (value === 'background-front') {
           setLiteral(node, 'background-surface-tone-1',
             'Default mapping: review nesting, surface role, ' +
               'and any spread overrides.', true);
@@ -258,10 +264,7 @@ module.exports = (file, api, options = {}) => {
           return;
         }
 
-        if (name === 'Layer') {
-          setLiteral(literal, 'background-surface-floating',
-            'A layer is a floating root surface.');
-        } else if (name === 'Box' || name === 'Card') {
+        if (name === 'Box' || name === 'Card') {
           const parent = role(path);
           if (parent === null) {
             setLiteral(literal, 'background-surface-base',

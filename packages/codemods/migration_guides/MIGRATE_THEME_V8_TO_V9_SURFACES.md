@@ -55,13 +55,15 @@ whether a container is needed, and any spread overrides.
 It also maps `background-floating` to `background-surface-floating` in those
 same supported background values, regardless of component identity.
 
+A `Layer` or `Drop` imported from Grommet is a floating root, so any of the
+three legacy tokens in its `background` maps to `background-surface-floating`.
+
 For named Grommet imports, including aliases, it maps `background-back` to
 `background-surface-base` on `Grommet`, `Main`, `Page`, and `PageContent`,
 and on a `Box` directly inside `Grommet` or with `as="main"`. Other static
 `Box` and `Card` backgrounds retain role-based handling, with a base fallback
-when the surrounding role is unknown. Known `Layer` roots use the floating
-surface. Existing props and their order are retained; no padding or container
-is automatically removed.
+when the surrounding role is unknown. Existing props and their order are
+retained; no padding or container is automatically removed.
 
 Dynamic values the transform cannot resolve, including tokens passed to
 functions, require review. Legacy token references outside supported
