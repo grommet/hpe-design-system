@@ -309,16 +309,66 @@ const View = ({ background, datum, color = 'background-front', other }) => <Page
     const dynamic = records.filter(record => record.original === '<dynamic>');
     expect(dynamic.map(record => record.line)).toEqual([13, 14, 15, 16, 17]);
     expect(dynamic.every(record => record.action === 'review')).toBe(true);
-    expect(dynamic.slice(0, 3).map(record => record.reason)).toEqual(
+    expect(dynamic.slice(0, 3).map(record =>
+      record.reason.split(' Resolve this first:')[0])).toEqual(
       ['color', 'fallback', 'tones'].map(name =>
         `A dynamic background reads \`${name}\`, which this file sets to a legacy token.`),
     );
+    expect(dynamic[0].resolveFirst).toBeUndefined();
+    expect(dynamic[1].resolveFirst).toBe(true);
+    expect(dynamic[1].reason).toContain('Resolve this first');
+    expect(dynamic[2].resolveFirst).toBeUndefined();
     expect(dynamic[3].reason).toBe('A dynamic or unsupported background requires manual review.');
     // The tokens themselves are still reported where they are written.
     expect(records.filter(record => record.action === 'review' && record.original !== '<dynamic>')
       .map(record => record.line)).toEqual([2, 3, 5]);
     expect(records.filter(record => record.action === 'mapped-background')).toHaveLength(1);
     expect(output).toContain("active ? 'background-surface-tone-1' : other");
+  });
+
+  it.each(['babel', 'tsx'])('resolves dynamic background names in their lexical scopes (%s)', parser => {
+    const source = `import { Box } from 'grommet';
+const color = 'background-front';
+const outerTone = 'background-floating';
+const colors = ['red'];
+const View = () => <>
+  <Box background={colors.find(color => color === 'red')} />
+  <Box background={colors.find(item => item === outerTone)} />
+</>;`;
+    const { records } = run(source, parser);
+    const dynamic = records.filter(record => record.original === '<dynamic>');
+    expect(dynamic).toHaveLength(1);
+    expect(dynamic[0].reason).toBe(
+      'A dynamic background reads `outerTone`, which this file sets to a legacy token.',
+    );
+    expect(records.filter(record => record.original === 'background-front'))
+      .toHaveLength(1);
+  });
+
+  it.each(['babel', 'tsx'])('prioritizes background-back aliases in dynamic props (%s)', parser => {
+    const source = `import { Box } from 'grommet';
+const tone = 'background-back';
+const mixedTone = mode ? 'background-front' : 'background-back';
+const frontTone = 'background-front';
+const View = () => <>
+  <Box background={tone} />
+  <Box background={mixedTone} />
+  <Box background={frontTone} />
+  <Box background={condition ? 'background-front' : tone} />
+  <Box background={condition ? frontTone : tone} />
+</>;`;
+    const { records } = run(source, parser);
+    const dynamic = records.filter(record => record.original === '<dynamic>');
+    expect(dynamic.map(record => record.resolveFirst || false))
+      .toEqual([true, true, false, true, true]);
+    expect(dynamic[0].reason).toContain('reads `tone`');
+    expect(dynamic[0].reason).toContain('Resolve this first');
+    expect(dynamic[1].reason).toContain('reads `mixedTone`');
+    expect(dynamic[1].reason).toContain('Resolve this first');
+    expect(dynamic[2].reason).not.toContain('Resolve this first');
+    expect(dynamic[3].reason).toContain('reads `tone`');
+    expect(dynamic[3].reason).toContain('Resolve this first');
+    expect(dynamic[4].reason).toContain('Resolve this first');
   });
 
   it('keeps quotes, indentation, and line endings unless a quote style is requested', () => {

@@ -113,46 +113,61 @@ module.exports = (file, api, options = {}) => {
   };
   // A template that can produce a legacy token name, such as
   // `background-${variant}`.
-  const formsLegacy = node => {
+  const legacyTemplateValues = node => {
     if (node?.type !== 'TemplateLiteral' || !node.expressions.length) {
-      return false;
+      return [];
     }
     const parts = node.quasis.map(quasi => quasi.value.cooked || '');
-    if (!parts.some(Boolean)) return false;
+    if (!parts.some(Boolean)) return [];
     const pattern = new RegExp(`^${parts.map(part =>
       part.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('.*')}$`);
-    return [...legacyColors].some(color => pattern.test(color));
+    return [...legacyColors].filter(color => pattern.test(color));
   };
-  // `find` does not return the node it starts from, so that is checked too.
-  const isLegacy = node =>
-    legacyColors.has(literalValue(node)) || formsLegacy(node);
-  const mentionsLegacy = node => !!node && (
-    isLegacy(node) ||
-    j(node).find(j.Literal).nodes().some(isLegacy) ||
-    j(node).find(j.TemplateLiteral).nodes().some(isLegacy)
-  );
-  // The first name read in the attribute that this file declares with a
-  // legacy token in its value or default.
-  const legacyBinding = (path, attr) => {
-    const names = new Set();
-    j(attr).find(j.Identifier).forEach(identifier => {
+  const legacyTokenValues = node => {
+    const values = new Set();
+    const collect = candidate => {
+      const value = literalValue(candidate);
+      if (legacyColors.has(value)) values.add(value);
+      legacyTemplateValues(candidate).forEach(token => values.add(token));
+    };
+    if (!node) return values;
+    collect(node);
+    j(node).find(j.Literal).forEach(({ node: literal }) => collect(literal));
+    j(node).find(j.TemplateLiteral).forEach(({ node: template }) =>
+      collect(template));
+    return values;
+  };
+  const mentionsLegacy = node => legacyTokenValues(node).size > 0;
+  // Resolve each identifier in the attribute's original lexical scope.
+  const legacyBindings = (elementPath, attr) => {
+    const attrIndex = elementPath.node.openingElement.attributes.indexOf(attr);
+    const attrPath = elementPath.get(
+      'openingElement', 'attributes', attrIndex,
+    );
+    const legacy = [];
+    j(attrPath).find(j.Identifier).forEach(identifier => {
       const parent = identifier.parent.node;
       const key = !parent.computed && !parent.shorthand && (
         (/MemberExpression$/.test(parent.type) &&
           identifier.name === 'property') ||
         (/Property$/.test(parent.type) && identifier.name === 'key'));
-      if (!key) names.add(identifier.node.name);
+      if (key) return;
+      const { name } = identifier.node;
+      const bindingScope = identifier.scope?.lookup(name);
+      const bindings = bindingScope?.getBindings()[name] || [];
+      const tokens = new Set();
+      bindings.forEach(binding => {
+        const { node: declaration } = binding.parent;
+        let value;
+        if (declaration.type === 'VariableDeclarator' &&
+          declaration.id === binding.node) value = declaration.init;
+        else if (declaration.type === 'AssignmentPattern' &&
+          declaration.left === binding.node) value = declaration.right;
+        legacyTokenValues(value).forEach(token => tokens.add(token));
+      });
+      if (tokens.size) legacy.push({ name, tokens });
     });
-    return [...names].find(name =>
-      (path.scope.lookup(name)?.getBindings()[name] || []).some(binding => {
-        const declaration = binding.parent.node;
-        return (declaration.type === 'VariableDeclarator' &&
-            declaration.id === binding.node &&
-            mentionsLegacy(declaration.init)) ||
-          (declaration.type === 'AssignmentPattern' &&
-            declaration.left === binding.node &&
-            mentionsLegacy(declaration.right));
-      }));
+    return legacy;
   };
   const collectionName = element =>
     (collectionComponents.has(component(element)) && component(element)) ||
@@ -424,15 +439,17 @@ module.exports = (file, api, options = {}) => {
         };
         j(attr).find(j.Literal).forEach(({ node }) => keep(node));
         j(attr).find(j.TemplateLiteral).forEach(({ node }) => keep(node));
-        // A dynamic value is worth a row only when a legacy token can
-        // reach it: one appears in the prop, or the prop reads a name that
-        // this file declares with one.
-        const binding = dynamic && !mentioned && !remaining
-          ? legacyBinding(path, attr) : undefined;
-        if (remaining || (dynamic && (mentioned || binding))) {
+        // Resolve every referenced binding so a legacy `background-back`
+        // alias isn't missed after an earlier front token or literal.
+        const bindings = legacyBindings(path, attr);
+        const binding = bindings[0];
+        if (bindings.some(({ tokens }) => tokens.has('background-back'))) {
+          remainingBack = true;
+        }
+        if (remaining || (dynamic && (mentioned || bindings.length))) {
           const reason = binding
-            ? `A dynamic background reads \`${binding}\`, which this file ` +
-              'sets to a legacy token.'
+            ? `A dynamic background reads \`${binding.name}\`, which this ` +
+              'file sets to a legacy token.'
             : 'A dynamic or unsupported background requires manual review.';
           report(attr, 'review',
             `${reason}${remainingBack ? resolveFirst : ''}`, {
