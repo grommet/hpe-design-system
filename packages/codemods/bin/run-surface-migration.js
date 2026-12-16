@@ -5,6 +5,24 @@ const path = require('path');
 const jscodeshift = require('jscodeshift');
 const transform = require('../transforms/migrate-theme-v8-to-v9-surfaces');
 
+// The version of the nearest installed grommet-theme-hpe, looking up from
+// the target.
+const themeVersion = target => {
+  const start = path.resolve(target);
+  const isFile = fs.existsSync(start) && !fs.statSync(start).isDirectory();
+  const find = dir => {
+    const manifest = path.join(
+      dir, 'node_modules', 'grommet-theme-hpe', 'package.json',
+    );
+    if (fs.existsSync(manifest)) {
+      return JSON.parse(fs.readFileSync(manifest, 'utf8')).version;
+    }
+    const parent = path.dirname(dir);
+    return parent === dir ? undefined : find(parent);
+  };
+  return find(isFile ? path.dirname(start) : start);
+};
+
 module.exports = (files, args) => {
   const reportIndex = args.indexOf('--report');
   if (reportIndex !== -1 && (!args[reportIndex + 1] || args[reportIndex + 1].startsWith('--'))) {
@@ -49,11 +67,25 @@ module.exports = (files, args) => {
     return { file, source, result };
   });
   records.sort((a, b) => a.file.localeCompare(b.file) || (a.line || 0) - (b.line || 0));
-  const report = { mode, records };
+  const version = themeVersion(args[1]);
+  const surfaces = version ? parseInt(version, 10) >= 9 : null;
+  let themeLine = 'grommet-theme-hpe was not found from the target; ' +
+    'confirm that it is 9.0.0 or later';
+  if (version) {
+    themeLine = `grommet-theme-hpe ${version}${surfaces ? '' :
+      ' does not supply the surface tokens; 9.0.0 or later is needed'}`;
+  }
+  const report = {
+    mode,
+    theme: { name: 'grommet-theme-hpe', version: version || null, surfaces },
+    records,
+  };
   const lines = [
     '# Surface migration report',
     '',
     `Mode: ${mode}`,
+    '',
+    `Theme: ${themeLine}`,
     '',
     '| File | Line | Action | Original | Replacement | Padding | Reason |',
     '| --- | ---: | --- | --- | --- | --- | --- |',
@@ -82,6 +114,13 @@ module.exports = (files, args) => {
   }
   for (const record of records) {
     console.log(`${record.file}:${record.line ?? '?'} ${record.action}: ${record.reason}`);
+  }
+  if (surfaces === false) {
+    console.warn(
+      `Warning: the target resolves grommet-theme-hpe ${version}, which ` +
+      'does not supply the surface tokens. Migrated backgrounds do not ' +
+      'render until the theme is 9.0.0 or later.',
+    );
   }
   console.log(`${mode}: ${records.length} findings. Reports: ${markdownPath}, ${jsonPath}`);
 };

@@ -359,6 +359,11 @@ const App = ({ tone }) => <Page>
       expect(invoke('--report', report, '--generate-prompt', path.join(dir, 'extra.md'), '--dry').status).not.toBe(0);
       expect(invoke('--report', report, '--generate-prompt', report).status).not.toBe(0);
       expect(invoke('--generate-prompt', path.join(dir, 'missing-report.md')).status).not.toBe(0);
+      const missingReport = invoke('--report', path.join(dir, 'missing.md'), '--generate-prompt', path.join(dir, 'missing-prompt.md'));
+      expect(missingReport.status).not.toBe(0);
+      expect(missingReport.stderr).toContain('Applied report not found');
+      expect(missingReport.stderr).toContain('Apply the migration with --report');
+      expect(fs.existsSync(path.join(dir, 'missing-prompt.md'))).toBe(false);
       const wrongTransform = spawnSync(process.execPath, [
         cli, 'migrate-theme-v6-to-v7', file, '--report', report,
         '--generate-prompt', path.join(dir, 'wrong-transform.md'),
@@ -469,6 +474,51 @@ const App = ({ tone }) => <Page>
       const applied = invoke('--report', report, '--overwrite-report');
       expect(applied.status, applied.stderr).toBe(0);
       expect(fs.readFileSync(file, 'utf8')).not.toContain('background-back');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it('reports the theme the target resolves and warns when it lacks surface tokens', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-theme-test-'));
+    try {
+      const source = 'import { Page } from \'grommet\';\nexport const App = () => <Page background="background-back" />;\n';
+      const file = path.join(dir, 'src', 'input.jsx');
+      const manifest = path.join(dir, 'node_modules', 'grommet-theme-hpe', 'package.json');
+      const cli = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
+      fs.mkdirSync(path.dirname(file), { recursive: true });
+      fs.mkdirSync(path.dirname(manifest), { recursive: true });
+      fs.writeFileSync(file, source);
+      const invoke = (target, name) => {
+        const report = path.join(dir, 'reports', `${name}.md`);
+        const result = spawnSync(process.execPath, [cli, 'migrate-theme-v8-to-v9-surfaces', target, '--scan', '--report', report], { encoding: 'utf8' });
+        return {
+          result,
+          markdown: fs.readFileSync(report, 'utf8'),
+          json: JSON.parse(fs.readFileSync(report.replace(/\.md$/, '.json'), 'utf8')),
+        };
+      };
+      const none = invoke(path.join(dir, 'src'), 'none');
+      expect(none.result.status, none.result.stderr).toBe(0);
+      expect(none.result.stderr).not.toContain('Warning');
+      expect(none.json.theme).toEqual({ name: 'grommet-theme-hpe', version: null, surfaces: null });
+      expect(none.markdown).toContain('Theme: grommet-theme-hpe was not found');
+
+      fs.writeFileSync(manifest, JSON.stringify({ name: 'grommet-theme-hpe', version: '8.3.0' }));
+      const earlier = invoke(file, 'earlier');
+      expect(earlier.result.status, earlier.result.stderr).toBe(0);
+      expect(earlier.result.stderr).toContain('grommet-theme-hpe 8.3.0');
+      expect(earlier.result.stderr).toContain('does not supply the surface tokens');
+      expect(earlier.json.theme).toEqual({ name: 'grommet-theme-hpe', version: '8.3.0', surfaces: false });
+      expect(earlier.markdown).toContain('Theme: grommet-theme-hpe 8.3.0 does not supply the surface tokens');
+      expect(earlier.json.records).toHaveLength(1);
+
+      fs.writeFileSync(manifest, JSON.stringify({ name: 'grommet-theme-hpe', version: '9.0.0-alpha.4' }));
+      const current = invoke(path.join(dir, 'src'), 'current');
+      expect(current.result.stderr).not.toContain('Warning');
+      expect(current.json.theme).toEqual({ name: 'grommet-theme-hpe', version: '9.0.0-alpha.4', surfaces: true });
+      expect(current.markdown).toContain('Theme: grommet-theme-hpe 9.0.0-alpha.4\n');
+      expect(fs.readFileSync(file, 'utf8')).toBe(source);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

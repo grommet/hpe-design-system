@@ -7,6 +7,12 @@ alternating tone 2 and tone 1. Expect the appearance to change.
 
 ## Run
 
+Move the application to `grommet-theme-hpe` 9.0.0 or later first. An earlier
+theme does not define the surface tokens, so a migrated background does not
+render, and a root background that does not resolve also stops dark mode from
+being detected. The reports name the theme version found from the target, and
+the command warns when it is earlier than 9.0.0. It does not stop the run.
+
 ```bash
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --scan
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --dry --report .tmp/preview.md
