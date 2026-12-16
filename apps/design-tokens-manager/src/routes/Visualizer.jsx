@@ -233,7 +233,7 @@ const Visualizer = () => {
           <PageContent
             // overflow="auto"
             flex={false}
-            round={{ corner: 'left', size: 'xsmall' }}
+            round={{ corner: 'left', size: 'xlarge' }}
             background="background-surface-tone-1"
             fill
             gap="medium"

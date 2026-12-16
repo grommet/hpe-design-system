@@ -36,7 +36,7 @@ export const ControlPane = ({
       flex={false}
       gap="medium"
       pad="medium"
-      round="medium"
+      round="large"
       {...rest}
     >
       <Heading level={2} margin="none">
