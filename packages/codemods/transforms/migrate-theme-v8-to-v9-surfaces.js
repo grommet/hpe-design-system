@@ -39,7 +39,26 @@ module.exports = (file, api, options = {}) => {
   const elementPaths = new Map();
   const handled = new Set();
   const assumedSurfaces = new Set();
+  const edits = [];
   let changed = false;
+
+  // Offsets into the original text. The parser reads a copy in which line
+  // endings are normalized and leading tabs are expanded, so positions are
+  // rebuilt from line and column, and checked again before they are used.
+  const lineStarts = [0];
+  file.source.replace(/\r\n|[\r\n\u2028\u2029]/g, (match, index) => {
+    lineStarts.push(index + match.length);
+    return match;
+  });
+  const offset = ({ line, column }) => {
+    const start = lineStarts[line - 1];
+    const leading = /^[ \t]*/.exec(file.source.slice(start))[0];
+    let width = 0;
+    leading.split('').forEach(character => {
+      width = character === '\t' ? (Math.floor(width / 4) + 1) * 4 : width + 1;
+    });
+    return start + (column >= width ? column - width + leading.length : column);
+  };
 
   root.find(j.ImportDeclaration).forEach(({ node }) => {
     if (node.source.value !== 'grommet') return;
@@ -180,6 +199,12 @@ module.exports = (file, api, options = {}) => {
     const setLiteral = (literal, replacement, reason, assumed = false) => {
       const original = literalValue(literal);
       handled.add(literal);
+      edits.push(literal.loc ? {
+        start: offset(literal.loc.start) + 1,
+        end: offset(literal.loc.end) - 1,
+        expected: original,
+        text: replacement,
+      } : null);
       if (literal.type === 'TemplateLiteral') {
         literal.quasis[0].value = { raw: replacement, cooked: replacement };
       } else {
@@ -294,6 +319,20 @@ module.exports = (file, api, options = {}) => {
             } else {
               element.openingElement.attributes =
                 element.openingElement.attributes.filter(item => item !== attr);
+              if (attr.loc) {
+                const end = offset(attr.loc.end);
+                const start = file.source.slice(0, offset(attr.loc.start))
+                  .replace(/\s+$/, '').length;
+                edits.push({
+                  start,
+                  end,
+                  expected: file.source.slice(start, end),
+                  text: '',
+                  attribute: true,
+                });
+              } else {
+                edits.push(null);
+              }
               changed = true;
               report(attr, 'removed-background',
                 'The theme supplies the background for a card on a root ' +
@@ -362,5 +401,18 @@ module.exports = (file, api, options = {}) => {
         });
     }
   });
-  return changed ? root.toSource({ quote: options.quote || 'double' }) : null;
+  if (!changed) return null;
+  // Without a requested quote style, write each change into the original
+  // text, so that quotes, indentation, and line endings are kept. Reprint
+  // when a quote style is requested, or when an offset does not point at
+  // the text it should.
+  const spliceable = !options.quote && edits.every(edit => edit &&
+    file.source.slice(edit.start, edit.end) === edit.expected &&
+    (!edit.attribute || /^\s*background\s*=/.test(edit.expected)));
+  if (!spliceable) return root.toSource({ quote: options.quote || 'double' });
+  return edits.sort((a, b) => b.start - a.start).reduce(
+    (source, edit) =>
+      source.slice(0, edit.start) + edit.text + source.slice(edit.end),
+    file.source,
+  );
 };

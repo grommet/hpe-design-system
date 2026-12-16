@@ -43,9 +43,12 @@ reasons, retained padding, and review items. A location is the line of the
 `background` prop. When the element is a table, list, or form, or contains
 one, the reason says so and the JSON record names it in `collection`, so that
 these containers can be found for the manual review below. In scan or dry
-mode, actions are proposals, not completed changes. `--quote single` or `--quote double`
-controls printing. Directory scans skip `node_modules`, `.git`, `.tmp`, `dist`,
-`build`, `coverage`, and symlinks.
+mode, actions are proposals, not completed changes.
+
+By default each change is written into the original text, so quotes,
+indentation, and line endings are kept. `--quote single` or `--quote double`
+reprints the changed code in that style instead. Directory scans skip
+`node_modules`, `.git`, `.tmp`, `dist`, `build`, `coverage`, and symlinks.
 
 ## Automated changes
 

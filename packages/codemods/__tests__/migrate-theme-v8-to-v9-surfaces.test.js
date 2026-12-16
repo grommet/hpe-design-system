@@ -286,6 +286,36 @@ const App = ({ tone }) => <Page>
     ]);
   });
 
+  it('keeps quotes, indentation, and line endings unless a quote style is requested', () => {
+    const source = [
+      "import { Page, Card, Box } from 'grommet';",
+      'const App = ({ contain }) => (',
+      '\t<Page>',
+      "\t\t<Box background={contain ? 'background-front' : undefined} />",
+      '\t\t<Box background="background-front" />',
+      '\t\t<Card',
+      '\t\t\tbackground="background-back"',
+      '\t\t\tpad="small"',
+      '\t\t/>',
+      '\t</Page>',
+      ');',
+      '',
+    ].join('\r\n');
+    const { output } = run(source);
+    expect(output).toBe(source
+      .replace("'background-front'", "'background-surface-tone-1'")
+      .replace('"background-front"', '"background-surface-tone-1"')
+      .replace('\r\n\t\t\tbackground="background-back"', ''));
+    expect(run(output).output).toBeNull();
+    const reprinted = transform(
+      { source, path: 'example.jsx' },
+      { jscodeshift: jscodeshift.withParser('babel') },
+      { quote: 'single' },
+    );
+    expect(reprinted).toContain("contain ? 'background-surface-tone-1' : undefined");
+    expect(reprinted).toContain("<Box background='background-surface-tone-1' />");
+  });
+
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {
