@@ -264,7 +264,7 @@ const App = () => <Page>
 
   it('reports the line of the background prop, not of the element', () => {
     const source = `import { Page, Box, Card, DataTable } from 'grommet';
-const App = ({ tone }) => <Page>
+const App = ({ tone = 'background-back' }) => <Page>
   <Box
     pad="medium"
     background="background-back"
@@ -282,8 +282,43 @@ const App = ({ tone }) => <Page>
 </Page>;`;
     const { records } = run(source);
     expect(records.map(record => [record.action, record.line])).toEqual([
-      ['review', 5], ['review', 11], ['removed-background', 15],
+      ['review', 5], ['review', 11], ['removed-background', 15], ['review', 2],
     ]);
+  });
+
+  it.each(['babel', 'tsx'])('reports a dynamic background only when a legacy token is involved (%s)', parser => {
+    const source = `import { Page, Box } from 'grommet';
+const fallback = 'background-back';
+const tones = { pane: 'background-front' };
+const plain = 'background-contrast';
+const View = ({ background, datum, color = 'background-front', other }) => <Page>
+  <Box background={background} />
+  <Box background={datum.value} />
+  <Box background={{ color: datum.color, dark: false }} />
+  <Box background={other ? 'background-contrast' : background} />
+  <Box background={plain} />
+  <Box background={{ ...other }} />
+  <Box background={datum.fallback} />
+  <Box background={color} />
+  <Box background={fallback} />
+  <Box background={tones.pane} />
+  <Box background={\`background-\${other}\`} />
+  <Box background={active ? 'background-front' : other} />
+</Page>;`;
+    const { output, records } = run(source, parser);
+    const dynamic = records.filter(record => record.original === '<dynamic>');
+    expect(dynamic.map(record => record.line)).toEqual([13, 14, 15, 16, 17]);
+    expect(dynamic.every(record => record.action === 'review')).toBe(true);
+    expect(dynamic.slice(0, 3).map(record => record.reason)).toEqual(
+      ['color', 'fallback', 'tones'].map(name =>
+        `A dynamic background reads \`${name}\`, which this file sets to a legacy token.`),
+    );
+    expect(dynamic[3].reason).toBe('A dynamic or unsupported background requires manual review.');
+    // The tokens themselves are still reported where they are written.
+    expect(records.filter(record => record.action === 'review' && record.original !== '<dynamic>')
+      .map(record => record.line)).toEqual([2, 3, 5]);
+    expect(records.filter(record => record.action === 'mapped-background')).toHaveLength(1);
+    expect(output).toContain("active ? 'background-surface-tone-1' : other");
   });
 
   it('keeps quotes, indentation, and line endings unless a quote style is requested', () => {

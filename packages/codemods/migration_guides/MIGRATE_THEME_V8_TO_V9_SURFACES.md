@@ -89,11 +89,16 @@ and on a `Box` directly inside `Grommet` or with `as="main"`. Other static
 when the surrounding role is unknown. Existing props and their order are
 retained; no padding or container is automatically removed.
 
-Dynamic values the transform cannot resolve, including tokens passed to
-functions, require review. Legacy token references outside supported
-background values are also reported without modification. Some page-shaped
-custom components or boxes cannot be identified locally. JavaScript and
-TypeScript files are parsed separately; validate all reported changes.
+A dynamic value the transform cannot resolve is reported for review only when
+a legacy token is involved: the token appears in the prop, as when it is passed
+to a function, or the prop reads a variable, a default, or a template that this
+file sets to one. A value that arrives from another file is not reported at the
+prop.
+
+Legacy token references outside supported background values are also reported
+without modification. Some page-shaped custom components or boxes cannot be
+identified locally. JavaScript and TypeScript files are parsed separately;
+validate all reported changes.
 
 ## Manual review
 
