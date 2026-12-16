@@ -14,7 +14,7 @@ import { ContentArea } from '../page-layouts/anatomy/components';
 import { CostByMonth, CostByService, CostByYear, RulesAudit } from './content';
 
 export const ThreeColumnDashboard = () => (
-  <AppContainer background="background-back">
+  <AppContainer>
     <ContentArea title="Global Header" />
     <Main>
       <Page pad={{ bottom: '3xlarge' }}>

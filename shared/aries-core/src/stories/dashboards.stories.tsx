@@ -41,6 +41,9 @@ export const Dashboard = {
 
 export const ThreeColumn = {
   render: () => <ThreeColumnDashboard />,
+  // This example relies on the v9 alpha theme's base surface canvas and
+  // default card surfaces, which the "stable" theme source loads.
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {
