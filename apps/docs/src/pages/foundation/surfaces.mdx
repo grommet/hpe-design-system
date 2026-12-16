@@ -1,4 +1,4 @@
-import { ColorSwatch } from '../../components';
+import { ColorPreview } from '../../components';
 import {
   FillsInsideComponentExample,
   NestingTonesExample,
@@ -27,10 +27,10 @@ Containers needing grouping, separation, or emphasis take a surface tone. There 
 
 | Design token | Example light | Example dark | Definition |
 | --- | --- | --- | --- |
-| `background.surface.base` | <ColorSwatch background="background-surface-base" mode="light" /> | <ColorSwatch background="background-surface-base" mode="dark" /> | The surface a page or canvas is built on. Content and containers sit on it. |
-| `background.surface.tone.1` | <ColorSwatch background="background-surface-tone-1" mode="light" /> | <ColorSwatch background="background-surface-tone-1" mode="dark" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
-| `background.surface.tone.2` | <ColorSwatch background="background-surface-tone-2" mode="light" /> | <ColorSwatch background="background-surface-tone-2" mode="dark" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
-| `background.surface.floating` | <ColorSwatch background="background-surface-floating" mode="light" /> | <ColorSwatch background="background-surface-floating" mode="dark" /> | <span>The surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
+| `background.surface.base` | <ColorPreview background={{ color: 'background-surface-base', dark: false }} role="img" a11yTitle="background.surface.base in light mode" /> | <ColorPreview background={{ color: 'background-surface-base', dark: true }} role="img" a11yTitle="background.surface.base in dark mode" /> | The surface a page or canvas is built on. Content and containers sit on it. |
+| `background.surface.tone.1` | <ColorPreview background={{ color: 'background-surface-tone-1', dark: false }} role="img" a11yTitle="background.surface.tone.1 in light mode" /> | <ColorPreview background={{ color: 'background-surface-tone-1', dark: true }} role="img" a11yTitle="background.surface.tone.1 in dark mode" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
+| `background.surface.tone.2` | <ColorPreview background={{ color: 'background-surface-tone-2', dark: false }} role="img" a11yTitle="background.surface.tone.2 in light mode" /> | <ColorPreview background={{ color: 'background-surface-tone-2', dark: true }} role="img" a11yTitle="background.surface.tone.2 in dark mode" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
+| `background.surface.floating` | <ColorPreview background={{ color: 'background-surface-floating', dark: false }} role="img" a11yTitle="background.surface.floating in light mode" /> | <ColorPreview background={{ color: 'background-surface-floating', dark: true }} role="img" a11yTitle="background.surface.floating in dark mode" /> | <span>The surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
 
 ## Nesting tones
 
