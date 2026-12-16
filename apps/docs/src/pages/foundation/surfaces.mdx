@@ -50,7 +50,7 @@ Surfaces are chosen by asking what the content needs: "Does this need grouping, 
 
 A floating layer, such as a menu, a modal, or a tooltip, appears over the page rather than in it.
 
-The clearest test is whether it fits the layout. A container fits the space its layout gives it, and moves and scrolls with the content around it. A floating layer does not: it can be larger than the thing that opened it, and can sit over content it has nothing to do with.
+The key distinction is whether the element participates in the layout. Containers occupy space within the page layout, while floating layers can overlap content without affecting the position or size of other elements.
 
 A navigation rail, a contextual side panel, and an inspector all take up space in the layout: content sits alongside them, not underneath. That makes them containers, not floating layers.
 
