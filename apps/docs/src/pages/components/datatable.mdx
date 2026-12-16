@@ -332,7 +332,7 @@ Clicking on a data table row takes the user to a context where the most prominen
 This context could either be a page or a [layer](/components/layer).
 
 Limit a clickable row to a single action, for example revealing or navigating to the record's detail.
-If a row has multiple interactive elements, the entire row should not be clickable. Doing so would create nested interactive elements, resulting in a significant accessibility issue.
+A clickable row is itself an interactive element. Placing links, buttons or menus inside it creates nested interactive elements, which is an accessibility issue.
 
 <Example
   code="https://raw.githubusercontent.com/grommet/hpe-design-system/master/apps/docs/src/examples/components/datatable/DataTableSingleSelectExample.js"
@@ -345,12 +345,10 @@ If a row has multiple interactive elements, the entire row should not be clickab
 
 #### Anchors within a row
 
-When making the entire row clickable is not an option, use a standard [Anchor](/components/anchor) in the primary column to navigate to the record's detail view.
-
-A default-styled link is recognizable without hovering and clearly indicates navigation.
+When making the entire row clickable is not an option, use a standard [Anchor](/components/anchor) in the primary column to navigate to the record's detail view. This keeps navigation separate from the row's other actions and avoids nested interactive elements.
 
 - Keep default Anchor styling so the link is clearly recognizable as navigable. Do not restyle it to appear as plain or bold text.
-- Do not apply a row hover state when using in-cell anchors. Hover styling is reserved for communicating interactivity. 
+- Do not apply a row hover state when using in-cell anchors. Hover styling is reserved for communicating interactivity.
 - This is the pattern applied when checkboxes enable multi-select — see [Selecting multiple records & batch actions](#selecting-multiple-records-and-batch-actions).
 
 ### Selecting multiple records & batch actions
