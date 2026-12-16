@@ -75,6 +75,8 @@ export const PageBanner = {
 
 export const Promotion = {
   render: () => <PromotionExample />,
+  // The stable theme source loads v9's page and card surfaces.
+  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {
@@ -87,7 +89,6 @@ export const Promotion = {
       },
     },
     layout: 'fullscreen',
-    background: 'background-back',
   },
 };
 
