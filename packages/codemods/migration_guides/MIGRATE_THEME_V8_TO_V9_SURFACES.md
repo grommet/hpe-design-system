@@ -1,5 +1,29 @@
 # Migrating v8 backgrounds to v9 surfaces
 
+## Scope
+
+This codemod is for applications that use Grommet with `grommet-theme-hpe`.
+It reads `.js`, `.jsx`, `.ts`, and `.tsx` files. In them it changes
+`background` props whose value is `background-back`, `background-front`, or
+`background-floating`, and reports those three names where they appear as
+strings elsewhere.
+
+It does not cover:
+
+- **Other files.** CSS, MDX, JSON, and every other file type are not read.
+- **Other forms of the tokens.** A CSS custom property
+  (`--hpe-color-background-back`), a Tailwind class (`bg-background-back`),
+  and the dotted design token name (`background.back`) are not recognized.
+- **`background.default`.** In Grommet this is `background` or
+  `background-default`. It is not reported. Review each use by hand against
+  the [design token versioning guidance](https://design-system.hpe.design/design-tokens/versioning#migrating-from-v2-to-v3).
+
+A scan with no findings therefore means that no supported use was found, not
+that the legacy tokens are absent. Code that uses them only through CSS or
+Tailwind always scans clean.
+
+## Surface roles
+
 Surface tokens describe roles, not equivalent colors. The page uses its
 theme-supplied background; floating roots use `background-surface-floating`.
 Containers on a root use `background-surface-tone-1`, with nested containers
