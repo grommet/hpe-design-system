@@ -392,7 +392,8 @@ module.exports = (file, api, options = {}) => {
               if (attr.loc) {
                 const attrStart = offset(attr.loc.start);
                 const lineComment = attr.leadingComments?.some(comment =>
-                  comment.type === 'CommentLine' && comment.end <= attrStart);
+                  comment.type === 'CommentLine' &&
+                  comment.loc && offset(comment.loc.end) <= attrStart);
                 const lineStart = Math.max(
                   file.source.lastIndexOf('\n', attrStart - 1),
                   file.source.lastIndexOf('\r', attrStart - 1),
