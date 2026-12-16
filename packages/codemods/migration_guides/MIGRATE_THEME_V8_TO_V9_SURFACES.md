@@ -39,8 +39,11 @@ stop the command. If a later source write fails, earlier writes may already
 have succeeded: review the error and the working tree.
 
 The reports identify locations, actions, original and replacement values,
-reasons, retained padding, and review items. In scan or dry mode, actions are
-proposals, not completed changes. `--quote single` or `--quote double`
+reasons, retained padding, and review items. A location is the line of the
+`background` prop. When the element is a table, list, or form, or contains
+one, the reason says so and the JSON record names it in `collection`, so that
+these containers can be found for the manual review below. In scan or dry
+mode, actions are proposals, not completed changes. `--quote single` or `--quote double`
 controls printing. Directory scans skip `node_modules`, `.git`, `.tmp`, `dist`,
 `build`, `coverage`, and symlinks.
 

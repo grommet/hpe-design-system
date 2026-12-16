@@ -15,6 +15,7 @@ const collectionComponents = new Set([
   'Form',
   'DataForm',
 ]);
+const collectionElements = new Set(['form', 'table', 'ul', 'ol']);
 
 const literalValue = node => {
   if (node && (node.type === 'Literal' || node.type === 'StringLiteral')) {
@@ -88,6 +89,10 @@ module.exports = (file, api, options = {}) => {
     );
     return colors.length === 1 ? colors[0].value : undefined;
   };
+  const collectionName = element =>
+    (collectionComponents.has(component(element)) && component(element)) ||
+    (collectionElements.has(element.openingElement.name.name) &&
+      element.openingElement.name.name) || undefined;
   const report = (node, action, reason, extra = {}) => {
     const record = {
       file: file.path,
@@ -151,10 +156,27 @@ module.exports = (file, api, options = {}) => {
     );
     const pageRoot = pageComponents.has(name) || rootBox;
     const floatingRoot = floatingComponents.has(name);
+    const backgrounds = element.openingElement.attributes.filter(item =>
+      item.type === 'JSXAttribute' && item.name.name === 'background');
+    const descendants = backgrounds.length
+      ? j(element).find(j.JSXElement).nodes().filter(child => child !== element)
+      : [];
+    const contained = descendants.map(collectionName).find(Boolean);
+    const collection = collectionName(element) || contained;
     const common = {
       component: name || 'unknown',
       padding: attribute(element, 'pad') ? 'retained' : 'none specified',
+      ...(collection ? { collection } : {}),
     };
+    let collectionReview = '';
+    if (collectionName(element)) {
+      collectionReview =
+        ' Review whether this table, list, or form needs its own surface.';
+    } else if (contained) {
+      collectionReview =
+        ' Review whether the table, list, or form container is needed ' +
+        'and which padding serves its surface.';
+    }
     const setLiteral = (literal, replacement, reason, assumed = false) => {
       const original = literalValue(literal);
       handled.add(literal);
@@ -182,7 +204,7 @@ module.exports = (file, api, options = {}) => {
         } else if (value === 'background-front') {
           setLiteral(node, 'background-surface-tone-1',
             'Default mapping: review nesting, surface role, ' +
-              'and any spread overrides.', true);
+              `and any spread overrides.${collectionReview}`, true);
         } else if (value === 'background-floating') {
           setLiteral(node, 'background-surface-floating',
             'The legacy floating background maps to the floating surface.');
@@ -225,8 +247,6 @@ module.exports = (file, api, options = {}) => {
       return !(node.type === 'Identifier' && node.name === 'undefined');
     };
 
-    const backgrounds = element.openingElement.attributes.filter(item =>
-      item.type === 'JSXAttribute' && item.name.name === 'background');
     backgrounds.forEach(attr => {
       const dynamic = mapDirect(valueNode(attr));
       const literal = backgroundLiteral(attr);
@@ -236,19 +256,13 @@ module.exports = (file, api, options = {}) => {
         const extra = { ...common, original };
         if (!name || hasDuplicateBackground(element) ||
           (hasSpread(element) && !['Box', 'Card'].includes(name))) {
-          report(element, 'review',
+          report(attr, 'review',
             'Component identity or spread props make the background uncertain.',
             extra);
           return;
         }
-        const descendants = j(element).find(j.JSXElement).nodes()
-          .filter(child => child !== element);
-        if (descendants.some(child =>
-          collectionComponents.has(component(child)) ||
-          ['form', 'table', 'ul', 'ol'].includes(
-            child.openingElement.name.name,
-          ))) {
-          report(element, 'review',
+        if (contained) {
+          report(attr, 'review',
             'Review whether the table, list, or form container is needed ' +
               'and which padding serves its surface.', extra);
           return;
@@ -258,7 +272,7 @@ module.exports = (file, api, options = {}) => {
           return childName.type !== 'JSXIdentifier' ||
             (/^[A-Z]/.test(childName.name) && !component(child));
         })) {
-          report(element, 'review',
+          report(attr, 'review',
             'A custom descendant may hide a collection or affect the ' +
               'surface role.', extra);
           return;
@@ -274,14 +288,14 @@ module.exports = (file, api, options = {}) => {
             parent.root === 'page') {
             if (valueNode(attr)?.type === 'ObjectExpression' &&
               valueNode(attr).properties.length !== 1) {
-              report(element, 'review',
+              report(attr, 'review',
                 'Removing this background would also remove additional ' +
                   'background options.', extra);
             } else {
               element.openingElement.attributes =
                 element.openingElement.attributes.filter(item => item !== attr);
               changed = true;
-              report(element, 'removed-background',
+              report(attr, 'removed-background',
                 'The theme supplies the background for a card on a root ' +
                   'surface.', {
                   ...extra, replacement: null,
@@ -303,7 +317,7 @@ module.exports = (file, api, options = {}) => {
             );
           }
         } else {
-          report(element, 'review',
+          report(attr, 'review',
             'This component requires a manual surface-role decision.', extra);
         }
       } else if (original === undefined) {
@@ -321,7 +335,7 @@ module.exports = (file, api, options = {}) => {
           }
         });
         if (dynamic || remaining) {
-          report(element, 'review',
+          report(attr, 'review',
             'A dynamic or unsupported background requires manual review.', {
               ...common, original: '<dynamic>',
             });

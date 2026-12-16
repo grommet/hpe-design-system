@@ -245,6 +245,47 @@ const App = () => <Page><PageContent>
     expect(output).toContain('<Card><Card background="background-surface-tone-2"><Box background="background-surface-tone-1" /></Card></Card>');
   });
 
+  it('names the table, list, or form behind a mapped front surface', () => {
+    const source = `import { Page, Box, DataTable, List } from 'grommet';
+const App = () => <Page>
+  <Box background="background-front" pad="medium"><DataTable /></Box>
+  <Box background="background-front"><form /></Box>
+  <List background="background-front" />
+  <Box background="background-front"><Box /></Box>
+</Page>;`;
+    const { records } = run(source);
+    expect(records.map(record => record.collection)).toEqual(['DataTable', 'form', 'List', undefined]);
+    expect(records.every(record => record.action === 'mapped-background' && record.assumed)).toBe(true);
+    expect(records[0].reason).toContain('table, list, or form container is needed');
+    expect(records[1].reason).toContain('table, list, or form container is needed');
+    expect(records[2].reason).toContain('needs its own surface');
+    expect(records[3].reason).not.toContain('table, list, or form');
+  });
+
+  it('reports the line of the background prop, not of the element', () => {
+    const source = `import { Page, Box, Card, DataTable } from 'grommet';
+const App = ({ tone }) => <Page>
+  <Box
+    pad="medium"
+    background="background-back"
+  >
+    <DataTable />
+  </Box>
+  <Box
+    pad="medium"
+    background={tone}
+  />
+  <Card
+    pad="medium"
+    background="background-back"
+  />
+</Page>;`;
+    const { records } = run(source);
+    expect(records.map(record => [record.action, record.line])).toEqual([
+      ['review', 5], ['review', 11], ['removed-background', 15],
+    ]);
+  });
+
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {
