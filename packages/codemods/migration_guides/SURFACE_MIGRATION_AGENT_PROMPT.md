@@ -12,6 +12,9 @@ unrelated changes.
 
 ## Before starting
 
+- Record the current time immediately before reviewing the report and source.
+  Measure wall-clock time through completion of the review and checks, stopping
+  immediately before writing the audit artifacts.
 - Read the report and inspect the current source. Report line numbers can
   have shifted, and an apply-mode report alone does not prove every write
   completed. Report paths can be relative to the directory where the codemod
@@ -66,6 +69,9 @@ Include the project name and audit run date in both artifacts. Identify the
 project name from repository or package metadata; use `null` in JSON and
 `Unknown` in Markdown if it cannot be established. Record the date the audit
 is run in `YYYY-MM-DD` format; do not infer the codemod run date from it.
+Include the measured elapsed wall-clock duration in both artifacts: show it
+in a human-readable format in Markdown and record the total number of elapsed
+seconds as `auditDurationSeconds` in JSON.
 
 The Markdown audit must list changes, each reviewed table, list, or form
 container kept or removed, the reason for each decision, and any removed
@@ -85,6 +91,7 @@ The JSON audit must use this structure:
 {
   "projectName": "<project name, or null>",
   "auditRunDate": "<YYYY-MM-DD>",
+  "auditDurationSeconds": 0,
   "target": "<target path>",
   "report": "<applied codemod report path>",
     "reportMode": "<exact Mode value from the report>",
