@@ -154,7 +154,7 @@ const Builder = () => {
   return (
     <Page kind="full">
       <Grid columns={['auto', 'flex']} gap="large">
-        <Box gap="small" pad="medium" background="background-surface-tone-1">
+        <Box gap="small" pad="medium">
           <Box gap="xsmall" flex={false}>
             <Anchor as={Link} to="/" label="Home" icon={<Left />} />
             <Heading margin="none">Token builder</Heading>

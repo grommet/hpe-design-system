@@ -199,12 +199,7 @@ const Docs = () => {
           />
         </Box>
         <PageContent>
-          <Box
-            pad="medium"
-            round="medium"
-            background="background-surface-tone-1"
-            margin={{ vertical: 'medium' }}
-          >
+          <Box margin={{ vertical: 'medium' }}>
             <Heading margin="none">
               {active
                 .split('.')
