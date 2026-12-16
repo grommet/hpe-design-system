@@ -65,6 +65,8 @@ const config = {
       alias: {
         ...config.resolve.alias,
         'apps/docs': resolve(__dirname, '../../../apps/docs'),
+        // Imported docs templates must share the preview's ResponsiveContext.
+        grommet: getAbsolutePath('grommet'),
       },
       fallback: {
         fs: false,
