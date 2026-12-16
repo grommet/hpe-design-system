@@ -186,7 +186,7 @@ const Docs = () => {
         <Box
           width="medium"
           pad="medium"
-          background="background-front"
+          background="background-surface-tone-1"
           flex={false}
           style={{ position: 'sticky', top: 0, bottom: 0 }}
           height="100vh"
@@ -202,7 +202,7 @@ const Docs = () => {
           <Box
             pad="medium"
             round="medium"
-            background="background-front"
+            background="background-surface-tone-1"
             margin={{ vertical: 'medium' }}
           >
             <Heading margin="none">
