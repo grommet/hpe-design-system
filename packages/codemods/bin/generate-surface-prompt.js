@@ -33,6 +33,13 @@ module.exports = (target, args) => {
     throw new Error('Report and prompt paths must end in .md');
   }
   const jsonPath = `${reportPath.slice(0, -3)}.json`;
+  const missing = [reportPath, jsonPath].find(file => !fs.existsSync(file));
+  if (missing) {
+    throw new Error(
+      `Applied report not found: ${missing}. Apply the migration with ` +
+      `--report ${reportArgument} first, then generate the prompt.`,
+    );
+  }
   fs.accessSync(reportPath, fs.constants.R_OK);
   const report = JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
   if (report.mode !== 'apply' || !Array.isArray(report.records)) {

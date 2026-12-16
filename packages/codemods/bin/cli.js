@@ -51,6 +51,7 @@ const printHelp = () => {
     '  --quote    Set quote style (single or double). Default is double',
     '  --report   Markdown report path for surface migration (JSON alongside)',
     '  --overwrite-report  Replace existing surface migration reports',
+    '  --skip-theme-check  Apply a surface migration when the installed theme is earlier than 9.0.0',
     '  --generate-prompt <path>  Generate a review prompt from an applied surface report',
     '  --help     Show this help message',
     '',

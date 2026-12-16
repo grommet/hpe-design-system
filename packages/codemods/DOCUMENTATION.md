@@ -146,6 +146,7 @@ limitations.
 | `--quote`   | Set quote style ('single' or 'double')             | varies*  | All        |
 | `--report`  | Markdown report path (with adjacent JSON)           | `.tmp/surface-migration-report.md` | v8-to-v9 surfaces |
 | `--overwrite-report` | Replace existing migration reports          | false    | v8-to-v9 surfaces |
+| `--skip-theme-check` | Apply when the installed theme is earlier than 9.0.0 | false | v8-to-v9 surfaces |
 | `--generate-prompt` | Generate a review prompt from an applied report | none | v8-to-v9 surfaces |
 | `--help`    | Show help message                                  | -        | All        |
 

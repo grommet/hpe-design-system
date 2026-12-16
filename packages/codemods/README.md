@@ -137,6 +137,9 @@ npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tm
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tmp/applied.md --generate-prompt .tmp/surface-review.md
 ```
 
+Apply needs `grommet-theme-hpe` 9.0.0 or later. With an earlier theme it stops
+with a message and changes nothing; scan and dry modes still run.
+
 The final command generates an agent handoff from the applied report without
 rerunning the migration. Give the agent access to the target, report, and
 prompt. Migration invocations write Markdown and JSON reports; existing
