@@ -12,11 +12,18 @@ unrelated changes.
 
 ## Before starting
 
+- Record the current time immediately before reviewing the report and source.
+  Measure wall-clock time through completion of the review and checks, stopping
+  immediately before writing the audit artifacts.
 - Read the report and inspect the current source. Report line numbers can
   have shifted, and an apply-mode report alone does not prove every write
   completed. Report paths can be relative to the directory where the codemod
   ran; ask for that directory if they cannot be resolved.
   Review mapped and removed backgrounds as well as review items.
+- Read the `Mode:` field directly from the specified report and record its
+  exact value in both audit artifacts. Do not infer the mode from Git status,
+  filenames, or earlier commands. A clean worktree does not establish whether
+  the codemod applied changes.
 - Check that the application uses a compatible theme that supplies the surface
   tokens. If not, report the blocker; do not upgrade dependencies or switch
   branches without approval.
@@ -58,18 +65,48 @@ Write both audit artifacts before finishing:
 - Markdown audit: write a human-readable summary to the `Audit Markdown path`.
 - JSON audit: write machine-readable evidence to the `Audit JSON path`.
 
+Include the project name and audit run date in both artifacts. Identify the
+project name from repository or package metadata; use `null` in JSON and
+`Unknown` in Markdown if it cannot be established. Record the date the audit
+is run in `YYYY-MM-DD` format; do not infer the codemod run date from it.
+Include the measured elapsed wall-clock duration in both artifacts: show it
+in a human-readable format in Markdown and record the total number of elapsed
+seconds as `auditDurationSeconds` in JSON.
+
 The Markdown audit must list changes, each reviewed table, list, or form
 container kept or removed, the reason for each decision, and any removed
 padding. It must also identify unresolved cases and assumptions, state the
 checks run and their results, and state what could not be validated.
 Appearance changes are expected.
 
+In both artifacts, state the report's total number of finding records and how
+many were actually reviewed. If any records remain unreviewed, explicitly mark
+the review incomplete and identify them; do not present representative
+findings as a complete audit. A record is reviewed only after inspecting its
+relevant current source and context.
+
 The JSON audit must use this structure:
 
 ```json
 {
+  "projectName": "<project name, or null>",
+  "auditRunDate": "<YYYY-MM-DD>",
+  "auditDurationSeconds": 0,
   "target": "<target path>",
   "report": "<applied codemod report path>",
+    "reportMode": "<exact Mode value from the report>",
+  "reviewCoverage": {
+    "totalRecords": 0,
+    "reviewedRecords": 0,
+    "complete": false,
+    "unreviewedRecords": [
+      {
+        "file": "<source path>",
+        "line": "<report line, or null>",
+        "action": "<report action>"
+      }
+    ]
+  },
   "changes": [
     {
       "file": "<relative or absolute source path>",
