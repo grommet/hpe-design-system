@@ -318,7 +318,11 @@ const View = ({ background, datum, color = 'background-front', other }) => <Page
     expect(dynamic[1].resolveFirst).toBe(true);
     expect(dynamic[1].reason).toContain('Resolve this first');
     expect(dynamic[2].resolveFirst).toBeUndefined();
-    expect(dynamic[3].reason).toBe('A dynamic or unsupported background requires manual review.');
+    expect(dynamic[3].reason).toContain(
+      'A dynamic or unsupported background requires manual review.',
+    );
+    expect(dynamic[3].resolveFirst).toBe(true);
+    expect(dynamic[3].reason).toContain('Resolve this first');
     // The tokens themselves are still reported where they are written.
     expect(records.filter(record => record.action === 'review' && record.original !== '<dynamic>')
       .map(record => record.line)).toEqual([2, 3, 5]);
@@ -371,6 +375,16 @@ const View = () => <>
     expect(dynamic[4].reason).toContain('Resolve this first');
   });
 
+  it.each(['babel', 'tsx'])('prioritizes inline templates that may resolve to background-back (%s)', parser => {
+    const source = `import { Box } from 'grommet';
+const View = ({ variant }) => <Box background={\`background-\${variant}\`} />;`;
+    const { records } = run(source, parser);
+    const dynamic = records.filter(record => record.original === '<dynamic>');
+    expect(dynamic).toHaveLength(1);
+    expect(dynamic[0].resolveFirst).toBe(true);
+    expect(dynamic[0].reason).toContain('Resolve this first');
+  });
+
   it('keeps quotes, indentation, and line endings unless a quote style is requested', () => {
     const source = [
       "import { Page, Card, Box } from 'grommet';",
@@ -399,6 +413,19 @@ const View = () => <>
     );
     expect(reprinted).toContain("contain ? 'background-surface-tone-1' : undefined");
     expect(reprinted).toContain("<Box background='background-surface-tone-1' />");
+  });
+
+  it('preserves line comments when removing a Card background attribute', () => {
+    const source = `import { Page, Card } from 'grommet';
+const App = () => <Page>
+  <Card // note
+    background="background-back" />
+</Page>;`;
+    const { output, records } = run(source);
+    expect(output).toContain('<Card // note\n />');
+    expect(run(output).output).toBeNull();
+    expect(records).toHaveLength(1);
+    expect(records[0].action).toBe('removed-background');
   });
 
   it('maps PageContent backgrounds as defaults that need review', () => {

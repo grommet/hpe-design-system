@@ -390,9 +390,18 @@ module.exports = (file, api, options = {}) => {
               element.openingElement.attributes =
                 element.openingElement.attributes.filter(item => item !== attr);
               if (attr.loc) {
+                const attrStart = offset(attr.loc.start);
+                const lineComment = attr.leadingComments?.some(comment =>
+                  comment.type === 'CommentLine' && comment.end <= attrStart);
+                const lineStart = Math.max(
+                  file.source.lastIndexOf('\n', attrStart - 1),
+                  file.source.lastIndexOf('\r', attrStart - 1),
+                ) + 1;
+                const start = lineComment
+                  ? lineStart
+                  : file.source.slice(0, attrStart)
+                    .replace(/\s+$/, '').length;
                 const end = offset(attr.loc.end);
-                const start = file.source.slice(0, offset(attr.loc.start))
-                  .replace(/\s+$/, '').length;
                 edits.push({
                   start,
                   end,
@@ -432,10 +441,11 @@ module.exports = (file, api, options = {}) => {
         let remaining = false;
         let remainingBack = false;
         const keep = node => {
-          if (!legacyColors.has(literalValue(node))) return;
+          const tokens = legacyTokenValues(node);
+          if (!tokens.size) return;
           handled.add(node);
           remaining = true;
-          if (literalValue(node) === 'background-back') remainingBack = true;
+          if (tokens.has('background-back')) remainingBack = true;
         };
         j(attr).find(j.Literal).forEach(({ node }) => keep(node));
         j(attr).find(j.TemplateLiteral).forEach(({ node }) => keep(node));
