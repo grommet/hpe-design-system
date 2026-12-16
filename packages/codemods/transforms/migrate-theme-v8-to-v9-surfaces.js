@@ -16,6 +16,9 @@ const collectionComponents = new Set([
   'DataForm',
 ]);
 const collectionElements = new Set(['form', 'table', 'ul', 'ol']);
+// In grommet-theme-hpe 9 the light value of `background-back` matches tone 1.
+const resolveFirst = ' Resolve this first: in light mode `background-back` ' +
+  'can match tone 1 and hide the containers on it.';
 
 const literalValue = node => {
   if (node && (node.type === 'Literal' || node.type === 'StringLiteral')) {
@@ -331,17 +334,19 @@ module.exports = (file, api, options = {}) => {
       if (legacyColors.has(original)) {
         handled.add(literal);
         const extra = { ...common, original };
+        // Only `background-back` reaches here. Left in place, it can hide
+        // the containers that were mapped to tone 1 on top of it.
+        const review = reason => report(attr, 'review',
+          `${reason}${resolveFirst}`, { ...extra, resolveFirst: true });
         if (!name || hasDuplicateBackground(element) ||
           (hasSpread(element) && !['Box', 'Card'].includes(name))) {
-          report(attr, 'review',
-            'Component identity or spread props make the background uncertain.',
-            extra);
+          review('Component identity or spread props make the background ' +
+            'uncertain.');
           return;
         }
         if (contained) {
-          report(attr, 'review',
-            'Review whether the table, list, or form container is needed ' +
-              'and which padding serves its surface.', extra);
+          review('Review whether the table, list, or form container is ' +
+            'needed and which padding serves its surface.');
           return;
         }
         if (descendants.some(child => {
@@ -349,9 +354,8 @@ module.exports = (file, api, options = {}) => {
           return childName.type !== 'JSXIdentifier' ||
             (/^[A-Z]/.test(childName.name) && !component(child));
         })) {
-          report(attr, 'review',
-            'A custom descendant may hide a collection or affect the ' +
-              'surface role.', extra);
+          review('A custom descendant may hide a collection or affect the ' +
+            'surface role.');
           return;
         }
 
@@ -365,9 +369,8 @@ module.exports = (file, api, options = {}) => {
             parent.root === 'page') {
             if (valueNode(attr)?.type === 'ObjectExpression' &&
               valueNode(attr).properties.length !== 1) {
-              report(attr, 'review',
-                'Removing this background would also remove additional ' +
-                  'background options.', extra);
+              review('Removing this background would also remove ' +
+                'additional background options.');
             } else {
               element.openingElement.attributes =
                 element.openingElement.attributes.filter(item => item !== attr);
@@ -408,35 +411,35 @@ module.exports = (file, api, options = {}) => {
             );
           }
         } else {
-          report(attr, 'review',
-            'This component requires a manual surface-role decision.', extra);
+          review('This component requires a manual surface-role decision.');
         }
       } else if (original === undefined) {
         let remaining = false;
-        j(attr).find(j.Literal).forEach(({ node }) => {
-          if (legacyColors.has(literalValue(node))) {
-            handled.add(node);
-            remaining = true;
-          }
-        });
-        j(attr).find(j.TemplateLiteral).forEach(({ node }) => {
-          if (legacyColors.has(literalValue(node))) {
-            handled.add(node);
-            remaining = true;
-          }
-        });
+        let remainingBack = false;
+        const keep = node => {
+          if (!legacyColors.has(literalValue(node))) return;
+          handled.add(node);
+          remaining = true;
+          if (literalValue(node) === 'background-back') remainingBack = true;
+        };
+        j(attr).find(j.Literal).forEach(({ node }) => keep(node));
+        j(attr).find(j.TemplateLiteral).forEach(({ node }) => keep(node));
         // A dynamic value is worth a row only when a legacy token can
         // reach it: one appears in the prop, or the prop reads a name that
         // this file declares with one.
         const binding = dynamic && !mentioned && !remaining
           ? legacyBinding(path, attr) : undefined;
         if (remaining || (dynamic && (mentioned || binding))) {
-          report(attr, 'review', binding
+          const reason = binding
             ? `A dynamic background reads \`${binding}\`, which this file ` +
               'sets to a legacy token.'
-            : 'A dynamic or unsupported background requires manual review.', {
-            ...common, original: '<dynamic>',
-          });
+            : 'A dynamic or unsupported background requires manual review.';
+          report(attr, 'review',
+            `${reason}${remainingBack ? resolveFirst : ''}`, {
+              ...common,
+              original: '<dynamic>',
+              ...(remainingBack ? { resolveFirst: true } : {}),
+            });
         }
       }
     });

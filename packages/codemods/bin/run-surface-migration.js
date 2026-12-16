@@ -92,6 +92,7 @@ module.exports = (files, args) => {
     theme: { name: 'grommet-theme-hpe', version: version || null, surfaces },
     records,
   };
+  const first = records.filter(record => record.resolveFirst);
   const lines = [
     '# Surface migration report',
     '',
@@ -99,6 +100,19 @@ module.exports = (files, args) => {
     '',
     `Theme: ${themeLine}`,
     '',
+    ...(first.length ? [
+      '## Resolve first',
+      '',
+      'These rows leave `background-back` in place. In grommet-theme-hpe 9 ' +
+        'its light value can match `background-surface-tone-1`, so a ' +
+        'container mapped to tone 1 on top of one of them does not show in ' +
+        'light mode until the row is resolved.',
+      '',
+      ...first.map(record => `- \`${record.file}\` line ${record.line ?? '?'}`),
+      '',
+      '## All findings',
+      '',
+    ] : []),
     '| File | Line | Action | Original | Replacement | Padding | Reason |',
     '| --- | ---: | --- | --- | --- | --- | --- |',
     ...records.map(record => [
@@ -134,6 +148,14 @@ module.exports = (files, args) => {
         ? 'The theme check was skipped, and migrated backgrounds do not ' +
           'render with this theme.'
         : 'Apply stops until the theme is 9.0.0 or later.'}`,
+    );
+  }
+  if (first.length) {
+    console.warn(
+      `Resolve first: ${first.length} background-back ` +
+      `${first.length === 1 ? 'value is' : 'values are'} left in place. In ` +
+      'light mode it can match tone 1 and hide the containers on it. See ' +
+      '"Resolve first" in the report.',
     );
   }
   console.log(`${mode}: ${records.length} findings. Reports: ${markdownPath}, ${jsonPath}`);

@@ -109,6 +109,14 @@ validate all reported changes.
 
 ## Manual review
 
+Start with the rows listed under "Resolve first" in the Markdown report, which
+the JSON report marks with `resolveFirst`. Each one leaves `background-back` in
+place, because its role could not be established. In `grommet-theme-hpe`
+9.0.0-alpha.4 the light value of `background-back` is the same as that of
+`background-surface-tone-1`. A container mapped to tone 1 on top of such a row
+therefore does not show in light mode until the row is resolved, and the
+result should not be judged before then.
+
 For each table, list, or form container, decide whether it groups content,
 provides an interaction boundary, or needs to match peer surfaces. If not,
 remove its surface, rounding, and padding used only to inset that surface.

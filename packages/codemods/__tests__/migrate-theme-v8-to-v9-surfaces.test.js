@@ -375,6 +375,52 @@ const App = () => <Page background="background-back">
     expect(run(output).output).toBeNull();
   });
 
+  it('marks a background-back left in place to be resolved first', () => {
+    const source = `import { Page, Box, Header } from 'grommet';
+const App = () => <Page>
+  <Box background="background-back"><Routes /></Box>
+  <Header background="background-back" />
+  <Box background={active ? 'background-front' : 'background-back'} />
+  <Box background={resolve('background-front')} />
+  <Box background="background-front" />
+</Page>;`;
+    const { records } = run(source);
+    expect(records.map(record => [record.line, record.action, !!record.resolveFirst])).toEqual([
+      [3, 'review', true], [4, 'review', true], [5, 'mapped-background', false],
+      [5, 'review', true], [6, 'review', false], [7, 'mapped-background', false],
+    ]);
+    expect(records.map(record => record.reason.includes('Resolve this first')))
+      .toEqual(records.map(record => !!record.resolveFirst));
+  });
+
+  it('lists background-back left in place at the top of the report', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-first-test-'));
+    try {
+      const cli = fileURLToPath(new URL('../bin/cli.js', import.meta.url));
+      const shell = path.join(dir, 'Shell.jsx');
+      const page = path.join(dir, 'View.jsx');
+      fs.writeFileSync(shell, 'import { Box } from \'grommet\';\nexport const Shell = () => (\n  <Box background="background-back"><Routes /></Box>\n);\n');
+      fs.writeFileSync(page, 'import { Page } from \'grommet\';\nexport const View = () => <Page background="background-back" />;\n');
+      const invoke = (target, name) => {
+        const report = path.join(dir, 'reports', `${name}.md`);
+        const result = spawnSync(process.execPath, [cli, 'migrate-theme-v8-to-v9-surfaces', target, '--scan', '--report', report], { encoding: 'utf8' });
+        return { result, markdown: fs.readFileSync(report, 'utf8') };
+      };
+      const both = invoke(dir, 'both');
+      expect(both.result.status, both.result.stderr).toBe(0);
+      expect(both.result.stderr).toContain('Resolve first: 1 background-back value is left in place.');
+      expect(both.markdown).toContain(`## Resolve first\n\nThese rows leave \`background-back\` in place.`);
+      expect(both.markdown).toContain(`\n- \`${shell}\` line 3\n\n## All findings\n\n| File |`);
+      expect(both.markdown).not.toContain(`- \`${page}\``);
+      const none = invoke(page, 'none');
+      expect(none.result.stderr).not.toContain('Resolve first');
+      expect(none.markdown).not.toContain('## Resolve first');
+      expect(none.markdown).not.toContain('## All findings');
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {
