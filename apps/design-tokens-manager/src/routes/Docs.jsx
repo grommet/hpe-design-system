@@ -61,7 +61,7 @@ const NavSection = ({ active, collection, setActive, tokens }) => {
   );
 
   return (
-    <Box flex={false}>
+    <Box flex={false} gap="5xsmall">
       <Button
         icon={<Folder />}
         justify="start"
@@ -70,7 +70,7 @@ const NavSection = ({ active, collection, setActive, tokens }) => {
         onClick={() => setOpen(!open)}
       />
       <Collapsible open={open}>
-        <Box pad={{ left: 'medium' }} flex={false}>
+        <Box pad={{ left: 'medium' }} flex={false} gap="hair">
           {Object.keys(tokens[collection]).map(category => (
             <Button
               key={category}
@@ -182,21 +182,26 @@ const Docs = () => {
 
   return (
     <Page kind="full">
-      <Box direction="row">
+      <Box direction="row" pad={{ left: 'medium' }}>
         <Box
-          width="medium"
-          pad="medium"
-          background="background-surface-tone-1"
           flex={false}
+          pad={{ vertical: 'medium' }}
           style={{ position: 'sticky', top: 0, bottom: 0 }}
           height="100vh"
-          overflow="auto"
         >
-          <Nav
-            tokens={structuredTokens}
-            active={active}
-            setActive={setActive}
-          />
+          <Box
+            width="small"
+            pad={{ left: 'xsmall', right: 'xlarge', vertical: 'medium' }}
+            background="background-surface-tone-1"
+            round="xlarge"
+            overflow="auto"
+          >
+            <Nav
+              tokens={structuredTokens}
+              active={active}
+              setActive={setActive}
+            />
+          </Box>
         </Box>
         <PageContent>
           <Box margin={{ vertical: 'medium' }}>
