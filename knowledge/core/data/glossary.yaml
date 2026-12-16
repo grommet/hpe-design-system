@@ -47,8 +47,8 @@
   usage: >
     Use this term for the first level of grouping inside a page region, the
     level the page rhythm calls top-level sections: xlarge between content-sections,
-    medium inside. A content-section may be a surface but usually is an unstyled Box set
-    apart by spacing and a heading.
+    medium inside. A content-section may have its own surface but usually is
+    an unstyled Box set apart by spacing and a heading.
   confusedWith:
     - page-region
     - content-container
@@ -57,19 +57,20 @@
 - id: surface
   term: Surface
   definition: >
-    Surfaces are what a page is built from: the page itself, containers such
-    as cards and panels, and floating layers that appear above them. Each
-    surface holds content or sets it apart from its surroundings. Containers
-    sit on the page, on a floating layer, or inside another container. A
-    container is a surface when its background sets it apart from what is
-    behind it. HPE minimizes borders and Card has no elevation at rest, so
-    background and corner radius are what make a surface read as one.
+    The background that content sits on: the background of the page, of a
+    container such as a card or a panel, or of a floating layer such as a
+    menu or a drawer. A container is what holds content together; its
+    surface sets it apart from what is behind it. Uncontained content has no
+    surface of its own: it sits directly on the surface behind it. A surface
+    color is the token that paints a surface, one of the four
+    background-surface tokens.
   usage: >
-    Use this term when the boundary is part of the meaning: the contents are
-    one thing. A surface owns its padding, which must exceed the gap between
-    its contents. A Box with only a gap, or only a border, is a group rather
-    than a surface. Page regions and content sections can be surfaces but
-    most are not.
+    Use surface for the background and container for what holds the content:
+    a card is a container, and its background is its surface. A Box with
+    only a gap, or only a border, has no surface of its own, and neither do
+    most page regions and content sections. A container's padding must
+    exceed the gap between its contents. A status or accent fill, or a small
+    fill inside a component, is a background but not a surface.
   confusedWith:
     - content-section
     - content-container
@@ -80,13 +81,13 @@
   term: Content container
   definition: >
     A grouping of related content or controls arranged as a unit. A content
-    container may be visually uncontained or presented on a surface.
+    container may be visually uncontained or presented on its own surface.
   usage: >
     Use this term for an existing Box, Grid, or similar layout container that
     holds related content together at any level of a page. Whether it reads
-    as visually contained depends on whether it is a surface; whether it is a
-    unit of the page's organization depends on whether it is a content
-    section. It does not call for an extra wrapper, and it is not
+    as visually contained depends on whether it has its own surface; whether
+    it is a unit of the page's organization depends on whether it is a
+    content section. It does not call for an extra wrapper, and it is not
     necessarily a Card: use Card only for a concise, independent summary of
     a single topic.
   confusedWith:
