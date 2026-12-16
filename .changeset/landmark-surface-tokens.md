@@ -4,7 +4,7 @@
 
 Introduce surfaces, a set of four background design tokens for the page, the containers on it, and the layers that float above it.
 
-Surfaces change how a page is put together. Until now, a page in light mode was grey and its containers were white. With surfaces, the page is white, and a container takes a tone when its content needs grouping, separation, or emphasis. To learn the model, read [Understanding surfaces](https://design-system.hpe.design/foundation/surfaces). To apply it, read [Designing with surfaces](https://design-system.hpe.design/foundation/designing-with-surfaces).
+Surfaces are chosen by role, not by level or color. The earlier design tokens described three fixed levels: the page, a container on it, and a layer above both. The surface design tokens say what each part of a page is for. Containers alternate between two tones, so they can nest to any depth, on a page or inside a floating layer. To learn the model, read [Understanding surfaces](https://design-system.hpe.design/foundation/surfaces). To apply it, read [Designing with surfaces](https://design-system.hpe.design/foundation/designing-with-surfaces).
 
 **Why this is a major version**
 
@@ -19,9 +19,9 @@ Nothing is removed or renamed, and no existing color design token changes value.
 | `color.background.surface.tone.2` | A container that sits on tone 1. | `#ffffff` | `#22252e` |
 | `color.background.surface.floating` | Anything that appears over the page rather than in it: modals, drawers, menus, and tooltips. | `#ffffff` | `#22252e` |
 
-Nested containers alternate between the two tones, as deep as the content goes. The numbers are labels, not levels: neither tone is deeper than the other, and there is no third tone.
+The numbers are labels, not levels: neither tone is deeper than the other, and there is no third tone.
 
-Choose a surface for the role it plays, not for its color. The values differ between light and dark, and some of them are the same color.
+Some of these values are the same color, and they differ between light and dark, so choose a surface for the role it plays.
 
 **Where to find them**
 
