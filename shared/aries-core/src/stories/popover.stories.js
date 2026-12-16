@@ -17,8 +17,8 @@ export default meta;
 
 export const PopoverInline = {
   render: () => <PopoverInlineExample />,
+  globals: { themeSource: 'stable' },
   parameters: {
-    background: 'background-back',
     docs: {
       source: {
         code: PopoverInlineSource,
