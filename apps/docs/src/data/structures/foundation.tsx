@@ -429,7 +429,7 @@ export const foundation = [
     category: 'Color',
     cardOrder: 5,
     description: `Decide whether content needs a container, and which
-    surface each part of a page takes.`,
+    surface color each part of a page takes.`,
     preview: {
       image: {
         src: {
