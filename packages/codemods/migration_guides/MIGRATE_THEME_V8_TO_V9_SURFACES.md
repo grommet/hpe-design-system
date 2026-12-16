@@ -10,8 +10,20 @@ alternating tone 2 and tone 1. Expect the appearance to change.
 Move the application to `grommet-theme-hpe` 9.0.0 or later first. An earlier
 theme does not define the surface tokens, so a migrated background does not
 render, and a root background that does not resolve also stops dark mode from
-being detected. The reports name the theme version found from the target, and
-the command warns when it is earlier than 9.0.0. It does not stop the run.
+being detected.
+
+The command looks for the nearest installed `grommet-theme-hpe` from the
+target and names its version in the reports. When that version is earlier
+than 9.0.0:
+
+- Scan and dry modes run and print a warning, so the changes can be previewed
+  before the theme is moved.
+- Apply stops with a message that says why. It changes no source file and
+  writes no report.
+
+If the application gets the theme another way, such as a package alias, add
+`--skip-theme-check` to apply anyway. When no installed theme is found, the
+reports say so and the run continues.
 
 ```bash
 npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --scan

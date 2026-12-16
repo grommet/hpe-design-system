@@ -479,7 +479,7 @@ const App = ({ tone }) => <Page>
     }
   });
 
-  it('reports the theme the target resolves and warns when it lacks surface tokens', () => {
+  it('reports the theme the target resolves and stops apply when it lacks surface tokens', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-theme-test-'));
     try {
       const source = 'import { Page } from \'grommet\';\nexport const App = () => <Page background="background-back" />;\n';
@@ -519,6 +519,24 @@ const App = ({ tone }) => <Page>
       expect(current.json.theme).toEqual({ name: 'grommet-theme-hpe', version: '9.0.0-alpha.4', surfaces: true });
       expect(current.markdown).toContain('Theme: grommet-theme-hpe 9.0.0-alpha.4\n');
       expect(fs.readFileSync(file, 'utf8')).toBe(source);
+
+      fs.writeFileSync(manifest, JSON.stringify({ name: 'grommet-theme-hpe', version: '8.3.0' }));
+      const appliedReport = path.join(dir, 'reports', 'applied.md');
+      const apply = (...args) => spawnSync(process.execPath, [cli, 'migrate-theme-v8-to-v9-surfaces', file, '--report', appliedReport, ...args], { encoding: 'utf8' });
+      const refused = apply();
+      expect(refused.status).not.toBe(0);
+      expect(refused.stderr).toContain('Surface migration failed: the target resolves grommet-theme-hpe 8.3.0');
+      expect(refused.stderr).toContain('No files were changed');
+      expect(refused.stderr).toContain('--skip-theme-check');
+      expect(refused.stderr).not.toContain('    at ');
+      expect(fs.readFileSync(file, 'utf8')).toBe(source);
+      expect(fs.existsSync(appliedReport)).toBe(false);
+      expect(fs.existsSync(appliedReport.replace(/\.md$/, '.json'))).toBe(false);
+      const skipped = apply('--skip-theme-check');
+      expect(skipped.status, skipped.stderr).toBe(0);
+      expect(skipped.stderr).toContain('The theme check was skipped');
+      expect(fs.readFileSync(file, 'utf8')).toContain('background-surface-base');
+      expect(JSON.parse(fs.readFileSync(appliedReport.replace(/\.md$/, '.json'), 'utf8')).theme.surfaces).toBe(false);
     } finally {
       fs.rmSync(dir, { recursive: true, force: true });
     }

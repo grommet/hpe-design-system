@@ -50,6 +50,20 @@ module.exports = (files, args) => {
       throw new Error(`Report already exists: ${destination}. Use --overwrite-report to replace it.`);
     }
   }
+  const version = themeVersion(args[1]);
+  const surfaces = version ? parseInt(version, 10) >= 9 : null;
+  if (mode === 'apply' && surfaces === false &&
+    !args.includes('--skip-theme-check')) {
+    throw new Error(
+      `the target resolves grommet-theme-hpe ${version}, which does not ` +
+      'supply the surface tokens, so migrated backgrounds would not ' +
+      'render. No files were changed. Move the application to ' +
+      'grommet-theme-hpe 9.0.0 or later and run the migration again. ' +
+      '--scan and --dry still preview the changes. If the application ' +
+      'gets the theme another way, such as a package alias, add ' +
+      '--skip-theme-check.',
+    );
+  }
 
   const records = [];
   const changes = files.sort().map(file => {
@@ -67,8 +81,6 @@ module.exports = (files, args) => {
     return { file, source, result };
   });
   records.sort((a, b) => a.file.localeCompare(b.file) || (a.line || 0) - (b.line || 0));
-  const version = themeVersion(args[1]);
-  const surfaces = version ? parseInt(version, 10) >= 9 : null;
   let themeLine = 'grommet-theme-hpe was not found from the target; ' +
     'confirm that it is 9.0.0 or later';
   if (version) {
@@ -118,8 +130,10 @@ module.exports = (files, args) => {
   if (surfaces === false) {
     console.warn(
       `Warning: the target resolves grommet-theme-hpe ${version}, which ` +
-      'does not supply the surface tokens. Migrated backgrounds do not ' +
-      'render until the theme is 9.0.0 or later.',
+      `does not supply the surface tokens. ${mode === 'apply'
+        ? 'The theme check was skipped, and migrated backgrounds do not ' +
+          'render with this theme.'
+        : 'Apply stops until the theme is 9.0.0 or later.'}`,
     );
   }
   console.log(`${mode}: ${records.length} findings. Reports: ${markdownPath}, ${jsonPath}`);
