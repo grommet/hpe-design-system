@@ -16,7 +16,7 @@ When applying surfaces to a page, decide in this order:
    - The first container on the page, or on a floating layer, takes `background.surface.tone.1`. A container inside it takes `background.surface.tone.2`. Keep alternating between `background.surface.tone.1` and `background.surface.tone.2` as containment gets deeper.
    - Don't specify surface background for a container that should match what is behind it.
 
-Choose each surface for the role it plays, not for its color. The values behind the design tokens differ between light and dark modes and can change.
+Choose each surface for the role it plays, not for its color. A surface's color is different in light mode and dark mode, and it may change in a later release of the design tokens. Its role stays the same.
 
 ## Deciding whether to contain
 
