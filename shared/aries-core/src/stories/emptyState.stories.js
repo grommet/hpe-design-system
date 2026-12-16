@@ -41,9 +41,9 @@ export const Action = {
 
 export const Card = {
   render: () => <CardEmptyState />,
+  globals: { themeSource: 'stable' },
   parameters: {
     layout: 'fullscreen',
-    background: 'background-back',
     docs: {
       source: {
         code: CardEmptyStateSource,
