@@ -89,7 +89,7 @@ For the tones the container and its cards then take, see [nesting tones](/founda
 
 ### Reusable components
 
-- **For a component that takes a tone,** such as a card or a panel, set the tone where the component is placed, not in the component itself, so that it does not repeat the tone behind it.
+- **For a component that takes a tone,** such as a card or a panel, the tone depends on the surface the component sits on. For example, if a card sits on `background.surface.tone.1`, apply `background.surface.tone.2` to the card. If the same card sits on `background.surface.base`, apply `background.surface.tone.1`.
 - **A floating component,** such as a menu or a tooltip, keeps `background.surface.floating` wherever it appears.
 
 ### Tabs and containment scope
@@ -214,7 +214,7 @@ Whether an element is contained. These are sensible defaults that depend on the 
 
 **Assistant panel:** `background.surface.tone.1`. The panel takes up space in the layout rather than floating over the page: content sits alongside it, not underneath. That makes it a container and gives it a tone.
 
-**Cards inside the panel:** `background.surface.tone.2`, the tone the panel is not. The same card on the page would take `background.surface.tone.1`, which is why a card's tone is set where the card is placed.
+**Cards inside the panel:** `background.surface.tone.2`, the tone the panel is not. The same card on the page would take `background.surface.tone.1`, because a card's tone depends on the surface it sits on.
 
 <Example
   code={[
