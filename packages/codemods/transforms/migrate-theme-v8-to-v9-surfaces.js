@@ -218,6 +218,10 @@ module.exports = (file, api, options = {}) => {
     );
     const pageRoot = pageComponents.has(name) || rootBox;
     const floatingRoot = floatingComponents.has(name);
+    const pageContentReview = name === 'PageContent'
+      ? ' PageContent is a layout component: keep a background on it only ' +
+        'when the region needs one, such as a full-width band.'
+      : '';
     const backgrounds = element.openingElement.attributes.filter(item =>
       item.type === 'JSXAttribute' && item.name.name === 'background');
     const descendants = backgrounds.length
@@ -271,11 +275,15 @@ module.exports = (file, api, options = {}) => {
             `A ${name.toLowerCase()} is a floating root surface.`);
         } else if (value === 'background-front') {
           setLiteral(node, 'background-surface-tone-1',
-            'Default mapping: review nesting, surface role, ' +
-              `and any spread overrides.${collectionReview}`, true);
+            'Default mapping: review nesting, surface role, and any spread ' +
+              `overrides.${collectionReview}${pageContentReview}`, true);
         } else if (value === 'background-floating') {
           setLiteral(node, 'background-surface-floating',
             'The legacy floating background maps to the floating surface.');
+        } else if (value === 'background-back' && name === 'PageContent') {
+          setLiteral(node, 'background-surface-base',
+            'Default mapping: review whether this background is ' +
+              `needed.${pageContentReview}`, true);
         } else if (value === 'background-back' && pageRoot) {
           setLiteral(node, 'background-surface-base',
             'The page root uses the base surface.');

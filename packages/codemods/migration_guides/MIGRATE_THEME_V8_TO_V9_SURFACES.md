@@ -83,11 +83,18 @@ A `Layer` or `Drop` imported from Grommet is a floating root, so any of the
 three legacy tokens in its `background` maps to `background-surface-floating`.
 
 For named Grommet imports, including aliases, it maps `background-back` to
-`background-surface-base` on `Grommet`, `Main`, `Page`, and `PageContent`,
-and on a `Box` directly inside `Grommet` or with `as="main"`. Other static
-`Box` and `Card` backgrounds retain role-based handling, with a base fallback
-when the surrounding role is unknown. Existing props and their order are
-retained; no padding or container is automatically removed.
+`background-surface-base` on `Grommet`, `Main`, and `Page`, and on a `Box`
+directly inside `Grommet` or with `as="main"`. Other static `Box` and `Card`
+backgrounds retain role-based handling, with a base fallback when the
+surrounding role is unknown. Existing props and their order are retained; no
+padding or container is automatically removed.
+
+`PageContent` is a layout component, and a background on it is usually not
+needed. Some regions do need one, such as a full-width band. The transform
+therefore keeps the background and maps it as a default (`background-back` to
+`background-surface-base`, `background-front` to `background-surface-tone-1`),
+and the report marks it for review. Remove it where the region matches the
+page, and choose it by role where it stays.
 
 A dynamic value the transform cannot resolve is reported for review only when
 a legacy token is involved: the token appears in the prop, as when it is passed

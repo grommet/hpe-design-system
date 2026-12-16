@@ -351,6 +351,30 @@ const View = ({ background, datum, color = 'background-front', other }) => <Page
     expect(reprinted).toContain("<Box background='background-surface-tone-1' />");
   });
 
+  it('maps PageContent backgrounds as defaults that need review', () => {
+    const source = `import { Page, PageContent, Box } from 'grommet';
+const App = () => <Page background="background-back">
+  <PageContent background={{ fill: 'horizontal', color: 'background-back' }}>
+    <Box background="background-back" />
+  </PageContent>
+  <PageContent background="background-front" />
+</Page>;`;
+    const { output, records } = run(source);
+    expect(output).toContain("<PageContent background={{ fill: 'horizontal', color: 'background-surface-base' }}>");
+    expect(output).toContain('<PageContent background="background-surface-tone-1" />');
+    const [page, band, box, pane] = records;
+    expect(page).toMatchObject({ component: 'Page', replacement: 'background-surface-base', reason: 'The page root uses the base surface.' });
+    expect(page.assumed).toBeUndefined();
+    expect(band).toMatchObject({ component: 'PageContent', action: 'mapped-background', replacement: 'background-surface-base', assumed: true });
+    expect(band.reason).toContain('review whether this background is needed');
+    expect(band.reason).toContain('such as a full-width band');
+    expect(box).toMatchObject({ component: 'Box', replacement: 'background-surface-tone-1', assumed: true });
+    expect(box.reason).toContain('Review the assumed ancestor surface role.');
+    expect(pane).toMatchObject({ component: 'PageContent', replacement: 'background-surface-tone-1', assumed: true });
+    expect(pane.reason).toContain('such as a full-width band');
+    expect(run(output).output).toBeNull();
+  });
+
   it('generates a portable prompt from an applied report without modifying sources', () => {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'surface-prompt-test-'));
     try {
