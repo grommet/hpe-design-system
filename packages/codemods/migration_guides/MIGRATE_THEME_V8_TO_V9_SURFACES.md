@@ -1,0 +1,81 @@
+# Migrating v8 backgrounds to v9 surfaces
+
+Surface tokens describe roles, not equivalent colors. The page uses its
+theme-supplied background; floating roots use `background-surface-floating`.
+Containers on a root use `background-surface-tone-1`, with nested containers
+alternating tone 2 and tone 1. Expect the appearance to change.
+
+## Run
+
+```bash
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --scan
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --dry --report .tmp/preview.md
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tmp/applied.md
+npx hpe-design-system-codemods migrate-theme-v8-to-v9-surfaces src/ --report .tmp/applied.md --generate-prompt .tmp/surface-review.md
+```
+
+After applying, the final command creates a self-contained review prompt
+using the applied Markdown report and its adjacent JSON report. It does not
+run the transform or change source files, and it refuses to overwrite an
+existing prompt. Give the generated prompt to an agent with access to the
+target and report. Review the agent's changes before accepting them.
+The prompt instructs the agent to write adjacent Markdown and JSON audit
+artifacts (named from the prompt with `-audit.md` and `-audit.json`). The
+review should start tables, lists, and forms uncontained, and retain or add
+containment only when the layout rule's exception conditions are justified.
+
+When packaging this codemod from the repository, `prepack` extracts the
+surface and containment rules from the knowledge base. Packaging fails if
+either rule is missing or invalid. The package carries a static snapshot;
+repository use reads the current knowledge base. Do not disable lifecycle
+scripts when packaging, or the snapshot will be absent.
+
+The default reports are `.tmp/surface-migration-report.md` and the adjacent
+`.json`; `--report` changes the Markdown path and derives the JSON path.
+Reports are never intentionally overwritten unless `--overwrite-report` is
+provided. Scan and dry modes do not modify sources. Report destinations and
+all source files are checked before source writes; parsing or report errors
+stop the command. If a later source write fails, earlier writes may already
+have succeeded: review the error and the working tree.
+
+The reports identify locations, actions, original and replacement values,
+reasons, retained padding, and review items. In scan or dry mode, actions are
+proposals, not completed changes. `--quote single` or `--quote double`
+controls printing. Directory scans skip `node_modules`, `.git`, `.tmp`, `dist`,
+`build`, `coverage`, and symlinks.
+
+## Automated changes
+
+The transform maps `background-front` to `background-surface-tone-1` in
+`background` props, including custom components, static object colors and
+conditional values. This is a default, not a role inference: the report marks
+these mappings for review. Check nested surfaces (which may need tone 2),
+whether a container is needed, and any spread overrides.
+
+It also maps `background-floating` to `background-surface-floating` in those
+same supported background values, regardless of component identity.
+
+For named Grommet imports, including aliases, it maps `background-back` to
+`background-surface-base` on `Grommet`, `Main`, `Page`, and `PageContent`,
+and on a `Box` directly inside `Grommet` or with `as="main"`. Other static
+`Box` and `Card` backgrounds retain role-based handling, with a base fallback
+when the surrounding role is unknown. Known `Layer` roots use the floating
+surface. Existing props and their order are retained; no padding or container
+is automatically removed.
+
+Dynamic values the transform cannot resolve, including tokens passed to
+functions, require review. Legacy token references outside supported
+background values are also reported without modification. Some page-shaped
+custom components or boxes cannot be identified locally. JavaScript and
+TypeScript files are parsed separately; validate all reported changes.
+
+## Manual review
+
+For each table, list, or form container, decide whether it groups content,
+provides an interaction boundary, or needs to match peer surfaces. If not,
+remove its surface, rounding, and padding used only to inset that surface.
+Preserve page margins, region spacing, theme padding, padding inside a retained
+border, and unrelated props. Keep other filled elements and map them by role.
+Record each decision, its reason, and any removed padding, and review unresolved
+cases with a designer. Validate page, nested, floating, light/dark, and
+responsive states after migration.

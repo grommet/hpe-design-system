@@ -12,14 +12,16 @@ const fs = require('fs');
 
 const args = process.argv.slice(2);
 
-const getAllFiles = (dir, exts) => {
+const getAllFiles = (dir, exts, skipGenerated = false) => {
   let results = [];
   const list = fs.readdirSync(dir);
   list.forEach(file => {
+    if (skipGenerated && ['node_modules', '.git', '.tmp', 'dist', 'build', 'coverage'].includes(file)) return;
     const filePath = path.join(dir, file);
+    if (skipGenerated && fs.lstatSync(filePath).isSymbolicLink()) return;
     const stat = fs.statSync(filePath);
     if (stat && stat.isDirectory()) {
-      results = results.concat(getAllFiles(filePath, exts));
+      results = results.concat(getAllFiles(filePath, exts, skipGenerated));
     } else if (exts.includes(path.extname(filePath).toLowerCase())) {
       results.push(filePath);
     }
@@ -37,6 +39,7 @@ const printHelp = () => {
     'Transforms:',
     '  migrate-grommet-icons-to-hpe   Migrate grommet-icons to @hpe-design/icons-grommet',
     '  migrate-theme-v6-to-v7         Migrate v6 theme to v7',
+    '  migrate-theme-v8-to-v9-surfaces  Migrate legacy surface backgrounds',
     '',
     'Options:',
     '  --dry      Run in dry mode (no changes)',
@@ -46,6 +49,9 @@ const printHelp = () => {
     '             1: Shows files that contain no changes (default jscodeshift output)',
     '             2: Shows only files that were successfully updated (recommended)',
     '  --quote    Set quote style (single or double). Default is double',
+    '  --report   Markdown report path for surface migration (JSON alongside)',
+    '  --overwrite-report  Replace existing surface migration reports',
+    '  --generate-prompt <path>  Generate a review prompt from an applied surface report',
     '  --help     Show this help message',
     '',
     'Example usage:',
@@ -81,6 +87,10 @@ const transforms = {
     __dirname,
     '../transforms/migrate-theme-v6-to-v7.js',
   ),
+  'migrate-theme-v8-to-v9-surfaces': path.join(
+    __dirname,
+    '../transforms/migrate-theme-v8-to-v9-surfaces.js',
+  ),
   // Add more transforms here aka v7-to-v8
 };
 
@@ -88,6 +98,20 @@ if (!transforms[transform]) {
   console.error(`Unknown transform: ${transform}`);
   printHelp();
   process.exit(1);
+}
+
+if (args.includes('--generate-prompt')) {
+  if (transform !== 'migrate-theme-v8-to-v9-surfaces') {
+    console.error('--generate-prompt is only supported for the surface migration');
+    process.exit(1);
+  }
+  try {
+    require('./generate-surface-prompt')(target, args.slice(2));
+  } catch (error) {
+    console.error(`Prompt generation failed: ${error.message}`);
+    process.exitCode = 1;
+  }
+  return;
 }
 
 // Handle --dry flag
@@ -120,9 +144,23 @@ if (quoteIndex !== -1 && args[quoteIndex + 1]) {
 
 let filesToProcess = [];
 if (fs.existsSync(target) && fs.statSync(target).isDirectory()) {
-  filesToProcess = getAllFiles(target, ['.js', '.jsx', '.ts', '.tsx']);
+  filesToProcess = getAllFiles(
+    target,
+    ['.js', '.jsx', '.ts', '.tsx'],
+    transform === 'migrate-theme-v8-to-v9-surfaces',
+  );
 } else {
   filesToProcess = [target];
+}
+
+if (transform === 'migrate-theme-v8-to-v9-surfaces') {
+  try {
+    require('./run-surface-migration')(filesToProcess, args);
+  } catch (error) {
+    console.error(`Surface migration failed: ${error.message}`);
+    process.exitCode = 1;
+  }
+  return;
 }
 
 // Batch files by extension for faster processing

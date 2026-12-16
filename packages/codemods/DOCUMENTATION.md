@@ -10,6 +10,7 @@ Available transforms:
 
 - [migrate-grommet-icons-to-hpe](#migrate-grommet-icons-to-hpe) - Icon library migration
 - [migrate-theme-v6-to-v7](#migrate-theme-v6-to-v7) - Theme size property migration
+- [migrate-theme-v8-to-v9-surfaces](#migrate-theme-v8-to-v9-surfaces) - Surface background migration
 
 ## Table of Contents
 
@@ -125,6 +126,14 @@ Automatically migrates t-shirt size properties from Grommet HPE theme v6 to v7.
 
 **📖 For detailed migration information, see:** [Theme Migration Guide](migration_guides/MIGRATE_THEME_V6_TO_V7.md)
 
+### migrate-theme-v8-to-v9-surfaces
+
+Use `--scan` or `--dry` to inspect proposed changes and unresolved cases before
+applying them. All modes write a console summary and Markdown and JSON reports.
+The [surface migration guide](migration_guides/MIGRATE_THEME_V8_TO_V9_SURFACES.md)
+documents the supported roles, review requirements, report paths, and safety
+limitations.
+
 ## CLI Options
 
 ### Core Options
@@ -132,9 +141,12 @@ Automatically migrates t-shirt size properties from Grommet HPE theme v6 to v7.
 | Option      | Description                                        | Default  | Applies To |
 | ----------- | -------------------------------------------------- | -------- | ---------- |
 | `--dry`     | Run in dry mode (preview changes without applying) | false    | All        |
-| `--scan`    | Scan for changes without transforming              | false    | v6-to-v7   |
+| `--scan`    | Scan for changes without transforming              | false    | v6-to-v7, v8-to-v9 surfaces |
 | `--verbose` | Set verbosity level (0, 1, or 2)                   | 0        | v6-to-v7   |
 | `--quote`   | Set quote style ('single' or 'double')             | varies*  | All        |
+| `--report`  | Markdown report path (with adjacent JSON)           | `.tmp/surface-migration-report.md` | v8-to-v9 surfaces |
+| `--overwrite-report` | Replace existing migration reports          | false    | v8-to-v9 surfaces |
+| `--generate-prompt` | Generate a review prompt from an applied report | none | v8-to-v9 surfaces |
 | `--help`    | Show help message                                  | -        | All        |
 
 *Default quote style: `single` for `migrate-grommet-icons-to-hpe`, `double` for `migrate-theme-v6-to-v7`

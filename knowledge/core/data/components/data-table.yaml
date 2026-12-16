@@ -71,6 +71,17 @@ usage:
     - Do not build custom tables with HTML — use DataTable.
     - Do not include too many columns — prioritize important data.
     - Avoid complex nested components in render functions.
+rules:
+  - id: data-table-mark-values-not-set
+    statement: Use '--' when a value has not been populated.
+    rationale: A consistent marker communicates that the value is not set.
+  - id: data-table-mark-values-not-applicable
+    statement:
+      Use N/A sparingly when information is not relevant to a record, such as
+      when different types of records share the same columns.
+    rationale:
+      N/A distinguishes information that does not apply from a value that has
+      not been populated.
 examples:
   - description: Simple Table
     code:
@@ -245,6 +256,12 @@ accessibility:
     - attribute: aria-sort
       value: "'ascending' | 'descending' | 'none'"
       condition: applied automatically by Grommet to active sortable column headers
+    - attribute: aria-label
+      value: Not set
+      condition:
+        Provide a meaningful accessible alternative for '--', which screen readers
+        may announce as "dash" or skip. If the visual dashes are hidden with
+        aria-hidden, provide equivalent accessible text.
   announcements:
     - trigger: Sort activated
       message: '{column} sorted {ascending|descending}.'
@@ -272,4 +289,5 @@ relatedComponents:
   - data-filter
   - data-search
   - data-sort
+  - name-value-list
   - pagination
