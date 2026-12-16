@@ -29,7 +29,7 @@
     "jscodeshift": "^17.4.0"
   },
   "devDependencies": {
-    "cross-spawn": "^7.0.6",
+    "cross-spawn": "^8.0.0",
     "vitest": "^3.2.7",
     "yaml": "^2.9.1"
   }

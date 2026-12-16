@@ -6,13 +6,11 @@ import jscodeshift from 'jscodeshift';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import crossSpawn from 'cross-spawn';
+import { spawnSync } from 'cross-spawn';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { parse } from 'yaml';
 import transform from '../transforms/migrate-theme-v8-to-v9-surfaces';
-
-const { sync: spawnSync } = crossSpawn;
 
 const createDirectoryLink = (target, linkPath) => {
   fs.symlinkSync(target, linkPath, process.platform === 'win32' ? 'junction' : 'dir');
