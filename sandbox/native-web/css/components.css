@@ -228,7 +228,7 @@ button[role='checkbox'][aria-checked='true'] svg {
   top: 36px;
   right: 0;
   z-index: 1000;
-  background-color: var(--hpe-color-background-front);
+  background-color: var(--hpe-drop-default-background);
   padding: var(--hpe-spacing-medium);
   box-shadow: var(--hpe-shadow-medium);
   border-radius: var(--hpe-radius-large);
