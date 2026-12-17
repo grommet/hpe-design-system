@@ -428,7 +428,7 @@ export const foundation = [
     name: 'Designing with surfaces',
     category: 'Color',
     cardOrder: 5,
-    description: `Decide whether content needs a container, and which
+    description: `Deciding whether content needs visual containment, and which
     surface color each part of a page takes.`,
     preview: {
       image: {
