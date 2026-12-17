@@ -72,6 +72,22 @@ usage:
     - Do not include too many columns — prioritize important data.
     - Avoid complex nested components in render functions.
 rules:
+  - id: data-table-clickable-row-single-action
+    statement: Use a row hover state only when the row has a single
+      action, such as opening the record's detail view, and contains no other
+      interactive elements, such as links, buttons, or menus.
+    rationale:
+      Combining a clickable row with other interactive elements makes click
+      behavior ambiguous and creates nested interactive elements, which is an accessibility
+      issue.
+  - id: data-table-anchor-for-row-navigation
+    statement:
+      Use a standard Anchor in the primary column to communicate record detail reveal or navigation when a
+      row contains other interactive elements, such as checkboxes, action
+      buttons, or menus. Do not use a row-level click.
+    rationale:
+      An anchor makes navigation clear without relying on hover,  keeps it
+      distinct from other row actions, and avoids inaccessible nested interactions.
   - id: data-table-mark-values-not-set
     statement: Use '--' when a value has not been populated.
     rationale: A consistent marker communicates that the value is not set.
