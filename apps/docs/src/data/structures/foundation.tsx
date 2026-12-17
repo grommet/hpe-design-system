@@ -387,6 +387,48 @@ export const foundation = [
     ],
   },
   {
+    name: 'Surfaces',
+    render: 'Understanding surfaces',
+    category: 'Color',
+    cardOrder: 4,
+    description: `Understand how surface colors  
+    group, separate, and emphasize content.`,
+    preview: {
+      image: {
+        src: {
+          light: '/foundationImages/foundation-preview-surfaces.svg',
+          dark: '/foundationImages/foundation-preview-surfaces-invert.svg',
+        },
+        alt: 'HPE Understanding Surfaces Preview',
+      },
+    },
+    seoDescription: `Learn how HPE Design System surfaces work: the page, 
+    alternating surface tones, floating layers, and which background design 
+    tokens are not surfaces.`,
+    sections: [
+      'What surfaces are for',
+      'Surface design tokens',
+      'Nesting tones',
+      'What counts as floating',
+      'What is not a surface',
+      'Fills inside a component',
+      'Existing designs',
+    ],
+    relatedContent: ['Color', 'Color pairing'],
+    tags: [
+      'surfaces',
+      'surface tones',
+      'background surface',
+      'background.surface.base',
+      'background.surface.floating',
+      'background.surface.tone.1',
+      'background.surface.tone.2',
+      'floating',
+      'nesting',
+      'elevation',
+    ],
+  },
+  {
     name: 'Color pairing',
     category: 'Color',
     cardOrder: 2,

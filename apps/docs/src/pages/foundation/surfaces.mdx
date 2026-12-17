@@ -1,0 +1,84 @@
+import { ColorPreview } from '../../components';
+import {
+  FillsInsideComponentExample,
+  NestingTonesExample,
+} from '../../examples';
+import { Example } from '../../layouts';
+
+Surface colors paint the backgrounds of an interface: the page itself, containers such as cards and panels, and floating layers that open over the page, such as a menu or a drawer. By separating sections and grouping related content, they give a page visual structure and make it cleaner, easier to read, and easier to navigate.
+
+To apply this in practice, see [Designing with surfaces](/foundation/designing-with-surfaces).
+
+## What surfaces are for
+
+Surfaces make relationships between parts of a page visible, showing what belongs together, what is separate, and what is asking for attention.
+
+Placing content on its own surface draws a boundary around it. Contrast between a surface and the one behind it signals "*this is a distinct thing*." This is why the system prefers a change of surface to a divider or border when separating groups. The result is a page with fewer lines on it, and less visual noise for the reader to process.
+
+Structure typically starts with spacing, headings, and layout. Surfaces are added when those are insufficient.
+
+A floating layer sits over the page rather than in it, so that a menu, a dialog, or a tooltip can appear without disturbing the layout beneath. See [what counts as floating](#what-counts-as-floating).
+
+## Surface design tokens
+
+Each surface color is a design token. `background.surface.base` is the page or canvas. `background.surface.floating` is for modals, drawers, menus, and tooltips. Content and containers sit on them.
+
+Containers needing grouping, separation, or emphasis take a surface tone. There are two: `background.surface.tone.1` and `background.surface.tone.2`.
+
+| Design token | Example light | Example dark | Definition |
+| --- | --- | --- | --- |
+| `background.surface.base` | <ColorPreview background={{ color: 'background-surface-base', dark: false }} role="img" a11yTitle="background.surface.base in light mode" /> | <ColorPreview background={{ color: 'background-surface-base', dark: true }} role="img" a11yTitle="background.surface.base in dark mode" /> | The surface a page or canvas is built on. Content and containers sit on it. |
+| `background.surface.tone.1` | <ColorPreview background={{ color: 'background-surface-tone-1', dark: false }} role="img" a11yTitle="background.surface.tone.1 in light mode" /> | <ColorPreview background={{ color: 'background-surface-tone-1', dark: true }} role="img" a11yTitle="background.surface.tone.1 in dark mode" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits directly on the page, on a floating layer, or on `background.surface.tone.2`.</span> |
+| `background.surface.tone.2` | <ColorPreview background={{ color: 'background-surface-tone-2', dark: false }} role="img" a11yTitle="background.surface.tone.2 in light mode" /> | <ColorPreview background={{ color: 'background-surface-tone-2', dark: true }} role="img" a11yTitle="background.surface.tone.2 in dark mode" /> | <span>A surface used to group, separate, or emphasize. Use it for a container that sits on `background.surface.tone.1`.</span> |
+| `background.surface.floating` | <ColorPreview background={{ color: 'background-surface-floating', dark: false }} role="img" a11yTitle="background.surface.floating in light mode" /> | <ColorPreview background={{ color: 'background-surface-floating', dark: true }} role="img" a11yTitle="background.surface.floating in dark mode" /> | <span>The surface for a floating layer. See [what counts as floating](#what-counts-as-floating).</span> |
+
+## Nesting tones
+
+Nested containers alternate between `background.surface.tone.1` and `background.surface.tone.2`, as deep as the content goes.
+
+<Example width={{ max: 'xxlarge' }} plain>
+	<NestingTonesExample />
+</Example>
+
+_The tones alternate in the same way on the page and on a floating layer._
+
+The numbers in the names are labels, not levels. Neither tone is deeper than the other. Which tone a container takes depends on what it sits on.
+
+Surfaces are chosen by asking what the content needs: "Does this need grouping, separation, or emphasis?" not by asking "How far down the tree does it sit?"
+
+## What counts as floating
+
+A floating layer, such as a menu, a modal, or a tooltip, appears over the page rather than in it.
+
+The key distinction is whether the element participates in the layout. Containers occupy space within the page layout, while floating layers can overlap content without affecting the position or size of other elements.
+
+A navigation rail, a contextual side panel, and an inspector all take up space in the layout: content sits alongside them, not underneath. That makes them containers, not floating layers.
+
+The tones start again on a floating layer: a container inside a modal takes `background.surface.tone.1`, as it would on the page. For a component used in more than one place, see [reusable components](/foundation/designing-with-surfaces#reusable-components).
+
+## What is not a surface
+
+Not all background colors are surface colors. Background colors that communicate meaning, status, or interaction state do not participate in surface tone alternation. They are selected according to their intended purpose, independently of the surface on which they appear.
+
+| Need | Use | Why it is not a surface |
+| --- | --- | --- |
+| A fill that carries meaning, such as a status banner or alert region | <span>A status background such as `background.info` or `background.critical`</span> | It signals a state, not a boundary. |
+| Emphasis through color, such as a promotional panel | <span>An accent background such as `background.accent.blue.weak`, used sparingly</span> | It draws attention with color. It does not group or separate. |
+| A small fill inside a component, such as a table header band, a card footer, or a chip | `background.contrast` | It is local to the component. |
+| A container that must stand apart from both tones | A named background design token outside the surface set. Raise it with the design system team. | It is a deliberate exception, not a third tone. |
+
+`background.default` is not a surface either. It is retained for existing work. For a page, a container, or a floating layer, use the surface design tokens.
+
+### Fills inside a component
+
+Most fills inside a component take a standard background design token, such as `background.contrast`. Where a region genuinely reads as a container in its own right, it takes a surface tone instead, whichever tone the component is not.
+
+<Example width={{ max: 'xxlarge' }} plain>
+	<FillsInsideComponentExample />
+</Example>
+
+_In a card on `background.surface.tone.1`, the two small tiles take `background.contrast`, and the panel within the card takes `background.surface.tone.2`._
+
+## Existing designs
+
+For the earlier `background.back`, `background.front`, and `background.floating` design tokens, and how to move an existing design onto the surface design tokens, see [design token versioning](/design-tokens/versioning).
