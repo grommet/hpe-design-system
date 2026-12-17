@@ -73,14 +73,13 @@ usage:
     - Avoid complex nested components in render functions.
 rules:
   - id: data-table-clickable-row-single-action
-    statement:
-      Use a row hover state only when the row has a single
+    statement: Use a row hover state only when the row has a single
       action, such as opening the record's detail view, and contains no other
       interactive elements, such as links, buttons, or menus.
     rationale:
       Combining a clickable row with other interactive elements makes click
-            behavior ambiguous and creates nested interactive elements, which is an accessibility
-      issue. 
+      behavior ambiguous and creates nested interactive elements, which is an accessibility
+      issue.
   - id: data-table-anchor-for-row-navigation
     statement:
       Use a standard Anchor in the primary column to communicate record detail reveal or navigation when a
