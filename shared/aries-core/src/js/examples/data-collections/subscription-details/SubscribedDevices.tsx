@@ -143,6 +143,7 @@ export const SubscribedDevices = () => (
       Subscribed devices
     </Heading>
     <Data
+      id="subscribed-devices-data"
       data={devices}
       properties={properties}
       defaultView={{ step: 10 }}
