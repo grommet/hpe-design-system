@@ -16,7 +16,7 @@
     "@hpe-design/icons-grommet": "catalog:",
     "grommet": "catalog:",
     "grommet-icons": "catalog:",
-    "grommet-theme-hpe": "^6.5.1",
+    "grommet-theme-hpe": "catalog:",
     "hpe-design-tokens": "workspace:*",
     "prop-types": "catalog:",
     "react": "catalog:",
