@@ -79,7 +79,7 @@ rules:
       interactive elements, such as links, buttons, or menus.
     rationale:
       Combining a clickable row with other interactive elements makes click
-            behavior ambiguous and creates nested interactive elements, a significant accessibility
+            behavior ambiguous and creates nested interactive elements, which is an accessibility
       issue. 
   - id: data-table-anchor-for-row-navigation
     statement:
