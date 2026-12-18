@@ -1,5 +1,27 @@
 # hpe-design-tokens
 
+## 3.0.0
+
+### Major Changes
+
+- b3e4e31: Add the Landmark Surface collection with `base`, `tone.1`, `tone.2`, and `floating`. The tokens follow light and dark through aliases to the internal Color tier.
+
+  Existing background token values are unchanged.
+
+  In Figma, the v2, v1 and v0 snapshot modes keep their released values. The Surface tokens resolve to transparent in those modes.
+
+### Minor Changes
+
+- b3e4e31: Point `drop.default.background` and the four enabled `switch.default.control.handle` backgrounds (`rest`, `hover`, `selected.rest`, `selected.hover`) at `color.background.surface.floating`.
+
+  In dark mode the Switch handle becomes `base.color.grey.1200` in all four states, where it was `grey.1000` at rest and `grey.1300` otherwise; check its appearance when upgrading.
+
+  Point the seven Figma-only Tip, Calendar drop-container and notification toast backgrounds at the same Surface floating alias. Their resolved light/dark colors and the published package output are unchanged; no application migration is required.
+
+- b3e4e31: Add a v2 snapshot of the current theme for Figma: a `v2` mode in the primitives and component collections, `v2-light` and `v2-dark` in color, and `v2-default` and `v2-small` in dimension. Each starts as a copy of the mode it snapshots.
+
+  Like the v1 and v0 snapshots, the v2 files are for Figma only. The published package output does not change and no migration is required.
+
 ## 2.5.0
 
 ### Minor Changes
