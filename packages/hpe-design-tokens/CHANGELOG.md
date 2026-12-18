@@ -2,25 +2,44 @@
 
 ## 3.0.0
 
-### Major Changes
+Introduced design tokens supporting the "Landmark Surface aesthetic." Surfaces, a set of four background design tokens for the page, the containers on it, and the layers that float above it.
 
-- b3e4e31: Add the Landmark Surface collection with `base`, `tone.1`, `tone.2`, and `floating`. The tokens follow light and dark through aliases to the internal Color tier.
+Surfaces are chosen by role, not by level or color. To learn the model, read [Understanding surfaces](https://design-system.hpe.design/foundation/surfaces). For how to apply it, read [Designing with surfaces](https://design-system.hpe.design/foundation/designing-with-surfaces).
 
-  Existing background token values are unchanged.
+**Why this is a major version**
 
-  In Figma, the v2, v1 and v0 snapshot modes keep their released values. The Surface tokens resolve to transparent in those modes.
+Adopting surfaces introduces a new aesthetic, materially changing the look and feel of a product. No breaking changes are introduced. No tokens have been removed or renamed, and no existing color design token changes value. [Design token versioning](https://design-system.hpe.design/design-tokens/versioning#semantic-versioning) explains how versions are chosen.
 
 ### Minor Changes
 
-- b3e4e31: Point `drop.default.background` and the four enabled `switch.default.control.handle` backgrounds (`rest`, `hover`, `selected.rest`, `selected.hover`) at `color.background.surface.floating`.
+Surface (new collection)
 
-  In dark mode the Switch handle becomes `base.color.grey.1200` in all four states, where it was `grey.1000` at rest and `grey.1300` otherwise; check its appearance when upgrading.
+- Added `color.background.surface.base` with value `color.surface.10`.
+- Added `color.background.surface.tone.1` with value `color.surface.30`.
+- Added `color.background.surface.tone.2` with value `color.surface.20`.
+- Added `color.background.surface.floating` with value `color.surface.20`.
 
-  Point the seven Figma-only Tip, Calendar drop-container and notification toast backgrounds at the same Surface floating alias. Their resolved light/dark colors and the published package output are unchanged; no application migration is required.
+Color (light)
 
-- b3e4e31: Add a v2 snapshot of the current theme for Figma: a `v2` mode in the primitives and component collections, `v2-light` and `v2-dark` in color, and `v2-default` and `v2-small` in dimension. Each starts as a copy of the mode it snapshots.
+- Added `color.surface.10` with value `base.color.white.100`.
+- Added `color.surface.20` with value `base.color.white.100`.
+- Added `color.surface.30` with value `base.color.grey.50`.
+- Updated the descriptions of `color.background.back`, `color.background.front`, `color.background.floating`, and `color.background.default`. Values unchanged.
 
-  Like the v1 and v0 snapshots, the v2 files are for Figma only. The published package output does not change and no migration is required.
+Color (dark)
+
+- Added `color.surface.10` with value `base.color.grey.1300`.
+- Added `color.surface.20` with value `base.color.grey.1200`.
+- Added `color.surface.30` with value `base.color.grey.1000`.
+- - Updated the descriptions of `color.background.back`, `color.background.front`, `color.background.floating`, and `color.background.default`. Values unchanged.
+
+Components
+
+- Changed `drop.default.background` reference from `color.background.floating` to `color.background.surface.floating`.
+- Changed `switch.default.control.handle.{rest, hover, selected, selecte.hover}.background` reference from `color.background.floating` to `color.background.surface.floating`.
+
+See the [change inventory](https://github.com/grommet/hpe-design-system/issues/6469#issuecomment-5301243833) for design decisions and rationale for each change.
+
 
 ## 2.5.0
 
