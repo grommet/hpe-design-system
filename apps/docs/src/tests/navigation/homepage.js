@@ -1,10 +1,48 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 /* eslint-disable no-undef */
-import { Selector } from 'testcafe';
-import { baseUrl, getLocation, tabToHref } from '../utils';
+import { ClientFunction, Selector } from 'testcafe';
+import {
+  baseUrl,
+  DESKTOP_WIDTH,
+  getLocation,
+  MOBILE_WIDTH,
+  tabToHref,
+} from '../utils';
 
 fixture('Home page').page(baseUrl);
+
+const isDesktopViewport = ClientFunction(() => window.innerWidth > 768);
+
+[
+  { width: DESKTOP_WIDTH, name: 'desktop' },
+  { width: MOBILE_WIDTH, name: 'mobile' },
+].forEach(({ width, name }) => {
+  test(`homepage hero starts at the top on ${name}`, async t => {
+    const page = Selector('main > div');
+    const hero = page.child('div').nth(0);
+
+    await t
+      .resizeWindow(width, 720)
+      .expect(isDesktopViewport())
+      .eql(name === 'desktop')
+      .expect(hero.getBoundingClientRectProperty('top'))
+      .eql(0)
+      .expect(page.getStyleProperty('padding-bottom'))
+      .notEql('0px');
+  });
+});
+
+test('other pages retain their themed page padding', async t => {
+  await t.navigateTo(`${baseUrl}/components/button`);
+  const page = Selector('main > div');
+
+  await t
+    .expect(page.getStyleProperty('padding-top'))
+    .notEql('0px')
+    .expect(page.getStyleProperty('padding-bottom'))
+    .notEql('0px');
+});
 
 test('should navigate to correct path in Header when clicked on', async t => {
   const page = 'Components';
