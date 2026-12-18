@@ -1,89 +1,75 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext } from 'react';
-
+import PropTypes from 'prop-types';
 import {
   Box,
+  CardBody,
+  Grid,
   Heading,
-  PageContent,
   Paragraph,
-  Button,
   ResponsiveContext,
 } from 'grommet';
+import { LinkNext } from '@hpe-design/icons-grommet';
+import { LinkCard } from '../cards';
 import { featured } from '../../data';
 
-const FeaturedLayout = ({ ...rest }) => {
-  const size = useContext(ResponsiveContext);
+export const Featured = ({ entrance, onHover, onFocus }) => {
+  const breakpoint = useContext(ResponsiveContext);
+  const stacked = ['xsmall', 'small'].includes(breakpoint);
+  const roomy = ['large', 'xlarge'].includes(breakpoint);
 
   return (
-    <PageContent {...rest}>
-      <Box
-        pad={{ bottom: '3xlarge' }}
-        align="center"
-        justify="center"
-        fill={false}>
-        <Box
-          direction={!['xsmall', 'small'].includes(size) ? 'row' : 'column'}
-          gap="medium"
-          margin={{ bottom: '3xlarge' }}
-          justify="center"
-          align="center"
-        >
-          {featured.map(({ name, description, icon }) => (
-            <Box
-              key={name}
-              width={!['xsmall', 'small'].includes(size) ? 'medium' : 'large'}
-              round="xlarge"
+    <Grid
+      gap="small"
+      {...(stacked
+        ? { rows: featured.map(() => 'flex') }
+        : { columns: { count: 'fit', size: 'medium' } })}
+    >
+      {featured.map(
+        ({ name, description, icon: Icon, background, href }, index) => (
+          <LinkCard
+            key={name}
+            href={href}
+            animation={entrance(2 + index)}
+            onFocus={() => onFocus(name)}
+            onBlur={() => onFocus()}
+            onMouseEnter={() => onHover(name)}
+            onMouseLeave={() => onHover()}
+          >
+            <CardBody
               align="center"
-              justify="center"
-              pad="xlarge"
-              background="background-surface-tone-1"
+              direction="row"
+              gap={roomy ? 'medium' : 'small'}
+              {...(roomy && { pad: 'large' })}
             >
-              {/* Icon with background color */}
               <Box
-                background="background-contrast"
-                pad="medium"
+                background={background}
+                flex={false}
+                pad={roomy ? 'medium' : 'small'}
                 round="small"
-                margin={{ bottom: 'small' }}
-                justify="center"
               >
-                {icon}
+                <Icon color="icon-onStrong" size="xxlarge" aria-hidden="true" />
               </Box>
-              <Heading
-                size="small"
-                level={2}
-                margin={{ top: 'xsmall', bottom: 'none' }}
-              >
-                {name}
-              </Heading>
-              <Paragraph size="xlarge" textAlign="center">
-                {description}
-              </Paragraph>
-              <Box align="center" margin={{ top: 'medium' }}>
-                {/* Only buttons are clickable now */}
-                {name === 'Design' && (
-                  <Button
-                    secondary
-                    size="large"
-                    label="Start designing"
-                    href="/foundation/designer-guidance"
-                  />
-                )}
-                {name === 'Develop' && (
-                  <Button
-                    secondary
-                    size="large"
-                    label="Start coding"
-                    href="/foundation/developer-guidance"
-                  />
-                )}
+              <Box flex gap={roomy ? 'xsmall' : '3xsmall'}>
+                <Heading level={2} size="small" margin="none">
+                  {name}
+                </Heading>
+                <Paragraph size={roomy ? 'xlarge' : 'large'} margin="none">
+                  {description}
+                </Paragraph>
               </Box>
-            </Box>
-          ))}
-        </Box>
-      </Box>
-    </PageContent>
+              <LinkNext color="icon-strong" aria-hidden="true" />
+            </CardBody>
+          </LinkCard>
+        ),
+      )}
+    </Grid>
   );
 };
 
-export const Featured = ({ ...rest }) => <FeaturedLayout {...rest} />;
+Featured.propTypes = {
+  entrance: PropTypes.func.isRequired,
+  onHover: PropTypes.func.isRequired,
+  onFocus: PropTypes.func.isRequired,
+};

@@ -28,7 +28,7 @@ export const DocsLayout = ({
 }) => {
   return (
     /* row-reverse direction, tab through ToC first */
-    <PageContent direction="row-reverse">
+    <PageContent direction="row-reverse" gap="none">
       {showInPageNav && (
         <Box pad={{ left: 'xlarge' }}>
           <SkipLinkTarget id="toc" label="Table of Contents" />
