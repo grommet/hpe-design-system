@@ -6,11 +6,15 @@ export const featured = [
   {
     name: 'Design',
     description: 'Access Figma UI kits and brand principles.',
-    icon: <Theme size="xlarge" color="text-strong" aria-hidden="true" />,
+    icon: <Theme size="xxlarge" color="icon-onStrong" aria-hidden="true" />,
+    background: 'background-accent-purple-strong',
+    href: '/foundation/designer-guidance',
   },
   {
     name: 'Develop',
     description: 'Find components, theming, and implementation guides.',
-    icon: <Code size="xlarge" color="text-strong" aria-hidden="true" />,
+    icon: <Code size="xxlarge" color="icon-onStrong" aria-hidden="true" />,
+    background: 'background-accent-blue-strong',
+    href: '/foundation/developer-guidance',
   },
 ];
