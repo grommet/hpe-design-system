@@ -44,6 +44,24 @@ test('other pages retain their themed page padding', async t => {
     .notEql('0px');
 });
 
+test('shared header has no extra page padding', async t => {
+  const header = Selector('#search-button').parent().parent();
+  const headerPage = header.parent().parent();
+
+  await t
+    .expect(headerPage.getStyleProperty('padding-top'))
+    .eql('0px')
+    .expect(headerPage.getStyleProperty('padding-bottom'))
+    .eql('0px')
+    .expect(header.getStyleProperty('padding-top'))
+    .notEql('0px')
+    .navigateTo(`${baseUrl}/foundation/surfaces`)
+    .expect(headerPage.getStyleProperty('padding-top'))
+    .eql('0px')
+    .expect(headerPage.getStyleProperty('padding-bottom'))
+    .eql('0px');
+});
+
 test('should navigate to correct path in Header when clicked on', async t => {
   const page = 'Components';
   const element = Selector('a').withText(page);
