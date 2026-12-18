@@ -61,6 +61,14 @@ GitHub release last. It uploads release notes and a Slack-ready announcement dra
 evidence. Configure trusted NPM publishing with GitHub OIDC as a future migration when the
 package and organization settings support it.
 
+The stable-update workflow uses the GitHub Actions token with repository contents write
+permission. Pushes made with this token do not trigger other GitHub Actions push workflows.
+A manual run can explicitly set `sync_figma` to `false` to skip production Figma;
+the run summary records both outcomes and the skip decision. Automatic runs for token package
+changes still sync Figma. A change to the stable-release script alone does not trigger an
+automatic stable update. A successful stable-update run for the exact candidate commit is
+still required before publication, including when Figma is skipped.
+
 ## Evidence
 
 Every completed stage should report the evidence available at that point:

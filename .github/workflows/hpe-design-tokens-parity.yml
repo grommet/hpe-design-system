@@ -34,6 +34,9 @@ jobs:
       - name: Run semantic parity gate
         run: pnpm --filter hpe-design-tokens run test:parity
 
+      - name: Test release workflow safeguards
+        run: node --test scripts/design-tokens-publish-workflow.test.mjs
+
       - name: Run token import/export regression tests
         run: pnpm --filter hpe-design-tokens test -- src/tests/token_export.test.ts src/tests/token_import.test.ts src/tests/token_import_alias_resolution.test.ts src/tests/semantic_color_normalization.test.ts src/tests/semantic_color_parser.test.ts
 

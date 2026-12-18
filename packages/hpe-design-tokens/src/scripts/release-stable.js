@@ -6,7 +6,7 @@ import git from 'simple-git';
 import path from 'path';
 import 'dotenv/config';
 
-const repoURL = `https://${process.env.GH_TOKEN}@github.com/grommet/hpe-design-system.git`;
+const repoURL = 'https://github.com/grommet/hpe-design-system.git';
 const localFolder = path.resolve('.tmp/design-tokens');
 const BUILD_DIR = 'dist';
 const localDist = path.resolve(BUILD_DIR);
