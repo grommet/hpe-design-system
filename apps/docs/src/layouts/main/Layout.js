@@ -137,7 +137,7 @@ export const Layout = ({
               }
             />
             <Main responsive="container" overflow="visible" gridArea="main">
-              <Page>
+              <Page pad={{ top: 'none', bottom: '3xlarge' }}>
                 {layout !== 'plain' ? (
                   <DocsLayout
                     title={title}

@@ -35,7 +35,7 @@ export const DocsPageHeader = ({ title, topic, render }) => {
           {page.description}
         </SubsectionText>
       }
-      margin={{ bottom: 'xsmall' }}
+      pad={{ top: 'xlarge', bottom: 'medium' }}
     >
       {page.status && <Status status={page.status} />}
     </PageHeader>
