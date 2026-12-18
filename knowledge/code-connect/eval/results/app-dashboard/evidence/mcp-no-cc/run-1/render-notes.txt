@@ -1,0 +1,22 @@
+Browser: Chrome Version 159.0.8154.108 (Official Build) (arm64)
+Viewport: 1536 x 2203 CSS pixels
+Device scale factor: 1
+Theme: HPE v8 light
+Console:
+Uncaught TypeError: Cannot set properties of undefined (setting '0')
+    at index-i3MUAbR2.js:275:2686
+    at Array.forEach (<anonymous>)
+    at Cd (index-i3MUAbR2.js:275:2583)
+    at C.default.shape.color.C.default.oneOfType.C.default.shape.dark (index-i3MUAbR2.js:275:3177)
+    at fr.generateAndInjectStyles (index-i3MUAbR2.js:15:2009)
+    at index-i3MUAbR2.js:9:77519
+    at p (index-i3MUAbR2.js:9:78031)
+    at qo (index-i3MUAbR2.js:8:49036)
+    at kc (index-i3MUAbR2.js:8:68477)
+    at al (index-i3MUAbR2.js:8:84662)
+Visual observations: Not verified after the runtime error.
+Diagnosis reported by generation chat: The component declared one Grid row but
+defined areas spanning multiple rows. Grommet attempted to write an area name
+into an undefined row, causing the error. The agent later changed rows to match
+the layouts and reported a passing lint, but did not rebuild or render the fix.
+The diagnosis and fix have not been independently verified.
