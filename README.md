@@ -1,12 +1,13 @@
 # hpe-design-system
 
-### HPE Design System Site
+## HPE Design System Resources
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys)
+| Version | Packages | Resources |
+| :-----: | :------- | :-------- |
+| v2 | `hpe-design-tokens v2.x.x`<br /> `grommet v2.x.x`<br /> `grommet-theme-hpe v8.x.x`<br /> `@hpe-design/icons-grommet v1.x.x`<br /> `@hpe-design/icons-svg v1.x.x` | [Docs](https://design-system.hpe.design/) [![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys) <br /> [Storybook ](https://hpe-design-storybook.netlify.app) |
+| v2 | `hpe-design-tokens v2.x.x`<br /> `grommet v2.x.x`<br /> `grommet-theme-hpe v8.x.x`<br /> `@hpe-design/icons-grommet v1.x.x`<br /> `@hpe-design/icons-svg v1.x.x` |  [Docs](https://v2--keen-mayer-a86c8b.netlify.app/) [![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys?branch=v2) <br /> [Storybook](https://v2--hpe-design-storybook.netlify.app/) |
 
-https://design-system.hpe.design/
-
-# Welcome to HPE Design System
+## Welcome to HPE Design System
 
 hpe-design-system is a monorepo containing core assets and documentation for the HPE Design System.
 

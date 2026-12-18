@@ -16,7 +16,7 @@ const StyledHeader = ({ ...rest }) => {
   const { isMobile, navOpen, setMobileNavOpen } = useNavState();
 
   return (
-    <Page {...rest}>
+    <Page pad="none" {...rest}>
       <PageContent>
         <Header
           pad={{
