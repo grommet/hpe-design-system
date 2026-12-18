@@ -36,7 +36,7 @@ Color (dark)
 Components
 
 - Changed `drop.default.background` reference from `color.background.floating` to `color.background.surface.floating`.
-- Changed `switch.default.control.handle.{rest, hover, selected, selecte.hover}.background` reference from `color.background.floating` to `color.background.surface.floating`.
+- Changed `switch.default.control.handle.{rest, hover, selected, selected.hover}.background` reference from `color.background.floating` to `color.background.surface.floating`.
 
 See the [change inventory](https://github.com/grommet/hpe-design-system/issues/6469#issuecomment-5301243833) for design decisions and rationale for each change.
 
