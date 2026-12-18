@@ -2,56 +2,28 @@
 // SPDX-License-Identifier: Apache-2.0
 import React, { useContext } from 'react';
 import PropTypes from 'prop-types';
-import { Box, Heading, Image, PageContent, ResponsiveContext } from 'grommet';
-import { ContentPreviewCard } from '../cards';
+import { Box, Grid, Heading, PageContent, ResponsiveContext } from 'grommet';
 import { toolkitItems } from '../../data/toolkitItems';
+import { ToolkitCard } from './toolkit/ToolkitCard';
 
+// Three across until the content area is too narrow for the cards, then one
+// column. With three cards, a fluid grid would leave two on one row and one
+// on the next.
 const CreativeToolkitLayout = ({ level }) => {
   const size = useContext(ResponsiveContext);
+  const stacked = ['xsmall', 'small'].includes(size);
 
   return (
-    <Box
-      direction={
-        !['xsmall', 'small', 'medium'].includes(size) ? 'row' : 'column'
-      }
-      gap="large"
-      margin={{ bottom: 'large' }}
-      justify="center"
-      align="center"
+    <Grid
+      alignSelf="center"
+      columns={{ count: stacked ? 1 : 3, size: 'auto' }}
+      gap="small"
+      width={{ width: 'full', max: stacked ? 'medium' : undefined }}
     >
-      {toolkitItems.map(({ name, href, image }) => (
-        <ContentPreviewCard key={name} href={href} pad="medium" round="xxlarge">
-          <Box alignSelf="center" gap="medium" height="small" width="medium">
-            <Box
-              width="xxsmall"
-              height="xsmall"
-              align="center"
-              alignSelf="center"
-            >
-              {image && (
-                <Image
-                  src={image.src}
-                  // The image alt text is the same as the card's heading and
-                  // thus redundant. Because of that, we are treating as a
-                  // decorative only image.
-                  alt=""
-                  fit="contain"
-                  width="xxsmall"
-                />
-              )}
-            </Box>
-            <Heading
-              level={level}
-              margin="none"
-              alignSelf="center"
-              size="small"
-            >
-              {name}
-            </Heading>
-          </Box>
-        </ContentPreviewCard>
+      {toolkitItems.map(({ href, name }) => (
+        <ToolkitCard key={name} href={href} level={level} name={name} />
       ))}
-    </Box>
+    </Grid>
   );
 };
 
@@ -63,18 +35,17 @@ export const CreativeToolkit = ({ ...rest }) => {
   const sectionHeadingLevel = 2;
 
   return (
-    <PageContent pad="3xlarge">
-      <Box fill gap="large" {...rest}>
-        <Box justify="center" align="center" gap="xlarge">
-          <Heading
-            level={sectionHeadingLevel}
-            size="small"
-            margin="large"
-            textAlign="center"
-          >
-            Creative toolkit
-          </Heading>
-        </Box>
+    <PageContent>
+      <Box fill gap="large" pad={{ vertical: '3xlarge' }} {...rest}>
+        <Heading
+          alignSelf="center"
+          level={sectionHeadingLevel}
+          size="small"
+          margin="large"
+          textAlign="center"
+        >
+          Creative toolkit
+        </Heading>
         <CreativeToolkitLayout level={sectionHeadingLevel + 1} />
       </Box>
     </PageContent>
