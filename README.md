@@ -2,12 +2,10 @@
 
 ## HPE Design System Resources
 
-| Status | Site |
-| ------ | ---- |
- [![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys) | [Docs](https://design-system.hpe.design/) |
-| [![Netlify Status](https://api.netlify.com/api/v1/badges/9a6e56d9-3b78-4c46-98f0-c93ae690821e/deploy-status)](https://app.netlify.com/projects/hpe-design-storybook/deploys) | [Storybook ](https://hpe-design-storybook.netlify.app) |
-| [![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys?branch=v2) | [Docs - v2](https://v2--keen-mayer-a86c8b.netlify.app/) |
-|  [![Netlify Status](https://api.netlify.com/api/v1/badges/9a6e56d9-3b78-4c46-98f0-c93ae690821e/deploy-status)](https://app.netlify.com/projects/hpe-design-storybook/deploys?branch=v2) | [Storybook - v2](https://v2--hpe-design-storybook.netlify.app/) |
+| Version | Packages | Resources |
+| :-----: | :------- | :-------- |
+| v2 | `hpe-design-tokens v2.x.x`<br /> `grommet v2.x.x`<br /> `grommet-theme-hpe v8.x.x`<br /> `@hpe-design/icons-grommet v1.x.x`<br /> `@hpe-design/icons-svg v1.x.x` | [Docs](https://design-system.hpe.design/) [![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys) <br /> [Storybook ](https://hpe-design-storybook.netlify.app) |
+| v2 | `hpe-design-tokens v2.x.x`<br /> `grommet v2.x.x`<br /> `grommet-theme-hpe v8.x.x`<br /> `@hpe-design/icons-grommet v1.x.x`<br /> `@hpe-design/icons-svg v1.x.x` |  [Docs](https://v2--keen-mayer-a86c8b.netlify.app/) [![Netlify Status](https://api.netlify.com/api/v1/badges/39e37d4a-4f9f-4946-8aeb-b8328b1821cd/deploy-status)](https://app.netlify.com/sites/keen-mayer-a86c8b/deploys?branch=v2) <br /> [Storybook](https://v2--hpe-design-storybook.netlify.app/) |
 
 ## Welcome to HPE Design System
 
