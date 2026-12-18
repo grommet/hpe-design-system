@@ -29492,7 +29492,7 @@ export default {
         }
       },
       "$type": "color",
-      "$value": "{color.background.floating.DEFAULT.REST}"
+      "$value": "{color.background.surface.floating.DEFAULT.REST}"
     },
     "name": "hpe.drop.default.background",
     "attributes": {
@@ -42183,7 +42183,7 @@ export default {
         }
       },
       "$type": "color",
-      "$value": "{color.background.default.REST}"
+      "$value": "{color.background.surface.floating.DEFAULT.REST}"
     },
     "name": "hpe.switch.default.control.handle.hover.background",
     "attributes": {
@@ -42328,7 +42328,7 @@ export default {
         }
       },
       "$type": "color",
-      "$value": "{color.background.front.DEFAULT.REST}"
+      "$value": "{color.background.surface.floating.DEFAULT.REST}"
     },
     "name": "hpe.switch.default.control.handle.rest.background",
     "attributes": {
@@ -42473,7 +42473,7 @@ export default {
         }
       },
       "$type": "color",
-      "$value": "{color.background.default.REST}"
+      "$value": "{color.background.surface.floating.DEFAULT.REST}"
     },
     "name": "hpe.switch.default.control.handle.selected.hover.background",
     "attributes": {
@@ -42621,7 +42621,7 @@ export default {
         }
       },
       "$type": "color",
-      "$value": "{color.background.default.REST}"
+      "$value": "{color.background.surface.floating.DEFAULT.REST}"
     },
     "name": "hpe.switch.default.control.handle.selected.rest.background",
     "attributes": {

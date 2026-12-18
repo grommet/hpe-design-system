@@ -40,7 +40,11 @@ export default {
         "selected-primary-strong": "#05cc93",
         "selected-primary-strong-hover": "#00e0af",
         "unknown": "rgba(255, 255, 255, 0.06)",
-        "warning": "#3c361e"
+        "warning": "#3c361e",
+        "surface-base": "#1d1f27",
+        "surface-tone-1": "#292d3a",
+        "surface-tone-2": "#22252e",
+        "surface-floating": "#22252e"
       },
       "border": {
         "accent-blue-strong": "#65aef9",
@@ -102,6 +106,11 @@ export default {
         "unknown": "#7d8a92",
         "warning": "#ec8c25",
         "weak": "#b1b9be"
+      },
+      "surface": {
+        "10": "#1d1f27",
+        "20": "#22252e",
+        "30": "#292d3a"
       },
       "text": {
         "anchor": "#05cc93",

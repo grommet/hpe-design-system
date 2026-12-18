@@ -178,16 +178,16 @@
   --hpe-color-background-accent-cyan-weak: var(--hpe-base-color-cyan-50); /** Use for subtle cyan accent backgrounds. Should be used sparingly. The hue carries no fixed meaning. Keywords: accent, brand, decorative */
   --hpe-color-background-accent-purple-strong: var(--hpe-base-color-purple-450); /** Use for strong purple accent backgrounds. Should be used sparingly. The hue carries no fixed meaning. Keywords: accent, brand, decorative */
   --hpe-color-background-accent-purple-weak: var(--hpe-base-color-purple-50); /** Use for subtle purple accent backgrounds. Should be used sparingly. The hue carries no fixed meaning. Keywords: accent, brand, decorative */
-  --hpe-color-background-back: var(--hpe-base-color-grey-50); /** Elevation level 0. Used for the overall page background. It creates a  backdrop for containers to sit on. */
+  --hpe-color-background-back: var(--hpe-base-color-grey-50); /** Legacy color. Used for the overall page background in versions 0-2. Created a backdrop for containers to sit on. Superseded by surface colors for styling pages and containers. */
   --hpe-color-background-contrast: var(--hpe-base-color-black-opacity4); /** Use to create a subtle differentiation between a component or container and the region it sits on. */
   --hpe-color-background-contrast-hover: var(--hpe-base-color-black-opacity8); /** Use to create a subtle differentiation between a component or container and the region it sits on. */
   --hpe-color-background-critical: var(--hpe-base-color-red-50); /** Use for backgrounds communicating errors or danger. Keywords: status */
   --hpe-color-background-critical-strong: var(--hpe-base-color-red-800); /** The strong variant of background-critical. Use for solid, high-emphasis fills communicating errors or danger, such as a selected control in an error state. Pair with text-onStrong and icon-onStrong. Keywords: status */
   --hpe-color-background-critical-strong-hover: var(--hpe-base-color-red-900); /** Hover variant of background-critical-strong. */
-  --hpe-color-background-default: var(--hpe-base-color-white-100); /** Default background color to be used on containers. */
+  --hpe-color-background-default: var(--hpe-base-color-white-100); /** General-purpose background color. If styling pages or containers, use the surface colors instead. */
   --hpe-color-background-disabled: var(--hpe-base-color-black-opacity4); /** Disabled background color. Using disabled colors ensures that disabled components are consistently styled. */
-  --hpe-color-background-floating: var(--hpe-base-color-white-100); /** Elevation level 2. The highest level of elevation for elements that sit above everything else. Example: drop downs, layers */
-  --hpe-color-background-front: var(--hpe-base-color-white-100); /** Elevation level 1. Lowest level of elevation for containers/surfaces that sit directly on top of the page. Example: a container that houses a data table. */
+  --hpe-color-background-floating: var(--hpe-base-color-white-100); /** Legacy color. Retained for backwards compatibility. Superseded by `color.background.surface.floating` for elements rendering above the page. */
+  --hpe-color-background-front: var(--hpe-base-color-white-100); /** Legacy color. Used for containers and surfaces sitting directly on top of the page. Superseded by surface colors for styling pages and containers. */
   --hpe-color-background-info: var(--hpe-base-color-blue-50); /** Use for backgrounds communicating neutral information. Keywords: status */
   --hpe-color-background-input: var(--hpe-base-color-white-opacity72); /** Background fill for inputs in their rest state. Use for form input containers and for checkbox and radio control fills. */
   --hpe-color-background-input-hover: var(--hpe-base-color-white-opacity72); /** Background fill for inputs in their hover state. Use for form input containers. */
@@ -244,6 +244,9 @@
   --hpe-color-icon-primary-hover: var(--hpe-base-color-green-900);
   --hpe-color-icon-unknown: var(--hpe-base-color-grey-650); /** Use for icons communicating unknown status. Keywords: status */
   --hpe-color-icon-warning: var(--hpe-base-color-orange-600); /** Use for icons communicating warning or caution. Keywords: status */
+  --hpe-color-surface-10: var(--hpe-base-color-white-100); /** [INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens. */
+  --hpe-color-surface-20: var(--hpe-base-color-white-100); /** [INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens. */
+  --hpe-color-surface-30: var(--hpe-base-color-grey-50); /** [INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens. */
   --hpe-color-text-critical: var(--hpe-base-color-red-800); /** Use for text on standard backgrounds communicating errors or danger. Keywords: status */
   --hpe-color-text-default: var(--hpe-base-color-grey-800); /** Default text color that is accessible on standard background colors. */
   --hpe-color-text-disabled: var(--hpe-base-color-black-opacity24); /** Disabled color for text. Using disabled colors ensures that disabled components are consistently styled. */
@@ -328,6 +331,10 @@
   --hpe-color-background-hover: var(--hpe-color-background-contrast); /** Generic hover state of components that have no fill in their resting state. For example, menu items. */
   --hpe-color-background-selected-primary-strong: var(--hpe-color-background-primary-strong); /** Selected (or checked) color. Used for ‘selected’ state. Examples include, checked checkboxes, checked radios, on toggle, active tabs. */
   --hpe-color-background-selected-primary-strong-hover: var(--hpe-color-background-primary-strong-hover); /** Selected (or checked) color. Used for ‘selected’ state. Examples include, checked checkboxes, checked radios, on toggle, active tabs. */
+  --hpe-color-background-surface-base: var(--hpe-color-surface-10); /** Surface for the page, app background or canvas. Content and containers sit on it. A container placed on it takes background-surface-tone-1. Keywords: page, canvas */
+  --hpe-color-background-surface-tone-1: var(--hpe-color-surface-30); /** Surface tone for containers that group, separate or emphasize. Use it for a container that sits directly on the page, on a floating surface, or on background-surface-tone-2. Keywords: container, card, panel */
+  --hpe-color-background-surface-tone-2: var(--hpe-color-surface-20); /** Surface tone for containers that group, separate or emphasize. Use it for a container that sits on background-surface-tone-1. Keywords: container, card, panel, nested */
+  --hpe-color-background-surface-floating: var(--hpe-color-surface-20); /** Surface for UI that renders over the page rather than in it: modals, drawers, menus, tooltips. Not for panels that are part of the layout. A container inside it takes background-surface-tone-1. Keywords: layer, dialog, popover, drawer, floating, dropdown, elevated */
   --hpe-color-border-info: var(--hpe-color-border-default); /** Use for borders communicating neutral information. Keyword: status */
   --hpe-color-border-ok: var(--hpe-color-border-default); /** Use for borders communicating success. Keywords: status */
   --hpe-color-border-selected: var(--hpe-color-foreground-primary); /** Selected border color. Used for ‘selected’ state. */
@@ -412,7 +419,6 @@
   --hpe-dataCell-primary-rest-iconColor: var(--hpe-color-text-strong);
   --hpe-dataCell-primary-rest-textColor: var(--hpe-color-text-strong);
   --hpe-dataCell-primary-selected-hover-background: var(--hpe-color-background-contrast-hover);
-  --hpe-drop-default-background: var(--hpe-color-background-floating);
   --hpe-footerCell-default-rest-borderColor: var(--hpe-color-border-default);
   --hpe-formField-default-error-hover-iconColor: var(--hpe-color-icon-critical);
   --hpe-formField-default-error-hover-textColor: var(--hpe-color-text-critical);
@@ -481,10 +487,6 @@
   --hpe-select-default-option-selected-hover-background: var(--hpe-color-background-selected-primary-hover);
   --hpe-select-default-option-selected-rest-background: var(--hpe-color-background-selected-primary);
   --hpe-switch-default-control-handle-disabled-rest-background: var(--hpe-color-background-disabled);
-  --hpe-switch-default-control-handle-hover-background: var(--hpe-color-background-default);
-  --hpe-switch-default-control-handle-rest-background: var(--hpe-color-background-front);
-  --hpe-switch-default-control-handle-selected-hover-background: var(--hpe-color-background-default);
-  --hpe-switch-default-control-handle-selected-rest-background: var(--hpe-color-background-default);
   --hpe-switch-default-control-track-disabled-rest-background: var(--hpe-color-background-disabled);
   --hpe-switch-default-control-track-hover-background: var(--hpe-color-decorative-neutral-hover);
   --hpe-switch-default-control-track-rest-background: var(--hpe-color-decorative-neutral);
@@ -558,6 +560,7 @@
   --hpe-dataCell-primary-selected-hover-textColor: var(--hpe-color-text-onSelectedPrimary);
   --hpe-dataCell-primary-selected-rest-borderColor: var(--hpe-dataCell-default-rest-borderColor);
   --hpe-dataCell-primary-selected-rest-textColor: var(--hpe-color-text-onSelectedPrimary);
+  --hpe-drop-default-background: var(--hpe-color-background-surface-floating);
   --hpe-footerCell-default-hover-borderColor: var(--hpe-footerCell-default-rest-borderColor);
   --hpe-footerCell-default-pinned-hover-textColor: var(--hpe-dataCell-default-rest-textColor);
   --hpe-footerCell-default-pinned-rest-textColor: var(--hpe-dataCell-default-rest-textColor);
@@ -577,14 +580,12 @@
   --hpe-headerCell-default-rest-iconColor: var(--hpe-color-icon-strong);
   --hpe-headerCell-default-units-pinned-hover-textColor: var(--hpe-headerCell-default-units-rest-textColor);
   --hpe-headerCell-default-units-pinned-rest-textColor: var(--hpe-headerCell-default-units-rest-textColor);
-  --hpe-menu-default-drop-background: var(--hpe-drop-default-background);
   --hpe-menu-default-item-disabled-rest-textColor: var(--hpe-button-default-disabled-rest-textColor);
   --hpe-menu-default-item-hover-background: var(--hpe-color-background-hover);
   --hpe-menu-default-item-rest-textColor: var(--hpe-button-default-rest-textColor);
   --hpe-radioButton-default-control-hover-background: var(--hpe-color-background-hover);
   --hpe-radioButton-default-control-selected-hover-background: var(--hpe-color-background-selected-primary-strong-hover);
   --hpe-radioButton-default-control-selected-rest-background: var(--hpe-color-background-selected-primary-strong);
-  --hpe-select-default-drop-background: var(--hpe-drop-default-background);
   --hpe-select-default-option-disabled-rest-iconColor: var(--hpe-color-icon-disabled);
   --hpe-select-default-option-hover-background: var(--hpe-color-background-hover);
   --hpe-select-default-option-hover-iconColor: var(--hpe-color-icon-default);
@@ -593,6 +594,10 @@
   --hpe-select-default-option-rest-iconColor: var(--hpe-color-icon-default);
   --hpe-select-default-option-selected-hover-textColor: var(--hpe-color-text-onSelectedPrimary);
   --hpe-select-default-option-selected-rest-textColor: var(--hpe-color-text-onSelectedPrimary);
+  --hpe-switch-default-control-handle-hover-background: var(--hpe-color-background-surface-floating);
+  --hpe-switch-default-control-handle-rest-background: var(--hpe-color-background-surface-floating);
+  --hpe-switch-default-control-handle-selected-hover-background: var(--hpe-color-background-surface-floating);
+  --hpe-switch-default-control-handle-selected-rest-background: var(--hpe-color-background-surface-floating);
   --hpe-switch-default-control-track-selected-hover-background: var(--hpe-color-background-selected-primary-strong-hover);
   --hpe-switch-default-control-track-selected-rest-background: var(--hpe-color-background-selected-primary-strong);
   --hpe-switch-default-label-selected-hover-textColor: var(--hpe-switch-default-label-rest-textColor);
@@ -623,9 +628,11 @@
   --hpe-headerCell-default-hover-iconColor: var(--hpe-headerCell-default-rest-iconColor);
   --hpe-headerCell-default-pinned-rest-borderColor: var(--hpe-dataCell-default-hover-borderColor);
   --hpe-headerCell-default-pinned-rest-iconColor: var(--hpe-dataCell-default-rest-iconColor);
+  --hpe-menu-default-drop-background: var(--hpe-drop-default-background);
   --hpe-menu-default-item-disabled-rest-iconColor: var(--hpe-button-default-disabled-rest-iconColor);
   --hpe-menu-default-item-hover-textColor: var(--hpe-button-default-hover-textColor);
   --hpe-menu-default-item-rest-iconColor: var(--hpe-button-default-rest-iconColor);
+  --hpe-select-default-drop-background: var(--hpe-drop-default-background);
   --hpe-select-default-option-selected-hover-iconColor: var(--hpe-color-icon-onSelectedPrimary);
   --hpe-select-default-option-selected-rest-iconColor: var(--hpe-color-icon-onSelectedPrimary);
   --hpe-footerCell-default-hover-iconColor: var(--hpe-footerCell-default-rest-iconColor);

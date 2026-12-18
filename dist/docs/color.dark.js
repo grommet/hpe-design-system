@@ -403,15 +403,12 @@ export default {
     "key": "{color.background.accent.purple.weak.REST}"
   },
   "hpe.color.background.back": {
-    "$description": "Elevation level 0. Used for the overall page background. It creates a  backdrop for containers to sit on.",
+    "$description": "Legacy color. Used for the overall page background in versions 0-2. Created a backdrop for containers to sit on. Superseded by surface colors for styling pages and containers.",
     "$extensions": {
       "com.figma": {
         "codeSyntax": {},
         "hiddenFromPublishing": false,
-        "scopes": [
-          "FRAME_FILL",
-          "SHAPE_FILL"
-        ]
+        "scopes": []
       }
     },
     "$type": "color",
@@ -419,15 +416,12 @@ export default {
     "filePath": "tokens/semantic/color.dark.json",
     "isSource": true,
     "original": {
-      "$description": "Elevation level 0. Used for the overall page background. It creates a  backdrop for containers to sit on.",
+      "$description": "Legacy color. Used for the overall page background in versions 0-2. Created a backdrop for containers to sit on. Superseded by surface colors for styling pages and containers.",
       "$extensions": {
         "com.figma": {
           "codeSyntax": {},
           "hiddenFromPublishing": false,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": []
         }
       },
       "$type": "color",
@@ -695,7 +689,7 @@ export default {
     "key": "{color.background.critical.strong.hover}"
   },
   "hpe.color.background.default": {
-    "$description": "Default background color to be used on containers.",
+    "$description": "General-purpose background color. If styling pages or containers, use the surface colors instead.",
     "$extensions": {
       "com.figma": {
         "codeSyntax": {},
@@ -711,7 +705,7 @@ export default {
     "filePath": "tokens/semantic/color.dark.json",
     "isSource": true,
     "original": {
-      "$description": "Default background color to be used on containers.",
+      "$description": "General-purpose background color. If styling pages or containers, use the surface colors instead.",
       "$extensions": {
         "com.figma": {
           "codeSyntax": {},
@@ -789,15 +783,12 @@ export default {
     "key": "{color.background.disabled.DEFAULT.REST}"
   },
   "hpe.color.background.floating": {
-    "$description": "Elevation level 2. The highest level of elevation for elements that sit above everything else. Example: drop downs, layers",
+    "$description": "Legacy color. Retained for backwards compatibility. Superseded by `color.background.surface.floating` for elements rendering above the page.",
     "$extensions": {
       "com.figma": {
         "codeSyntax": {},
         "hiddenFromPublishing": false,
-        "scopes": [
-          "FRAME_FILL",
-          "SHAPE_FILL"
-        ]
+        "scopes": []
       }
     },
     "$type": "color",
@@ -805,15 +796,12 @@ export default {
     "filePath": "tokens/semantic/color.dark.json",
     "isSource": true,
     "original": {
-      "$description": "Elevation level 2. The highest level of elevation for elements that sit above everything else. Example: drop downs, layers",
+      "$description": "Legacy color. Retained for backwards compatibility. Superseded by `color.background.surface.floating` for elements rendering above the page.",
       "$extensions": {
         "com.figma": {
           "codeSyntax": {},
           "hiddenFromPublishing": false,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": []
         }
       },
       "$type": "color",
@@ -837,15 +825,12 @@ export default {
     "key": "{color.background.floating.DEFAULT.REST}"
   },
   "hpe.color.background.front": {
-    "$description": "Elevation level 1. Lowest level of elevation for containers/surfaces that sit directly on top of the page. Example: a container that houses a data table.",
+    "$description": "Legacy color. Used for containers and surfaces sitting directly on top of the page. Superseded by surface colors for styling pages and containers.",
     "$extensions": {
       "com.figma": {
         "codeSyntax": {},
         "hiddenFromPublishing": false,
-        "scopes": [
-          "FRAME_FILL",
-          "SHAPE_FILL"
-        ]
+        "scopes": []
       }
     },
     "$type": "color",
@@ -853,15 +838,12 @@ export default {
     "filePath": "tokens/semantic/color.dark.json",
     "isSource": true,
     "original": {
-      "$description": "Elevation level 1. Lowest level of elevation for containers/surfaces that sit directly on top of the page. Example: a container that houses a data table.",
+      "$description": "Legacy color. Used for containers and surfaces sitting directly on top of the page. Superseded by surface colors for styling pages and containers.",
       "$extensions": {
         "com.figma": {
           "codeSyntax": {},
           "hiddenFromPublishing": false,
-          "scopes": [
-            "FRAME_FILL",
-            "SHAPE_FILL"
-          ]
+          "scopes": []
         }
       },
       "$type": "color",
@@ -4156,6 +4138,150 @@ export default {
       "REST"
     ],
     "key": "{color.icon.weak.REST}"
+  },
+  "hpe.color.surface.10": {
+    "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": {},
+        "hiddenFromPublishing": true,
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "$type": "color",
+    "$value": "#1d1f27",
+    "filePath": "tokens/semantic/color.dark.json",
+    "isSource": true,
+    "original": {
+      "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {},
+          "hiddenFromPublishing": true,
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      },
+      "$type": "color",
+      "$value": "{base.color.grey.1300}"
+    },
+    "name": "hpe.color.surface.10",
+    "attributes": {
+      "category": "color",
+      "type": "surface",
+      "item": "10",
+      "subitem": "DEFAULT",
+      "state": "REST"
+    },
+    "path": [
+      "color",
+      "surface",
+      "10",
+      "DEFAULT",
+      "REST"
+    ],
+    "key": "{color.surface.10.DEFAULT.REST}"
+  },
+  "hpe.color.surface.20": {
+    "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": {},
+        "hiddenFromPublishing": true,
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "$type": "color",
+    "$value": "#22252e",
+    "filePath": "tokens/semantic/color.dark.json",
+    "isSource": true,
+    "original": {
+      "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {},
+          "hiddenFromPublishing": true,
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      },
+      "$type": "color",
+      "$value": "{base.color.grey.1200}"
+    },
+    "name": "hpe.color.surface.20",
+    "attributes": {
+      "category": "color",
+      "type": "surface",
+      "item": "20",
+      "subitem": "DEFAULT",
+      "state": "REST"
+    },
+    "path": [
+      "color",
+      "surface",
+      "20",
+      "DEFAULT",
+      "REST"
+    ],
+    "key": "{color.surface.20.DEFAULT.REST}"
+  },
+  "hpe.color.surface.30": {
+    "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+    "$extensions": {
+      "com.figma": {
+        "codeSyntax": {},
+        "hiddenFromPublishing": true,
+        "scopes": [
+          "FRAME_FILL",
+          "SHAPE_FILL"
+        ]
+      }
+    },
+    "$type": "color",
+    "$value": "#292d3a",
+    "filePath": "tokens/semantic/color.dark.json",
+    "isSource": true,
+    "original": {
+      "$description": "[INTERNAL] Reference value for the surface tokens. Do not apply directly. Use `color.background-surface` tokens.",
+      "$extensions": {
+        "com.figma": {
+          "codeSyntax": {},
+          "hiddenFromPublishing": true,
+          "scopes": [
+            "FRAME_FILL",
+            "SHAPE_FILL"
+          ]
+        }
+      },
+      "$type": "color",
+      "$value": "{base.color.grey.1000}"
+    },
+    "name": "hpe.color.surface.30",
+    "attributes": {
+      "category": "color",
+      "type": "surface",
+      "item": "30",
+      "subitem": "DEFAULT",
+      "state": "REST"
+    },
+    "path": [
+      "color",
+      "surface",
+      "30",
+      "DEFAULT",
+      "REST"
+    ],
+    "key": "{color.surface.30.DEFAULT.REST}"
   },
   "hpe.color.text.anchor": {
     "$description": "Text color for anchors.",

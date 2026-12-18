@@ -103,6 +103,11 @@ module.exports = {
         "warning": "var(--hpe-color-icon-warning)",
         "weak": "var(--hpe-color-icon-weak)"
       },
+      "surface": {
+        "10": "var(--hpe-color-surface-10)",
+        "20": "var(--hpe-color-surface-20)",
+        "30": "var(--hpe-color-surface-30)"
+      },
       "text": {
         "anchor": "var(--hpe-color-text-anchor)",
         "anchor-hover": "var(--hpe-color-text-anchor-hover)",

@@ -961,7 +961,7 @@ export default {
     },
     "drop": {
       "default": {
-        "background": "background-floating",
+        "background": "background-surface-floating",
         "borderRadius": "xsmall",
         "boxShadow": "medium",
         "margin": "6px",
@@ -1339,7 +1339,7 @@ export default {
     "menu": {
       "default": {
         "drop": {
-          "background": "background-floating",
+          "background": "background-surface-floating",
           "borderColor": "transparent"
         },
         "group": {
@@ -1477,7 +1477,7 @@ export default {
     "select": {
       "default": {
         "drop": {
-          "background": "background-floating",
+          "background": "background-surface-floating",
           "borderColor": "transparent"
         },
         "medium": {
@@ -1576,23 +1576,23 @@ export default {
               }
             },
             "hover": {
-              "background": "background-default",
+              "background": "background-surface-floating",
               "borderColor": "transparent",
               "boxShadow": "small"
             },
             "rest": {
-              "background": "background-front",
+              "background": "background-surface-floating",
               "borderColor": "transparent",
               "boxShadow": "small"
             },
             "selected": {
               "hover": {
-                "background": "background-default",
+                "background": "background-surface-floating",
                 "borderColor": "transparent",
                 "boxShadow": "small"
               },
               "rest": {
-                "background": "background-default",
+                "background": "background-surface-floating",
                 "borderColor": "transparent",
                 "boxShadow": "small"
               }

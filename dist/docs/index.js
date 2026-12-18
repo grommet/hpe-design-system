@@ -7,3 +7,4 @@ export { default as dimension } from './dimension.js';
 export { default as small } from './dimension.small.js';
 export { default as global } from './global.js';
 export { default as primitives } from './primitives.js';
+export { default as surface } from './surface.default.js';

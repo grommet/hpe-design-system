@@ -840,6 +840,36 @@ export const semanticColorMetadata = {
     "scale": "weak",
     "state": "REST"
   },
+  "color/surface/10/DEFAULT/REST": {
+    "type": "color",
+    "target": "surface",
+    "role": {
+      "family": null,
+      "name": "10"
+    },
+    "scale": "default",
+    "state": "REST"
+  },
+  "color/surface/20/DEFAULT/REST": {
+    "type": "color",
+    "target": "surface",
+    "role": {
+      "family": null,
+      "name": "20"
+    },
+    "scale": "default",
+    "state": "REST"
+  },
+  "color/surface/30/DEFAULT/REST": {
+    "type": "color",
+    "target": "surface",
+    "role": {
+      "family": null,
+      "name": "30"
+    },
+    "scale": "default",
+    "state": "REST"
+  },
   "color/text/anchor/DEFAULT/REST": {
     "type": "color",
     "target": "text",

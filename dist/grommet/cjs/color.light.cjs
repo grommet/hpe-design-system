@@ -40,7 +40,11 @@ module.exports = {
         "selected-primary-strong": "#068667",
         "selected-primary-strong-hover": "#006750",
         "unknown": "rgba(0, 0, 0, 0.04)",
-        "warning": "#fff3dd"
+        "warning": "#fff3dd",
+        "surface-base": "#ffffff",
+        "surface-tone-1": "#f7f7f7",
+        "surface-tone-2": "#ffffff",
+        "surface-floating": "#ffffff"
       },
       "border": {
         "accent-blue-strong": "#0069e8",
@@ -102,6 +106,11 @@ module.exports = {
         "unknown": "#606a70",
         "warning": "#d36d00",
         "weak": "#606a70"
+      },
+      "surface": {
+        "10": "#ffffff",
+        "20": "#ffffff",
+        "30": "#f7f7f7"
       },
       "text": {
         "anchor": "#006750",
