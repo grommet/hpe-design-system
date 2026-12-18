@@ -50,7 +50,7 @@ export const Form = () => {
   const [numFiles, setNumFiles] = useState(0);
 
   return (
-    <Page pad={{ bottom: 'xlarge' }} kind="narrow">
+    <Page pad={{ bottom: '3xlarge' }} kind="narrow">
       <PageContent>
         <PageHeader
           title="Form"
@@ -63,22 +63,8 @@ export const Form = () => {
             />
           }
         />
-        <Box gap="small">
-          {levels.map(level => (
-            <Heading level={level} margin="none">
-              Heading {level}
-            </Heading>
-          ))}
-          {['xlarge', 'large', 'medium', 'small', 'xsmall', 'xxsmall'].map(
-            size =>
-              levels.map(level => (
-                <Heading size={size} level={level} margin="none">
-                  Heading {level} - {size}
-                </Heading>
-              )),
-          )}
-        </Box>
         <ContentPane
+          contain="legacy"
           width={{ min: 'medium', max: 'medium' }}
           heading="Create a new character"
           level={2}
@@ -167,7 +153,7 @@ export const Form = () => {
             </FormField>
             <Box
               align={!['xsmall', 'small'].includes(size) ? 'start' : undefined}
-              margin={{ top: 'medium', bottom: 'small' }}
+              margin={{ top: 'medium', bottom: 'xsmall' }}
             >
               <Button label="Create" primary type="submit" />
             </Box>

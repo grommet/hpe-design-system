@@ -88,7 +88,7 @@ export const NavigationMenu = ({ items, open = true, title, activeItem, onSelect
   };
 
   return (
-    <Box background="background-front" overflow="auto">
+    <Box overflow="auto">
       {title && (
         <Text weight="bold" pad="medium">{title}</Text>
       )}

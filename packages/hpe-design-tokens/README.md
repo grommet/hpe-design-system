@@ -49,7 +49,7 @@ For usage instructions, see [HPE Design System design tokens documentation](http
 
 ## Token versions and Figma modes
 
-The `v0` and `v1` token JSON files preserve prior-version values for
+The `v0`, `v1`, and `v2` token JSON files preserve prior-version values for
 Figma consumption. They provide Figma variable modes so designers can choose
 the desired version while the default token values evolve. These files are not
 the version-selection mechanism for npm consumers: other consumers select an

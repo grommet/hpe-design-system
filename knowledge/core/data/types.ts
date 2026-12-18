@@ -170,7 +170,7 @@ export interface ComponentDefinition {
 
 /**
  * A single prop value on a PatternNode.
- * - string  — token reference (e.g. "background-front", "medium") or attribute (e.g. "aside")
+ * - string  — token reference (e.g. "background-surface-tone-1", "medium") or attribute (e.g. "aside")
  * - number  — numeric prop (e.g. line-height multiplier)
  * - boolean — flag prop (e.g. plain: true)
  * - string[] / number[] — ordered list (e.g. Grid columns or pagination step options)

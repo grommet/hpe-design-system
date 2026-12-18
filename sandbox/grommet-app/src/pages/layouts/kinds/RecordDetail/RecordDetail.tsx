@@ -31,11 +31,11 @@ export const RecordDetail: React.FC = () => {
       : ['flex', 'medium'];
   const rows = ['auto'];
   const gap = {
-    xsmall: 'small',
-    small: 'small',
+    xsmall: 'xsmall',
+    small: 'xsmall',
     medium: 'medium',
-    large: 'large',
-    xlarge: 'large',
+    large: 'xlarge',
+    xlarge: 'xlarge',
   };
 
   const areasDefault = [
@@ -59,7 +59,7 @@ export const RecordDetail: React.FC = () => {
     : areasDefault;
 
   return (
-    <Page pad={{ bottom: 'xlarge' }} flex="grow">
+    <Page pad={{ bottom: '3xlarge' }} flex="grow">
       <PageContent>
         <PageHeader
           title="Server group name"

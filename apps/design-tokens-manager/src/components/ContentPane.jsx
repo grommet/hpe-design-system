@@ -16,10 +16,10 @@ export const ContentPane = ({
 }) => {
   return (
     <Box
-      background={contain ? 'background-front' : undefined}
+      background={contain ? 'background-surface-tone-1' : undefined}
       gap="medium"
       pad={contain ? { horizontal: 'medium', vertical: 'medium' } : undefined}
-      round={contain}
+      round={contain ? 'large' : undefined}
       {...rest}
     >
       <Header>

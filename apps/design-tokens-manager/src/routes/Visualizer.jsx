@@ -208,7 +208,7 @@ const Visualizer = () => {
   }, []);
 
   return (
-    <Page kind="full" background="background-back">
+    <Page kind="full">
       <Data
         data={tokensArr}
         properties={{
@@ -233,8 +233,8 @@ const Visualizer = () => {
           <PageContent
             // overflow="auto"
             flex={false}
-            round={{ corner: 'left', size: 'xsmall' }}
-            background="background-front"
+            round={{ corner: 'left', size: 'xlarge' }}
+            background="background-surface-tone-1"
             fill
             gap="medium"
           >

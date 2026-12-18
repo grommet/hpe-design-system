@@ -55,7 +55,7 @@
     "axe-testcafe": "^3.0.0",
     "babel-plugin-styled-components": "^2.4.0",
     "eslint": "catalog:",
-    "grommet-theme-hpe": "catalog:grommet-stable",
+    "grommet-theme-hpe": "catalog:",
     "jsdom": "^26.1.0",
     "start-server-and-test": "^2.1.5",
     "testcafe": "^3.7.7",

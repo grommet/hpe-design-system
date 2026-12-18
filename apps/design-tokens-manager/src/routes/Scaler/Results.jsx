@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: © Hewlett Packard Enterprise Development LP
 // SPDX-License-Identifier: Apache-2.0
 import { useEffect, useState } from 'react';
-import { Box } from 'grommet';
+import { Box, Grid } from 'grommet';
 import { ContentPane, CopyButton } from '../../components';
 import {
   ScaleLayout,
@@ -121,7 +121,7 @@ export const Results = ({
             setOpen={setOpen}
           />
         }
-        fill
+        fill="horizontal"
       >
         <Box gap="large" alignSelf="center">
           <ScaleLayout>
@@ -139,11 +139,16 @@ export const Results = ({
           </ScaleLayout>
         </Box>
       </ContentPane>
-      <Box direction="row" gap="large">
+      <Grid
+        columns={{ count: 'fit', size: ['small', 'max-content'] }}
+        fill="horizontal"
+        gap="small"
+      >
         <ContentPane
+          contain
+          gap="small"
           level={2}
           heading="Spacing sizes"
-          contain
           actions={
             <CopyButton content={tshirtSpacing} tip="Copy spacing values" />
           }
@@ -151,16 +156,17 @@ export const Results = ({
           <SpacingValues values={tshirtSpacing} />
         </ContentPane>
         <ContentPane
+          contain
+          gap="small"
           level={2}
           heading="Content sizes"
-          contain
           actions={
             <CopyButton content={tshirtContent} tip="Copy content sizes" />
           }
         >
           <SpacingValues values={tshirtContent} />
         </ContentPane>
-      </Box>
+      </Grid>
     </Box>
   );
 };

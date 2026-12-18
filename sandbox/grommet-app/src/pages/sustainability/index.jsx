@@ -20,7 +20,7 @@ import ContentPane from '../../components/ContentPane';
 
 function Sustainability() {
   return (
-    <Page pad={{ bottom: 'large' }}>
+    <Page pad={{ bottom: 'xlarge' }}>
       <PageContent>
         <PageHeader
           title="Sustainability Insight Center"
@@ -30,9 +30,9 @@ function Sustainability() {
         <Box gap="medium" animation="fadeIn">
           <Tabs alignControls="start">
             <Tab title="Insights">
-              <Box pad={{ vertical: 'medium' }}>
+              <Box gap="large" pad={{ vertical: 'medium' }}>
                 <SustainabilityInsights />
-                <ContentPane heading="Devices" level={2}>
+                <ContentPane id="devices-table" heading="Devices" level={2} contain="legacy">
                   <Devices />
                 </ContentPane>
               </Box>
@@ -41,7 +41,7 @@ function Sustainability() {
               <Box pad={{ vertical: 'medium' }}>
                 <ContentPane alignSelf="start">
                   <Box gap="medium" align="start" flex={false}>
-                    <Box align="start" gap="xsmall">
+                    <Box align="start" gap="3xsmall">
                       <Heading margin="none" level={2}>
                         No resources to manage
                       </Heading>

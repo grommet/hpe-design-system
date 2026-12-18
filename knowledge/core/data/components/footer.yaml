@@ -28,8 +28,7 @@ usage:
     - Do not include primary navigation in the footer.
 examples:
   - description: Page Footer
-    code:
-      "<Footer pad=\"medium\" background=\"background-front\">\n  <Text size=\"\
+    code: "<Footer pad=\"medium\">\n  <Text size=\"\
       small\" color=\"text-weak\">© 2024 HPE</Text>\n  <Box direction=\"row\" gap=\"\
       medium\">\n    <Anchor label=\"Terms\" href=\"/terms\" size=\"small\" />\n   \
       \ <Anchor label=\"Privacy\" href=\"/privacy\" size=\"small\" />\n  </Box>\n</Footer>"

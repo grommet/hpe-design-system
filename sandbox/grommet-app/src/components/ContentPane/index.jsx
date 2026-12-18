@@ -8,19 +8,20 @@ import { BackgroundContext } from '../../contexts';
 const ContentPane = ({
   actions,
   children,
-  contain: containProp = true,
+  contain: containProp,
   heading,
   level,
   skeleton,
   ...rest
 }) => {
-  const { backgroundBack } = useContext(BackgroundContext);
-  const contain = containProp !== false ? backgroundBack : undefined;
+  const { backgroundBack, modernSurfaces } = useContext(BackgroundContext);
+  const contain = backgroundBack &&
+    (containProp === 'legacy' ? !modernSurfaces : (containProp ?? true));
 
   return (
     <Box
       gap="medium"
-      background={contain ? 'background-front' : undefined}
+      background={contain ? 'background-surface-tone-1' : undefined}
       pad={contain ? { horizontal: 'medium', vertical: 'medium' } : undefined}
       round={contain}
       {...rest}
@@ -46,7 +47,7 @@ const ContentPane = ({
 ContentPane.propTypes = {
   actions: PropTypes.node,
   children: PropTypes.node.isRequired,
-  contain: PropTypes.bool,
+  contain: PropTypes.oneOfType([PropTypes.bool, PropTypes.oneOf(['legacy'])]),
   heading: PropTypes.oneOfType([PropTypes.string, PropTypes.node]),
   level: PropTypes.number,
   skeleton: PropTypes.oneOfType([

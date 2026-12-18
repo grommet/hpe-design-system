@@ -92,7 +92,7 @@ examples:
       {/* A bespoke surface pads itself (pad="medium"); a Card does not — its
           CardBody already carries the inset. Use Card for a self-contained summary
           of one topic (layout-use-card-for-self-contained-peers). */}
-      <Box background="background-front" pad="medium" round="small" gap="small">
+      <Box background="background-surface-tone-1" pad="medium" round="small" gap="small">
         {/* use semantically correct heading level based on context. Level={4} is for example only */}
         <Heading level={4} margin="none">Title</Heading>
         <Text>Content goes here</Text>
@@ -120,8 +120,8 @@ variants:
       summary of a single topic. Use Card (without pad) when the content is a
       scannable, independent summary or needs CardHeader/CardBody/CardFooter.
     example:
-      <Box background="background-front" round="small" elevation="small" pad="medium"
-      gap="small"><Text>Content</Text></Box>
+      <Box background="background-surface-tone-1" round="small" elevation="small"
+      pad="medium" gap="small"><Text>Content</Text></Box>
   - name: scroll-container
     description: Box with overflow='auto' creating a scrollable region of a fixed height.
     when: Lists, panels, or data blocks that should scroll independently of the page.

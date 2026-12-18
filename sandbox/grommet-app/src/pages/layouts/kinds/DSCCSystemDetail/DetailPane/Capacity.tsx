@@ -60,7 +60,7 @@ export const Capacity = () => {
     >
       <Data data={capacityData}>
         <Box gap="medium">
-          <Box gap="xxsmall">
+          <Box gap="5xsmall">
             <Toolbar>
               <ToggleGroup
                 a11yTitle="Choose chart timeframe"
@@ -108,8 +108,8 @@ export const Capacity = () => {
                 y: { property: "used", granularity: "fine" },
               }}
               chart={[
-                { property: "used", type: "line", thickness: "xxsmall" },
-                { property: "total capacity", type: "line", thickness: "xsmall" },
+                { property: "used", type: "line", thickness: "5xsmall" },
+                { property: "total capacity", type: "line", thickness: "3xsmall" },
               ]}
               size="fill"
               guide={{

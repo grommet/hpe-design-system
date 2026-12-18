@@ -387,6 +387,48 @@ export const foundation = [
     ],
   },
   {
+    name: 'Surfaces',
+    render: 'Understanding surfaces',
+    category: 'Color',
+    cardOrder: 4,
+    description: `Understand how surface colors  
+    group, separate, and emphasize content.`,
+    preview: {
+      image: {
+        src: {
+          light: '/foundationImages/foundation-preview-surfaces.svg',
+          dark: '/foundationImages/foundation-preview-surfaces-invert.svg',
+        },
+        alt: 'HPE Understanding Surfaces Preview',
+      },
+    },
+    seoDescription: `Learn how HPE Design System surfaces work: the page, 
+    alternating surface tones, floating layers, and which background design 
+    tokens are not surfaces.`,
+    sections: [
+      'What surfaces are for',
+      'Surface design tokens',
+      'Nesting tones',
+      'What counts as floating',
+      'What is not a surface',
+      'Fills inside a component',
+      'Existing designs',
+    ],
+    relatedContent: ['Color', 'Color pairing'],
+    tags: [
+      'surfaces',
+      'surface tones',
+      'background surface',
+      'background.surface.base',
+      'background.surface.floating',
+      'background.surface.tone.1',
+      'background.surface.tone.2',
+      'floating',
+      'nesting',
+      'elevation',
+    ],
+  },
+  {
     name: 'Color pairing',
     category: 'Color',
     cardOrder: 2,
@@ -422,6 +464,62 @@ export const foundation = [
       'onStrong colors',
       'specialty colors',
       'contrast ratios',
+    ],
+  },
+  {
+    name: 'Designing with surfaces',
+    category: 'Color',
+    cardOrder: 5,
+    description: `Deciding whether content needs visual containment, and which
+    surface color each part of a page takes.`,
+    preview: {
+      image: {
+        src: {
+          light:
+            '/foundationImages/foundation-preview-designing-with-surfaces.svg',
+          dark:
+            '/foundationImages/foundation-preview-designing-with-surfaces-' +
+            'invert.svg',
+        },
+        alt: 'Designing with surfaces preview',
+      },
+    },
+    seoDescription: `Practical guidance for applying surface design tokens:
+    choosing between the page, containers, and floating layers, deciding
+    whether content needs a container, and alternating surface tones.`,
+    sections: [
+      'Applying surfaces',
+      'Deciding whether to contain',
+      'When a container helps',
+      'When nesting deeply',
+      'Common cases',
+      'Tables',
+      'Forms',
+      'Cards and card sets',
+      'Grouping a set',
+      'Reusable components',
+      'Tabs and containment scope',
+      'Applying surfaces by role',
+      'Fixed',
+      'Compositional',
+      'Page examples using surfaces',
+      'Data collection and cards',
+      'Simple form',
+      'Multi-section form',
+      'Data collection with assistant',
+      'Dashboard',
+    ],
+    relatedContent: ['Background colors guidance', 'Color', 'Color pairing'],
+    tags: [
+      'surfaces',
+      'surface tones',
+      'surface tokens',
+      'containers',
+      'containment',
+      'nesting',
+      'cards',
+      'floating layers',
+      'background',
     ],
   },
   {

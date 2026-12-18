@@ -8,7 +8,7 @@ import {
   MetricValue,
   SummaryCard,
 } from '../../../patterns/data-collections';
-import { carbon, formatNumber, surfaceBackground } from './data';
+import { carbon, formatNumber } from './data';
 
 const emissions = { label: 'Emissions', color: 'dataVis-categorical-10' };
 const target = {
@@ -48,7 +48,6 @@ export const CarbonEmissionsCard = ({
     title="Carbon emissions"
     subtitle="Last 7 days"
     detailed={detailed}
-    background={surfaceBackground}
     detail={
       <Box gap="small">
         {/* Y-axis labels are centred on the guides and overhang the chart by

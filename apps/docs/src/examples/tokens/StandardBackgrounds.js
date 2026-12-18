@@ -7,49 +7,43 @@ import { ContentPane } from '../../layouts';
 export const StandardBackgrounds = () => {
   return (
     <Grid columns="medium" gap="medium">
-      <ContentPane background="background-contrast" gap="xsmall">
+      <ContentPane background="background-surface-tone-1" gap="xsmall">
+        <Text weight="bold">Surfaces</Text>
         <Box
           pad="xsmall"
           round="medium"
-          background="background-back"
+          background="background-surface-base"
           width="xlarge"
         >
-          <Text>color.background.back</Text>
+          <Text>color.background.surface.base</Text>
         </Box>
         <Box
           pad="xsmall"
           round="medium"
-          background="background-default"
+          background="background-surface-tone-1"
           width="xlarge"
         >
-          <Text>color.background.default</Text>
+          <Text>color.background.surface.tone.1</Text>
         </Box>
         <Box
           pad="xsmall"
           round="medium"
-          background="background-front"
+          background="background-surface-tone-2"
           width="xlarge"
         >
-          <Text>color.background.front</Text>
+          <Text>color.background.surface.tone.2</Text>
         </Box>
         <Box
           pad="xsmall"
           round="medium"
-          background="background-contrast"
+          background="background-surface-floating"
           width="xlarge"
         >
-          <Text>color.background.contrast</Text>
-        </Box>
-        <Box
-          pad="xsmall"
-          round="medium"
-          background="background-floating"
-          width="xlarge"
-        >
-          <Text>color.background.floating</Text>
+          <Text>color.background.surface.floating</Text>
         </Box>
       </ContentPane>
-      <ContentPane background="background-contrast" gap="xsmall">
+      <ContentPane background="background-surface-tone-1" gap="xsmall">
+        <Text weight="bold">Accent backgrounds</Text>
         <Box
           pad="xsmall"
           round="medium"

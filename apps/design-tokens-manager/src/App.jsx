@@ -24,7 +24,7 @@ function App() {
 
   return (
     <Grommet
-      background="background-back"
+      background="background-surface-base"
       theme={hpe}
       themeMode={darkMode ? 'dark' : 'light'}
       full="min"
@@ -57,7 +57,7 @@ function App() {
               </Nav>
             </Box>
             <Box
-              background="background-back"
+              background="background-surface-base"
               round={{ corner: 'left', size: 'small' }}
               overflow="hidden"
             >

@@ -7,6 +7,7 @@ import {
   BackgroundSwatch,
   BorderSwatch,
   DataVisSwatch,
+  SurfaceSwatch,
   DecorativeSwatch,
   ForegroundSwatch,
   IconSwatch,
@@ -43,11 +44,18 @@ Color expresses brand, guides interaction, and supports accessibility. It shapes
 
 
 ### Backgrounds
-Background colors establish depth, hierarchy, and cognitive grouping. Products typically begin with `color.background.back` as the base, then layer surfaces using `color.background.front` and `color.background.floating` to convey elevation. Use contrast background tokens to separate dense regions, preferring contrast backgrounds over borders in tight layouts to reduce visual noise.
-
-For more direction on how to use background colors, see [background colors guidance](/foundation/background-colors-guidance).
+Background colors fill a region. They establish structure, generate hierarchy, carry meaning, and may draw a user's attention. Every background token is doing one of those jobs. The "role" segment in the token name says which: `color.background.surface.base` is a structural plane, `color.background.critical` carries meaning, `color.background.selected.primary` marks a state.
 
 <BackgroundSwatch />
+
+- Some backgrounds have particular text and icon pairings, see [color pairing](/foundation/color-pairing).
+- Use a semantic background only where it genuinely carries that meaning. Where you want emphasis without asserting a state, reach for an [accent](#accent).
+
+#### Surfaces
+
+Surface colors paint the backgrounds of an interface: the page itself, the containers on it, and floating layers that open over it. There are four surface tokens. `background.surface.base` is the page, and `background.surface.floating` is for floating layers such as menus and drawers. The two tones, `background.surface.tone.1` and `background.surface.tone.2`, are applied to containers that need grouping, separating or emphasizing.
+
+<SurfaceSwatch />
 
 #### Overlay
 

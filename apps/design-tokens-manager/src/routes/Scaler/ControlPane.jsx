@@ -32,11 +32,11 @@ export const ControlPane = ({
 
   return (
     <Box
-      background="background-front"
+      background="background-surface-tone-1"
       flex={false}
       gap="medium"
       pad="medium"
-      round="medium"
+      round="large"
       {...rest}
     >
       <Heading level={2} margin="none">

@@ -12,19 +12,22 @@ import {
   Microphone,
   NewWindow,
 } from '@hpe-design/icons-grommet';
-import { SupportingContext } from '../contexts/SupportingContext';
+import { BackgroundContext, SupportingContext } from '../contexts';
 
-const UserMessage = ({ message }) => (
-  <Box
-    flex={false}
-    alignSelf="end"
-    background="background-front"
-    round="small"
-    pad="small"
-  >
-    <Text>{message}</Text>
-  </Box>
-);
+const UserMessage = ({ message }) => {
+  const { modernSurfaces } = useContext(BackgroundContext);
+  return (
+    <Box
+      flex={false}
+      alignSelf="end"
+      background={modernSurfaces ? 'background-surface-tone-2' : 'background-front'}
+      round="medium"
+      pad="xsmall"
+    >
+      <Text>{message}</Text>
+    </Box>
+  );
+};
 
 const ResponseMessage = ({ message }) => (
   <Box flex={false} alignSelf="start">
@@ -33,13 +36,13 @@ const ResponseMessage = ({ message }) => (
 );
 
 const Solution = ({ title, description, count = 1 }) => (
-  <Box gap="xsmall" flex={false}>
+  <Box gap="3xsmall" flex={false}>
     <Text size="xsmall">Solution {count}</Text>
     <Box
       alignSelf="start"
       background="background-info"
-      round="small"
-      pad="small"
+      round="medium"
+      pad="xsmall"
     >
       <Text weight={500} color="text-strong" size="small">
         {title}
@@ -54,9 +57,9 @@ const AgentWorking = () => (
     alignSelf="start"
     align="center"
     direction="row"
-    gap="small"
+    gap="xsmall"
     round
-    pad={{ vertical: 'small', horizontal: 'medium' }}
+    pad={{ vertical: 'xsmall', horizontal: 'medium' }}
     background="background-info"
     flex={false}
   >
@@ -68,6 +71,7 @@ const AgentWorking = () => (
 );
 export const Chat = () => {
   const { setShowSupporting } = useContext(SupportingContext);
+  const { modernSurfaces } = useContext(BackgroundContext);
   const scrollRef = React.useRef<any>(null);
 
   useEffect(() => {
@@ -77,7 +81,7 @@ export const Chat = () => {
   }, []);
   return (
     <Box
-      background="background-back"
+      background={modernSurfaces ? 'background-surface-tone-1' : 'background-back'}
       width="medium"
       flex={false}
       // fill="vertical"
@@ -87,10 +91,10 @@ export const Chat = () => {
       <Box
         direction="row"
         justify="between"
-        pad={{ start: 'medium', vertical: 'small', end: 'xsmall' }}
+        pad={{ start: 'medium', vertical: 'xsmall', end: '3xsmall' }}
         // flex={false}
       >
-        <Box direction="row" align="center" gap="small">
+        <Box direction="row" align="center" gap="xsmall">
           <AIGenFill />
           <Text size="large" weight={500} color="text-strong">
             GreenLake Intelligence
@@ -105,7 +109,7 @@ export const Chat = () => {
       <Box
         ref={scrollRef}
         overflow="auto"
-        pad={{ horizontal: 'small' }}
+        pad={{ horizontal: 'xsmall' }}
         gap="medium"
         flex
       >
@@ -124,11 +128,11 @@ export const Chat = () => {
         <AgentWorking />
       </Box>
       {/* footer */}
-      <Box flex={false} pad="small">
+      <Box flex={false} pad="xsmall">
         <Box
-          background="background-front"
-          round="small"
-          pad="xsmall"
+          background={modernSurfaces ? 'background-surface-tone-2' : 'background-front'}
+          round="medium"
+          pad="3xsmall"
           elevation="small"
         >
           <TextArea

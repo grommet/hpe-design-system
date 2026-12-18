@@ -11,6 +11,7 @@ import {
   Tabs,
 } from 'grommet';
 import ContentPane from '../../../../components/ContentPane';
+import { BackgroundContext } from '../../../../contexts';
 import { DataView } from './DataView';
 import { CollectionMenu } from './CollectionMenu';
 import { PageActions } from './PageActions';
@@ -65,11 +66,11 @@ const reponsiveGrid = (size: ResponsiveBreakpointType) => {
     xlarge: ['auto', 'flex'],
   };
   const gap = {
-    xsmall: 'small',
-    small: 'small',
+    xsmall: 'xsmall',
+    small: 'xsmall',
     medium: 'medium',
     large: 'medium',
-    xlarge: 'large',
+    xlarge: 'xlarge',
   };
 
   return {
@@ -83,6 +84,7 @@ export const Collection = ({ ...rest }) => {
   const [dataSet, setDataSet] = React.useState(defaultPrivate);
   const [tableColumns, setTableColumns] = React.useState(privateCloudColumns);
   const breakpoint = useContext(ResponsiveContext);
+  const { modernSurfaces } = useContext(BackgroundContext);
 
   // Set the default data set based on the cloud type
   useEffect(() => {
@@ -135,17 +137,18 @@ export const Collection = ({ ...rest }) => {
         level={2}
         actions={undefined}
         skeleton={undefined}
-        round="small"
+        round="medium"
         contain={!compactMenu}
       >
         {collectionMenu}
       </ContentPane>
       <ContentPane
+        contain="legacy"
         heading={dataSet.name}
         level={2}
         actions={undefined}
         skeleton={undefined}
-        round="small"
+        round={modernSurfaces ? undefined : 'medium'}
       >
         <DataView data={dataSet.data} columns={responsiveColumns} />
       </ContentPane>
@@ -153,7 +156,7 @@ export const Collection = ({ ...rest }) => {
   );
 
   return (
-    <Page pad={{ bottom: 'xlarge' }} {...rest}>
+    <Page pad={{ bottom: '3xlarge' }} {...rest}>
       <PageContent>
         <PageHeader
           title="Virtual Machines"

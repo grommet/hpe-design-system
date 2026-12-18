@@ -94,6 +94,22 @@ export const Example = ({
   else if (bestPractice) ExampleContainer = DoDontContainer;
   else ExampleContainer = Container;
 
+  // The controls bar below the example holds resource links and, unless the
+  // responsive controls above the example already provide it, the fullscreen
+  // button. Only show the bar when it has something in it.
+  const showExampleControls =
+    !bestPractice &&
+    !!(designer || docs || figma || guidance || screenContainer || template) &&
+    !!(
+      designer ||
+      docs ||
+      figma ||
+      grommetSource ||
+      guidance ||
+      horizontalLayout ||
+      !showResponsiveControls
+    );
+
   // These props control the styling of the example within the overall example
   // container
   const containerProps = {
@@ -103,6 +119,7 @@ export const Example = ({
     docs,
     figma,
     guidance,
+    hasControls: showExampleControls,
     height,
     horizontalLayout,
     pad,
@@ -175,20 +192,19 @@ export const Example = ({
     }
   } else viewPort = undefined;
 
-  const exampleControls = !bestPractice &&
-    (designer || docs || figma || guidance || screenContainer || template) && (
-      <ExampleControls
-        componentName={componentName}
-        designer={designer}
-        docs={docs}
-        figma={figma}
-        grommetSource={grommetSource}
-        guidance={guidance}
-        horizontalLayout={horizontalLayout}
-        setFullscreen={value => setFullscreen(value)}
-        showResponsiveControls={showResponsiveControls}
-      />
-    );
+  const exampleControls = showExampleControls && (
+    <ExampleControls
+      componentName={componentName}
+      designer={designer}
+      docs={docs}
+      figma={figma}
+      grommetSource={grommetSource}
+      guidance={guidance}
+      horizontalLayout={horizontalLayout}
+      setFullscreen={value => setFullscreen(value)}
+      showResponsiveControls={showResponsiveControls}
+    />
+  );
 
   // when Layer is open, we remove the inline Example to avoid
   // repeat id tags that may impede interactivity of inputs
@@ -196,7 +212,7 @@ export const Example = ({
     <ExampleContainer
       as="section"
       {...containerProps}
-      background={!plain ? 'background-back' : undefined}
+      background={!plain ? 'background-surface-base' : undefined}
       // using "border" treatement to create separation from page background
       // a rare case when border is used to define page sections
       border={
@@ -231,7 +247,7 @@ export const Example = ({
           value={{
             ...(scaledTheme || theme),
             /* prevent theme from overriding the desired background color */
-            background: 'background-front',
+            background: 'background-surface-base',
           }}
         >
           <ResponsiveContext.Provider value={viewPort}>
@@ -313,7 +329,7 @@ export const Example = ({
           }}
         >
           <Layer full>
-            <Box fill background="background-back">
+            <Box fill background="background-surface-base">
               <Box
                 direction="row"
                 justify={

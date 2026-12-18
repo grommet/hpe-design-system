@@ -13,9 +13,14 @@ for (let index = 0; index < 20; index += 1) {
 
 const skeleton = {
   animation: skeletonAnimation,
+  // Skeleton color decision: https://github.com/grommet/hpe-design-system/issues/6680
   colors: {
-    dark: ['inherit', 'background-front', 'background-back'],
-    light: ['inherit', 'background-front', 'background-back'],
+    dark: ['inherit', 'background-surface-tone-1', 'background-surface-tone-2'],
+    light: [
+      'inherit',
+      'background-surface-tone-1',
+      'background-surface-tone-2',
+    ],
   },
   depth: 3,
   message: { start: 'Loading...', end: 'Ready' },
