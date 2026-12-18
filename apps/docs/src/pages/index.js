@@ -68,7 +68,7 @@ const Index = () => {
     <>
       <Meta title={title} description={pageDetails.seoDescription} />
       <Hero bgImage={bgImage}>
-        <AppHeader />
+        <AppHeader pad="none" />
         <Intro>
           <Box
             margin="large"
