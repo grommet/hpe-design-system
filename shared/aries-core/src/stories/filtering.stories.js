@@ -21,9 +21,6 @@ export default meta;
 
 export const FilterCards = {
   render: () => <FilteringCards />,
-  // The default cards rely on the v9 alpha surface tokens, which the workspace
-  // catalog pins and the "stable" theme source loads.
-  globals: { themeSource: 'stable' },
   parameters: {
     docs: {
       source: {

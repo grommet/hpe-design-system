@@ -37,7 +37,7 @@ export const ContentLayout = {
       },
     },
     layout: 'fullscreen',
-    background: 'background-back',
+    background: 'background-surface-base',
   },
 };
 

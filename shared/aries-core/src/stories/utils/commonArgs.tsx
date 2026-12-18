@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
 import { colors, hpe } from 'grommet-theme-hpe';
+import { hpe as hpeV9 } from 'grommet-theme-hpe-v9';
 import * as Icons from '@hpe-design/icons-grommet';
 import { ThemeType } from 'grommet';
 
@@ -19,7 +20,14 @@ interface ArgType {
   action?: string;
 }
 
-export const backgroundColors: string[] = Object.keys(colors)
+export const backgroundColors: string[] = [
+  ...new Set([
+    ...Object.keys(colors),
+    ...Object.keys((hpeV9 as ThemeType).global?.colors ?? {}).filter(key =>
+      key.startsWith('background-surface-'),
+    ),
+  ]),
+]
   .filter(key => key.split('-')[0] === 'background')
   .sort();
 

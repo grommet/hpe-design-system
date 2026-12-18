@@ -2,15 +2,13 @@
 // SPDX-License-Identifier: Apache-2.0
 import React from 'react';
 import { Grommet, Box } from 'grommet';
-import { hpe as hpeStable } from 'grommet-theme-hpe';
-import { hpe as hpeV5 } from 'grommet-theme-hpe-v5';
-import { hpe as hpeV6 } from 'grommet-theme-hpe-v6';
-import { hpe as hpeV8 } from 'grommet-theme-hpe-v8';
 import { useThemePreview } from '@shared/hooks';
 import { useIsDarkMode } from './darkModeHooks';
+import { themes, withSurfaceFallbacks } from './themes.mjs';
 
 const isStorybookDev = process.env.NODE_ENV !== 'production';
 const themeSourceItems = [
+  { value: 'v9', title: 'v3 hpe-design-tokens (v9 grommet-theme-hpe)' },
   { value: 'v8', title: 'v2 hpe-design-tokens (v8 grommet-theme-hpe)' },
   { value: 'v6', title: 'v1 hpe-design-tokens (v6 grommet-theme-hpe)' },
   { value: 'v5', title: 'v0 hpe-design-tokens (v5 grommet-theme-hpe)' },
@@ -31,18 +29,14 @@ export default {
     (Story, context) => {
       const isDark = useIsDarkMode();
       const { theme: hpeThemePreview } = useThemePreview();
+      const localTheme = React.useMemo(
+        () => withSurfaceFallbacks(hpeThemePreview),
+        [hpeThemePreview],
+      );
       const selectedTheme =
-        context.globals.themeSource === 'v8'
-          ? hpeV8
-          : context.globals.themeSource === 'v6'
-          ? hpeV6
-          : context.globals.themeSource === 'v5'
-          ? hpeV5
-          : context.globals.themeSource === 'stable'
-          ? hpeStable
-          : context.globals.themeSource === 'local' && isStorybookDev
-          ? hpeThemePreview
-          : hpeV8;
+        context.globals.themeSource === 'local' && isStorybookDev
+          ? localTheme
+          : themes[context.globals.themeSource] || themes.v8;
 
       const mode = isDark ? 'dark' : 'light';
 

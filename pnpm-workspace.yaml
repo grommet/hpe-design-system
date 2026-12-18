@@ -22,6 +22,10 @@ catalog:
   grommet: ^2.60.0
   grommet-icons: ^4.14.0
   grommet-theme-hpe: 9.0.0-alpha.6
+  grommet-theme-hpe-v5: npm:grommet-theme-hpe@5.8.0
+  grommet-theme-hpe-v6: npm:grommet-theme-hpe@^6.5.1
+  grommet-theme-hpe-v8: npm:grommet-theme-hpe@^8.2.0
+  grommet-theme-hpe-v9: npm:grommet-theme-hpe@9.0.0-alpha.6
   hpe-design-tokens: 3.0.0-alpha.42
   prettier: ^3.10.3
   prop-types: ^15.8.1
@@ -42,5 +46,7 @@ catalogs:
     grommet-theme-hpe: ^7.0.2
   grommet-theme-hpe-v8:
     grommet-theme-hpe: ^8.1.4
+  grommet-theme-hpe-v9:
+    grommet-theme-hpe: ^9.0.0-alpha.6
 onlyBuiltDependencies:
   - grommet-theme-hpe

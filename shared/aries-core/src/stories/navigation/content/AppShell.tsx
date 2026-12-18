@@ -51,7 +51,7 @@ export const AppShell = ({
         gridArea="nav"
         as="aside"
         aria-label="navigation"
-        background="background-front"
+        background="background-surface-tone-1"
       >
         {navigationMenu}
       </Box>
@@ -62,13 +62,13 @@ export const AppShell = ({
         setActiveItem={setActiveItem}
         contextControlRefs={contextControlRefs}
       />
-      <Main gridArea="main" background="background-back" round={mainRound}>
+      <Main gridArea="main" round={mainRound}>
         {mainContent}
       </Main>
       <ContextPane
         gridArea="context-pane"
         as="aside"
-        background="background-front"
+        background="background-surface-tone-1"
         title={contextContent || ''}
         contextContent={contextContent}
         setContextContent={setContextContent}

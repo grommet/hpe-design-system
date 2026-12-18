@@ -25,7 +25,7 @@ const meta = {
     skeleton: skeletonArg,
   },
   globals: {
-    background: { value: 'background-back' },
+    background: { value: 'background-surface-base' },
   },
 };
 
@@ -49,7 +49,7 @@ export const NavigationHeader: Story = {
     </Header>
   ),
   args: {
-    background: 'background-front',
+    background: 'background-surface-tone-1',
     border: false,
     direction: undefined,
     height: undefined,

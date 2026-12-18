@@ -20,7 +20,7 @@ const meta = {
     pad: padArg,
     background: {
       control: { type: 'select' },
-      options: ['background-back', 'background-default'],
+      options: ['background-surface-base', 'background-default'],
     },
     align: alignArg,
     border: borderArg,
@@ -42,7 +42,7 @@ export const BasicMain: Story = {
   ),
   args: {
     align: undefined,
-    background: 'background-back',
+    background: 'background-surface-base',
     border: false,
     flex: true,
     gap: undefined,

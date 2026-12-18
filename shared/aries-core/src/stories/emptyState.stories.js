@@ -43,7 +43,7 @@ export const Card = {
   render: () => <CardEmptyState />,
   parameters: {
     layout: 'fullscreen',
-    background: 'background-back',
+    background: 'background-surface-base',
     docs: {
       source: {
         code: CardEmptyStateSource,

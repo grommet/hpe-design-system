@@ -69,7 +69,7 @@ export const PageBanner = {
       },
     },
     layout: 'fullscreen',
-    background: 'background-back',
+    background: 'background-surface-base',
   },
 };
 
@@ -87,7 +87,7 @@ export const Promotion = {
       },
     },
     layout: 'fullscreen',
-    background: 'background-back',
+    background: 'background-surface-base',
   },
 };
 
