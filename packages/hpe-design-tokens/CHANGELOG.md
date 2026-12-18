@@ -1,5 +1,46 @@
 # hpe-design-tokens
 
+## 3.0.0
+
+Introduced design tokens supporting the "Landmark Surface aesthetic." Surfaces, a set of four background design tokens for the page, the containers on it, and the layers that float above it.
+
+Surfaces are chosen by role, not by level or color. To learn the model, read [Understanding surfaces](https://design-system.hpe.design/foundation/surfaces). For how to apply it, read [Designing with surfaces](https://design-system.hpe.design/foundation/designing-with-surfaces).
+
+**Why this is a major version**
+
+Adopting surfaces introduces a new aesthetic, materially changing the look and feel of a product. No breaking changes are introduced. No tokens have been removed or renamed, and no existing color design token changes value. [Design token versioning](https://design-system.hpe.design/design-tokens/versioning#semantic-versioning) explains how versions are chosen.
+
+### Minor Changes
+
+Surface (new collection)
+
+- Added `color.background.surface.base` with value `color.surface.10`.
+- Added `color.background.surface.tone.1` with value `color.surface.30`.
+- Added `color.background.surface.tone.2` with value `color.surface.20`.
+- Added `color.background.surface.floating` with value `color.surface.20`.
+
+Color (light)
+
+- Added `color.surface.10` with value `base.color.white.100`.
+- Added `color.surface.20` with value `base.color.white.100`.
+- Added `color.surface.30` with value `base.color.grey.50`.
+- Updated the descriptions of `color.background.back`, `color.background.front`, `color.background.floating`, and `color.background.default`. Values unchanged.
+
+Color (dark)
+
+- Added `color.surface.10` with value `base.color.grey.1300`.
+- Added `color.surface.20` with value `base.color.grey.1200`.
+- Added `color.surface.30` with value `base.color.grey.1000`.
+- - Updated the descriptions of `color.background.back`, `color.background.front`, `color.background.floating`, and `color.background.default`. Values unchanged.
+
+Components
+
+- Changed `drop.default.background` reference from `color.background.floating` to `color.background.surface.floating`.
+- Changed `switch.default.control.handle.{rest, hover, selected, selected.hover}.background` reference from `color.background.floating` to `color.background.surface.floating`.
+
+See the [change inventory](https://github.com/grommet/hpe-design-system/issues/6469#issuecomment-5301243833) for design decisions and rationale for each change.
+
+
 ## 2.5.0
 
 ### Minor Changes
