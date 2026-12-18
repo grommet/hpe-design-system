@@ -7390,7 +7390,7 @@ packages:
       styled-components: ^5.1.0 || ^6.0.0
 
   grommet@https://github.com/grommet/grommet/tarball/stable:
-    resolution: {integrity: sha512-+ul2XE+OPu3bxusD08BdpHdRaWLCPqhWRIM7JMSIrNOS+aUnovDcQEynSVfDQ6lmLaZlPfVFtpRzcXFLybIGbQ==, tarball: https://github.com/grommet/grommet/tarball/stable}
+    resolution: {integrity: sha512-Afham/NyL/zyAOWkHADBrwRlnAWH3zc81ie1OPT7MDe/BCZo9NKgnqbheATmfradgaNT7oE5PLTiJnJQ7afiYA==, tarball: https://github.com/grommet/grommet/tarball/stable}
     version: 2.59.0
     engines: {node: '>= 16'}
     peerDependencies:
