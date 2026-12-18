@@ -10,6 +10,7 @@ import {
   checkKnowledgeChangeset,
   compareKnowledgeArtifacts,
   namesKnowledgePackage,
+  restoreHistoricalGrommetArchive,
 } from '../../../scripts/validate-knowledge-changeset';
 
 const directories: string[] = [];
@@ -69,6 +70,30 @@ afterEach(async () => {
 });
 
 describe('knowledge-agent Changeset guard', () => {
+  it('restores only the matching historical Grommet archive location', () => {
+    const stable = 'https://github.com/grommet/grommet/tarball/stable';
+    const commit =
+      'https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033';
+    const integrity =
+      'sha512-Afham/NyL/zyAOWkHADBrwRlnAWH3zc81ie1OPT7MDe/BCZo9NKgnqbheATmfradgaNT7oE5PLTiJnJQ7afiYA==';
+    const lockfile = `catalog: ${stable}
+packages:
+  grommet@${stable}:
+    resolution: {integrity: ${integrity}, tarball: ${stable}}
+`;
+    expect(restoreHistoricalGrommetArchive(lockfile)).toBe(
+      lockfile.replace(`tarball: ${stable}`, `tarball: ${commit}`),
+    );
+    const windowsLockfile = lockfile.replaceAll('\n', '\r\n');
+    expect(restoreHistoricalGrommetArchive(windowsLockfile)).toBe(
+      windowsLockfile.replace(`tarball: ${stable}`, `tarball: ${commit}`),
+    );
+    const differentIntegrity = lockfile.replace(integrity, 'sha512-different');
+    expect(restoreHistoricalGrommetArchive(differentIntegrity)).toBe(
+      differentIntegrity,
+    );
+  });
+
   it('requires package frontmatter and a nonempty summary', () => {
     expect(namesKnowledgePackage(changeset)).toBe(true);
     expect(
