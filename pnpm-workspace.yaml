@@ -33,7 +33,8 @@ catalog:
   vite: ^8.4.2
 catalogs:
   grommet-stable:
-    grommet: https://github.com/grommet/grommet/tarball/stable
+    # Pin the stable branch commit so frozen installs are reproducible.
+    grommet: https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033
     grommet-icons: https://github.com/grommet/grommet-icons/tarball/stable
     grommet-theme-hpe: github:grommet/grommet-theme-hpe#stable
   grommet-theme-hpe-v6:

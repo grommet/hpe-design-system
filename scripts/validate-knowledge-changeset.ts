@@ -105,6 +105,20 @@ export function compareKnowledgeArtifacts(
     .sort();
 }
 
+export function restoreHistoricalGrommetArchive(lockfile: string): string {
+  const stable = 'https://github.com/grommet/grommet/tarball/stable';
+  const commit =
+    'https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033';
+  const integrity =
+    'sha512-Afham/NyL/zyAOWkHADBrwRlnAWH3zc81ie1OPT7MDe/BCZo9NKgnqbheATmfradgaNT7oE5PLTiJnJQ7afiYA==';
+  const newline = lockfile.includes('\r\n') ? '\r\n' : '\n';
+  const entry = `  grommet@${stable}:${newline}    resolution: {integrity: ${integrity}, tarball: ${stable}}`;
+  return lockfile.replace(
+    entry,
+    `  grommet@${stable}:${newline}    resolution: {integrity: ${integrity}, tarball: ${commit}}`,
+  );
+}
+
 function compareBuilds(root: string, base: string, head: string): string[] {
   const temporary = fs.mkdtempSync(
     path.join(os.tmpdir(), 'knowledge-changeset-'),
@@ -122,6 +136,13 @@ function compareBuilds(root: string, base: string, head: string): string[] {
         stdio: 'pipe',
       });
       try {
+        if (index === 0) {
+          // Restore the original archive location without changing its integrity.
+          const lockfile = path.join(checkout, 'pnpm-lock.yaml');
+          const contents = fs.readFileSync(lockfile, 'utf8');
+          const restored = restoreHistoricalGrommetArchive(contents);
+          if (restored !== contents) fs.writeFileSync(lockfile, restored);
+        }
         execFileSync(
           'pnpm',
           ['install', '--frozen-lockfile', '--ignore-scripts'],
