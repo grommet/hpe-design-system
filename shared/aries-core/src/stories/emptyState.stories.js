@@ -60,6 +60,7 @@ export const Card = {
 export const EmptyState = {
   render: () => <EmptyStateExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: EmptyStateExampleSource,
@@ -76,6 +77,7 @@ export const EmptyState = {
 export const ErrorManagement = {
   render: () => <ErrorManagementEmptyState />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: ErrorManagementEmptyStateSource,
@@ -92,6 +94,7 @@ export const ErrorManagement = {
 export const Layer = {
   render: () => <LayerEmptyState />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: LayerEmptyStateSource,
@@ -108,6 +111,7 @@ export const Layer = {
 export const Page = {
   render: () => <PageEmptyState />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: PageEmptyStateSource,

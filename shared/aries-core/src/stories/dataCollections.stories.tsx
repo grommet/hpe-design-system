@@ -19,6 +19,7 @@ type Story = StoryObj<typeof meta>;
 export const Devices = {
   render: () => <DevicesCollection />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: DevicesCollectionSource,

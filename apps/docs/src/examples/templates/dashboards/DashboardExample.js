@@ -20,7 +20,7 @@ export const DashboardExample = () => {
     <UserContext.Provider value={contextValue}>
       <GlobalHeader />
       <Main>
-        <Page background="background-back">
+        <Page background="background-surface-base">
           <Box overflow="auto">
             <PageContent>
               <Box flex={false}>

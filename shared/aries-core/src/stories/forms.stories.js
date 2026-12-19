@@ -38,6 +38,7 @@ export default meta;
 export const ChangePassword = {
   render: () => <ChangePasswordExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: ChangePasswordExampleSource,
@@ -70,6 +71,7 @@ export const CharacterCounter = {
 export const Customize = {
   render: () => <CustomizeExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: CustomizeExampleSource,
@@ -86,6 +88,7 @@ export const Customize = {
 export const RequiredFields = {
   render: () => <RequiredFieldsExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: RequiredFieldsExampleSource,
@@ -102,6 +105,7 @@ export const RequiredFields = {
 export const Pay = {
   render: () => <PayExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: PayExampleSource,
@@ -118,6 +122,7 @@ export const Pay = {
 export const Settings = {
   render: () => <SettingsExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: SettingsExampleSource,
@@ -134,6 +139,7 @@ export const Settings = {
 export const Shipping = {
   render: () => <ShippingExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: ShippingExampleSource,
@@ -150,6 +156,7 @@ export const Shipping = {
 export const SignIn = {
   render: () => <SignInExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: SignInExampleSource,
@@ -166,6 +173,7 @@ export const SignIn = {
 export const SignUp = {
   render: () => <SignUpExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: SignUpExampleSource,
@@ -182,6 +190,7 @@ export const SignUp = {
 export const SimpleSignUp = {
   render: () => <SimpleSignUpExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: SimpleSignUpExampleSource,
@@ -198,6 +207,7 @@ export const SimpleSignUp = {
 export const SingleFormField = {
   render: () => <SingleFormFieldExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: SingleFormFieldExampleSource,
@@ -214,6 +224,7 @@ export const SingleFormField = {
 export const Sort = {
   render: () => <SortExample />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: SortExampleSource,

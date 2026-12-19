@@ -13,6 +13,7 @@ export const appContainer = {
 
 export const AppContainer = ({ ...rest }) => (
   <Box
+    background="background-surface-base"
     gap={appContainer.gap}
     height={{ min: '100%' }}
     width={appContainer.width}

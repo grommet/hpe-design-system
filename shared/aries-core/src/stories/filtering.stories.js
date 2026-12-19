@@ -22,6 +22,7 @@ export default meta;
 export const FilterCards = {
   render: () => <FilteringCards />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: FilteringCardsSource,
@@ -38,6 +39,7 @@ export const FilterCards = {
 export const FilterTable = {
   render: () => <FilteringTable />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: FilteringTableSource,
@@ -54,6 +56,7 @@ export const FilterTable = {
 export const FilterLists = {
   render: () => <FilteringLists />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: FilteringListsSource,
@@ -70,6 +73,7 @@ export const FilterLists = {
 export const QuickFilter = {
   render: () => <QuickFilterToolbar />,
   parameters: {
+    background: 'background-surface-base',
     docs: {
       source: {
         code: QuickFilterToolbarSource,

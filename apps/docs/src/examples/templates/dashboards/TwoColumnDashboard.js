@@ -24,7 +24,7 @@ import {
 } from './content';
 
 export const TwoColumnDashboard = () => (
-  <AppContainer background="background-back">
+  <AppContainer background="background-surface-base">
     <ContentArea title="Global Header" />
     <Main>
       <Page pad={{ bottom: '3xlarge' }}>
