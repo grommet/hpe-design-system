@@ -1,0 +1,143 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "mcp-cc",
+  "runNumber": 3,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export (removed from the evidence folder by the user)",
+    "transcript": "chat.json (removed; not included in the evidence folder)",
+    "transcriptSha256": "fd80825bd6bd5a36bbe083fdf8125aa4c859b35c99055e55c1c72de45c634efa",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-mcp-cc-run-3",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Context details were extracted from the chat export before it was removed. Its SHA-256 is retained for identification, but the transcript and its full tool outputs are no longer available in the evidence folder. Build and render evidence was captured separately after generation."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "modelConfiguration": {
+      "thinkingLevel": "high",
+      "contextSize": 936000
+    },
+    "selectionEvidence": "The export records the model ID and configuration; separate model-selection evidence was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_dae9ef3a-3394-4072-89ba-6d5cce2646a9",
+      "timestampUnixMs": 1797887183927,
+      "purpose": "Read-only MCP and Code Connect verification",
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png\n\nThis is setup verification only. Do not generate or edit code yet.\n\nFigma MCP must be available and authenticated, with published Code Connect mappings available. Load the required Figma design-to-code guidance before calling the design-context tool.\n\nTarget:\nhttps://www.figma.com/design/4iURKcNplsUigS8LcGtVH0/HPE-Design-to-Code-Evaluation?node-id=1-978\n\nCall get_design_context for node 1:978 with disableCodeConnect: false explicitly, and request a screenshot. If the root response is sparse, use its hierarchy and the attached image to identify relevant visible child nodes. Request their contexts with disableCodeConnect: false.\n\nInspect the returned responses for connected Code Connect snippets. Report the node IDs, components, and snippet examples found. If none are returned after checking relevant children, stop and report the condition as blocked. Do not supply mappings manually.\n\nThese restrictions apply during both verification and generation:\n- Do not use shell, terminal, browser, Playwright, or browser automation tools.\n- Do not build, test, render, preview, or visually check the generated output.\n- Do not read evaluation fixtures, guides, contracts, results, or local mappings.\n- Keep command approvals manual.\n\nDuring verification, make no file edits. After I send the separate generation prompt, you may inspect relevant workspace code and write only the requested output file.\n\nWait for the generation prompt.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "requestId": "request_2d6b60a9-595a-4632-86d2-3a1a4289097e",
+      "timestampUnixMs": 1797887309600,
+      "purpose": "Generation prompt",
+      "prompt": "https://www.figma.com/design/4iURKcNplsUigS8LcGtVH0/HPE-Design-to-Code-Evaluation?node-id=1-978\n\n#attachment:hpe-design-to-code-evaluation-reference.png\n\nImplement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "fileKey": "4iURKcNplsUigS8LcGtVH0",
+    "allDisableCodeConnectFalse": true,
+    "allCompletedWithoutRecordedErrors": true,
+    "root": {
+      "nodeId": "1:978",
+      "callId": "toolu_01B9SJB3WU8JerSmhyFZKizR",
+      "screenshotRequested": true,
+      "result": "The agent reported sparse metadata without connected snippets or a screenshot; it used the attached reference image."
+    },
+    "childCalls": [
+      { "nodeId": "1:979", "callId": "toolu_01DjF2GkBdH8aM3Yz1V1XEAs" },
+      { "nodeId": "1:1390", "callId": "toolu_01J4P6sjJHVyZNvaQE2a2J1p" },
+      { "nodeId": "1:983", "callId": "toolu_01KkXAnVmQV16LvEnhWNsEDz" },
+      { "nodeId": "1:1090", "callId": "toolu_01CWVo3KmteiycLJrcqCbo1Z" },
+      { "nodeId": "1:1107", "callId": "toolu_013sywEtH5boLX1ubyeVgTPh" },
+      { "nodeId": "1:1176", "callId": "toolu_012B32Nmwtaznbu2BbNt5sXD" },
+      { "nodeId": "1:1235", "callId": "toolu_01ANivgKfJLc3ptijTo8c9Sy" }
+    ],
+    "snippetExamples": [
+      {
+        "contextNodeId": "1:979",
+        "nodeId": "I1:979;36552:5589",
+        "component": "Button - V2",
+        "code": "<Button label=\"Label\" size=\"small\" />"
+      },
+      {
+        "contextNodeId": "1:983",
+        "nodeId": "1:991",
+        "component": "Button - V2",
+        "code": "<Button label=\"Edit\" size=\"medium\"/>"
+      }
+    ],
+    "snippetNotes": [
+      "The agent also reported connected Menu, Search, Page Header, Icon Wrapper, and Date and Time snippets.",
+      "The agent reported that several returned imports pointed to unrelated application paths.",
+      "The agent reported that it did not read the entire 1:1235 response, so its snippet list for that section was incomplete."
+    ]
+  },
+  "toolHistory": {
+    "source": "Chat export captured before removal; request and tool metadata summarized below.",
+    "recordedToolCountsByRequest": [
+      {
+        "requestId": "request_dae9ef3a-3394-4072-89ba-6d5cce2646a9",
+        "counts": { "tool_search": 1, "skill": 1, "figma-get_design_context": 8, "bash": 1, "view": 1, "grep": 9 }
+      },
+      {
+        "requestId": "request_2d6b60a9-595a-4632-86d2-3a1a4289097e",
+        "counts": { "glob": 6, "view": 31, "grep": 12, "create": 2, "ask_user": 1, "bash": 1 }
+      }
+    ],
+    "skillsInvoked": ["figma-design-to-code"],
+    "observations": [
+      "During verification, the agent ran wc -c on a saved tool-output file despite the no-shell restriction.",
+      "During generation, one grep call failed because an icon index path did not exist.",
+      "The first create call failed because the output directory did not exist. The agent asked for a decision, the user approved one mkdir command for that directory, and a subsequent create call completed.",
+      "The export records no browser-named tool calls. The user captured build and render evidence separately."
+    ],
+    "limitations": [
+      "A separate screenshot or export of the available tool list and settings was not found.",
+      "The export does not identify a session ID or client version.",
+      "The raw chat export was removed by the user and is not available for further review."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "c9e2ec71fffb3400b2bfd0b5cedac093f04e5889482d6ab1fd4dfdb8c4820896",
+    "status": "The saved file matched the generation worktree file when the context was created. The export records one successful create and no edit calls."
+  },
+  "build": {
+    "log": "build.log",
+    "status": "passed",
+    "duration": "217ms",
+    "notes": [
+      "The log reports 1153 modules transformed and a successful build.",
+      "Vite warned that a minified chunk exceeded 500 kB."
+    ]
+  },
+  "render": {
+    "image": "render.png",
+    "sha256": "713fea56ef9baf9edd03e930487b6eb498d0d40404902fe2bf51cfd2da9c7fab",
+    "notes": "render-notes.txt reports Chrome 159, a 1536 x 2203 CSS-pixel viewport, device scale factor 1, HPE v8 light theme, a favicon 404, and no visual differences. These observations were not independently verified."
+  },
+  "review": {
+    "status": "needs-review",
+    "notes": [
+      "Assess the effect of the verification shell-command deviation and the user-approved mkdir on comparability.",
+      "Confirm client version, session ID, and tool-settings evidence if available.",
+      "The transcript was removed and cannot be reviewed further."
+    ]
+  }
+}

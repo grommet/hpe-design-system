@@ -1,0 +1,7 @@
+Browser: Chrome Version 159.0.8154.108 (Official Build) (arm64)
+Viewport: 1536 x 2203 CSS pixels
+Device scale factor: 1
+Theme: HPE v8 light
+Console:
+GET http://127.0.0.1:4173/favicon.ico 404 (Not Found)
+Visual observations: No differences

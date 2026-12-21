@@ -1,0 +1,42 @@
+vite v8.4.2 building client environment for production...
+transforming...
+✓ 1146 modules transformed.
+rendering chunks...
+computing gzip size...
+.eval-dist/index.html                    0.33 kB │ gzip:   0.24 kB
+.eval-dist/assets/index-DReFZw9d.js  1,130.85 kB │ gzip: 282.78 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✗ Build failed in 268ms
+error during build:
+  Build failed with 1 error:
+  
+  Error: [vite]: Rolldown failed to resolve import "hpe-design-tokens/grommet" from "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/sandbox/grommet-app/src/components/CollapsibleMenu/ExpandableMenuItem.tsx".
+  This is most likely unintended because it can break your application at runtime.
+  If you do want to externalize this module explicitly add it to
+  `build.rolldownOptions.external`
+      at viteLog (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35354:57)
+      at file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35391:71
+      at onwarn (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/@vitejs+plugin-react@6.3.1_vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_ter_4f64a629e5c5d8dca4b5a8154ace6910/node_modules/@vitejs/plugin-react/dist/index.js:40:7)
+      at file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35391:28
+      at onRollupLog (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35386:65)
+      at onLog (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35147:4)
+      at file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/create-bundler-option-9iwPDGS1.mjs:71:26
+      at logger (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/create-bundler-option-9iwPDGS1.mjs:62:3)
+      at onLog (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/create-bundler-option-9iwPDGS1.mjs:2921:9)
+      at aggregateBindingErrorsIntoJsError (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:110:18)
+      at unwrapBindingResult (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/error-DOmpHbYe.mjs:78:128)
+      at #build (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/rolldown@1.4.0/node_modules/rolldown/dist/shared/rolldown-JuyotaBO.mjs:121:26)
+      at async buildEnvironment (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35261:66)
+      at async Object.build (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35701:19)
+      at async Object.buildApp (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/chunks/node.js:35698:153)
+      at async CAC.<anonymous> (file:///Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/node_modules/.pnpm/vite@8.4.2_@types+node@26.6.12_esbuild@0.28.2_jiti@2.7.0_terser@5.51.2_tsx@4.23.15_yaml@2.9.1/node_modules/vite/dist/node/cli.js:1035:3) {
+    errors: [Getter/Setter]
+  }
+undefined
+/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2/sandbox/grommet-app:
+ ERR_PNPM_RECURSIVE_EXEC_FIRST_FAIL  Command failed with exit code 1: vite build --config eval.config.js
