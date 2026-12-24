@@ -119,6 +119,10 @@ scan projects, collect consumer data, or share it externally. The host executes
 the agent instructions, so its conversational behavior depends on the Copilot
 host and model; package tests do not certify that behavior.
 
+For synthetic task fixtures, automated retrieval baselines, and a separate
+human-review protocol, see the [concierge evaluation](https://github.com/grommet/hpe-design-system/blob/master/packages/knowledge-agent/eval/README.md)
+in the source repository. Evaluation results are not bundled or collected automatically.
+
 Node.js 22 and 24 on Linux, macOS, and Windows are the proposed compatibility
 matrix exercised by packed-consumer CI. Do not treat an unexecuted CI matrix as
 a completed compatibility certification. The initial API is ESM-only.
