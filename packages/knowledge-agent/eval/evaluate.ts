@@ -21,12 +21,7 @@ export interface Evaluation {
   byType: Record<string, { passed: number; total: number }>;
 }
 
-export function evaluate(
-  fixtures: Scenario[],
-  split: Scenario['split'],
-  snapshot: KnowledgeSnapshot,
-  catalog: CapabilityCatalog,
-): Evaluation {
+export function fixtureDigest(fixtures: Scenario[], split: Scenario['split']) {
   const selected = fixtures.filter(fixture => fixture.split === split);
   if (
     !selected.length ||
@@ -34,6 +29,17 @@ export function evaluate(
   ) {
     throw new Error('Evaluation split must contain scenarios with unique IDs.');
   }
+  return createHash('sha256').update(JSON.stringify(selected)).digest('hex');
+}
+
+export function evaluate(
+  fixtures: Scenario[],
+  split: Scenario['split'],
+  snapshot: KnowledgeSnapshot,
+  catalog: CapabilityCatalog,
+): Evaluation {
+  const selected = fixtures.filter(fixture => fixture.split === split);
+  const suiteDigest = fixtureDigest(fixtures, split);
   const available = new Set(listCapabilities(catalog).map(item => item.id));
   const tasks = selected.map(fixture => ({
     id: fixture.id,
@@ -81,9 +87,7 @@ export function evaluate(
   });
   return {
     schemaVersion: 1,
-    suiteDigest: createHash('sha256')
-      .update(JSON.stringify(selected))
-      .digest('hex'),
+    suiteDigest,
     split,
     knowledge: {
       revision: snapshot.sourceRevision,
