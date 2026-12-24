@@ -55,11 +55,11 @@ catalogs:
       specifier: ^4.14.0
       version: 4.14.0
     grommet-theme-hpe:
-      specifier: 9.0.0-alpha.6
-      version: 9.0.0-alpha.6
+      specifier: ^9.0.0
+      version: 9.0.0
     hpe-design-tokens:
-      specifier: 3.0.0-alpha.42
-      version: 3.0.0-alpha.42
+      specifier: ^3.0.0
+      version: 3.0.0
     prettier:
       specifier: ^3.10.3
       version: 3.10.3
@@ -117,7 +117,7 @@ importers:
         version: 2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       grommet-theme-hpe:
         specifier: 'catalog:'
-        version: 9.0.0-alpha.6(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 9.0.0(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       styled-components:
         specifier: 'catalog:'
         version: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -226,7 +226,7 @@ importers:
         version: 4.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       grommet-theme-hpe:
         specifier: 'catalog:'
-        version: 9.0.0-alpha.6(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 9.0.0(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       hpe-design-tokens:
         specifier: workspace:*
         version: link:../../packages/hpe-design-tokens
@@ -311,7 +311,7 @@ importers:
         version: https://github.com/grommet/grommet-icons/tarball/stable(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       hpe-design-tokens:
         specifier: 'catalog:'
-        version: 3.0.0-alpha.42
+        version: 3.0.0
       next:
         specifier: 15.5.9
         version: 15.5.9(@babel/core@8.1.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -369,7 +369,7 @@ importers:
         version: 9.39.5(jiti@2.7.0)
       grommet-theme-hpe:
         specifier: 'catalog:'
-        version: 9.0.0-alpha.6(grommet@https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+        version: 9.0.0(grommet@https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       jsdom:
         specifier: ^26.1.0
         version: 26.1.0
@@ -7355,18 +7355,18 @@ packages:
       react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
       styled-components: ^6.0.0
 
+  grommet-theme-hpe@9.0.0:
+    resolution: {integrity: sha512-tA4HtNONwflVTdPJcj09YlSqRppl04BT/7C/taTGsg8hcOoItHTCNelaXnf6EqE1w+2hfCzRbPtLumrKoBPinw==}
+    version: 9.0.0
+    peerDependencies:
+      grommet: ^2.60.0
+      react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
+      styled-components: ^6.0.0
+
   grommet-theme-hpe@9.0.0-alpha.1:
     resolution: {integrity: sha512-mKNv88MLwdey+vMrG+7Yzz4pI/u3irm6zA1JzfMhbKdq+96uq8x6D1wJLVhGKZwY8cBKorL9vY/uPPVWtNS85g==}
     peerDependencies:
       grommet: ^2.59.0
-      react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
-      styled-components: ^6.0.0
-
-  grommet-theme-hpe@9.0.0-alpha.6:
-    resolution: {integrity: sha512-UcNuyfFJl1jB2dnMzBg2lGufOIatHSM5hBvzxB7JnMm1QWt0eup/t5MQ7bC5j0VYVAdm3lqyE1oxoYPMENCDZw==}
-    version: 9.0.0-alpha.6
-    peerDependencies:
-      grommet: ^2.60.0
       react: ^16.13.1 || ^17.0.1 || ^18.0.0 || ^19.0.0
       styled-components: ^6.0.0
 
@@ -7475,11 +7475,11 @@ packages:
   hpe-design-tokens@2.5.0:
     resolution: {integrity: sha512-WlrCGlB4mi/FWKL9WVc2e/0qgCwARxmLWgdq+60HgcpVxBHXXuxVnPXyIhOLMGVtNAZMxKHBbWW8mCiflGW0+g==}
 
+  hpe-design-tokens@3.0.0:
+    resolution: {integrity: sha512-9zvp6ioOy9Ha4LTYW4JLUBD+hBlYUQlT2zlMSwGR1mpzzvbSTcIHjrExovtzr8tz4BcS8PfM42f0V2D9HQE9Uw==}
+
   hpe-design-tokens@3.0.0-alpha.13:
     resolution: {integrity: sha512-TD/I4ownlOTTFPP+nLF+YQjV2D6I88LjukYlqLare7PmaNfutircpkis/lE0isTI29mzEvp6ZZ4rAHzUsF2O7w==}
-
-  hpe-design-tokens@3.0.0-alpha.42:
-    resolution: {integrity: sha512-cQ7LVrHNBsjj3h6G0ldhMyzDRvQ5Y8K/jnu49KN1UmesM3bW4bcDM8iCppN3kbNT7sf91IYIe+afkn2pm7wboA==}
 
   html-encoding-sniffer@2.0.1:
     resolution: {integrity: sha512-D5JbOMBIR/TVZkubHT+OyT2705QvogUW4IBn6nHd756OwieSF9aDYFj4dv6HHEVGYbHaLETa3WggZYWWMyy3ZQ==}
@@ -19548,26 +19548,26 @@ snapshots:
       react: 19.3.1
       styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
 
+  grommet-theme-hpe@9.0.0(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+    dependencies:
+      '@hpe-design/icons-grommet': 1.3.0(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      grommet: 2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      hpe-design-tokens: 3.0.0
+      react: 19.3.1
+      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+
+  grommet-theme-hpe@9.0.0(grommet@https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
+    dependencies:
+      '@hpe-design/icons-grommet': 1.3.0(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      grommet: https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
+      hpe-design-tokens: 3.0.0
+      react: 19.3.1
+      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+
   grommet-theme-hpe@9.0.0-alpha.1(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
     dependencies:
       '@hpe-design/icons-grommet': 1.3.0(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       grommet: 2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      hpe-design-tokens: 3.0.0-alpha.13
-      react: 19.3.1
-      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-
-  grommet-theme-hpe@9.0.0-alpha.6(grommet@2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
-    dependencies:
-      '@hpe-design/icons-grommet': 1.3.0(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      grommet: 2.60.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      hpe-design-tokens: 3.0.0-alpha.13
-      react: 19.3.1
-      styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-
-  grommet-theme-hpe@9.0.0-alpha.6(grommet@https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)):
-    dependencies:
-      '@hpe-design/icons-grommet': 1.3.0(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
-      grommet: https://github.com/grommet/grommet/tarball/2887ce623c0354504490e7000eda3306208fb033(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(styled-components@6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))
       hpe-design-tokens: 3.0.0-alpha.13
       react: 19.3.1
       styled-components: 6.7.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -19720,9 +19720,9 @@ snapshots:
 
   hpe-design-tokens@2.5.0: {}
 
-  hpe-design-tokens@3.0.0-alpha.13: {}
+  hpe-design-tokens@3.0.0: {}
 
-  hpe-design-tokens@3.0.0-alpha.42: {}
+  hpe-design-tokens@3.0.0-alpha.13: {}
 
   html-encoding-sniffer@2.0.1:
     dependencies:
