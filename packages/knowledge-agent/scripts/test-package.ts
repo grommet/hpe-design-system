@@ -398,6 +398,43 @@ process.stdout.write('consumer checks passed\\n');
   assert(frontdoor.includes('name: hpe-design-system'));
   assert(frontdoor.includes('approval'));
   assert(frontdoor.includes('alignment-audit'));
+  [
+    'Do not start an audit or scan merely because code is',
+    'capabilities list --json',
+    'capabilities show <id> --json',
+    'applicable returned `sources` identifiers or rule IDs',
+    'including `no-match`',
+    'definitions and examples still describe React/Grommet',
+    'Do not automatically collect or transmit consumer data',
+    'wait for explicit user approval before invoking the',
+    'selected finding IDs before invoking the remediation executor',
+  ].forEach(instruction =>
+    assert(frontdoor.includes(instruction), instruction),
+  );
+  const missingKnowledge = node(cli, '!!!', '--json');
+  assert.equal(missingKnowledge.status, 0, missingKnowledge.stderr);
+  assert.equal(JSON.parse(missingKnowledge.stdout).status, 'no-match');
+  const conceptual = node(
+    cli,
+    'Build a login form',
+    '--framework',
+    'vue',
+    '--json',
+  );
+  assert.equal(conceptual.status, 0, conceptual.stderr);
+  const conceptualResult = JSON.parse(conceptual.stdout);
+  assert.equal(conceptualResult.frameworkStatus, 'conceptual');
+  assert(
+    conceptualResult.diagnostics.some(
+      (diagnostic: { code: string }) =>
+        diagnostic.code === 'conceptual-framework',
+    ),
+  );
+  assert(
+    conceptualResult.sources.some(
+      (source: { id: string }) => source.id === 'knowledge:pattern/login-form',
+    ),
+  );
   assert(helper.includes('user-invocable: false'));
   assert(helper.includes('tools:'));
   assert(helper.includes('execute'));

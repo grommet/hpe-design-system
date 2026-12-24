@@ -101,6 +101,24 @@ approval before planning and again before executing app changes.
 Helpers retrieve relevant design-system instructions from the bundled CLI
 output; consumer-local instruction files are not required.
 
+### Concierge pilot
+
+In the installed Copilot agent, describe a goal such as “Build a filterable
+device table using our existing React app” and identify relevant project files
+if useful. The agent turns the request into focused offline knowledge queries,
+uses applicable returned guidance and source identifiers, and can make scoped
+changes when asked. It should report missing guidance rather than infer an API.
+For non-React targets, guidance is conceptual, not a validated implementation.
+
+Ask “What workflows can help me?” to discover the installed capability catalog,
+or request an alignment audit and provide the workspace scope and feature areas.
+The agent does not start an audit merely because code is present. Audit planning
+and remediation remain separately approval-gated; the consumer bundle cannot
+apply design-system changes. The pilot does not integrate Figma, automatically
+scan projects, collect consumer data, or share it externally. The host executes
+the agent instructions, so its conversational behavior depends on the Copilot
+host and model; package tests do not certify that behavior.
+
 Node.js 22 and 24 on Linux, macOS, and Windows are the proposed compatibility
 matrix exercised by packed-consumer CI. Do not treat an unexecuted CI matrix as
 a completed compatibility certification. The initial API is ESM-only.
