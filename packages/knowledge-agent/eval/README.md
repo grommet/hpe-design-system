@@ -65,6 +65,62 @@ or performed. Aggregate pass/fail/unable counts by task type and dimension,
 and compare only comparable runs. There is no prescribed quality threshold in
 this pilot. The synthetic review process itself has not yet been run.
 
+### Local review wizard
+
+After installing dependencies, run the wizard from the repository root. Choose a
+safe local progress path outside the repository, such as the example below:
+
+```sh
+pnpm exec tsx packages/knowledge-agent/eval/human-review-cli.ts --file ../review.json
+```
+
+The wizard displays the unchanged fixture prompt, expected outcome and rubric,
+then asks for an overall scenario outcome and every dimension. Enter `pass`,
+`fail`, or `unable to assess`, followed by non-empty, **already sanitized**
+evidence and reasoning (one line each). For dimensions that do not apply or
+cannot be judged, explain the missing or inapplicable evidence. Use the same
+prompt in a fresh Copilot context for each scenario; the wizard does not run
+the agent or collect its responses. Assess all steps of multi-step scenarios
+and check that unsupported actions were not claimed or performed.
+
+Completed ratings are saved as they are entered. Type `:quit`, press Ctrl+C,
+or close input to pause; a rating interrupted before its reasoning is saved
+must be re-entered. Run the same command with the same file to resume. The
+wizard checks the fixture and rubric versions, shows the recorded context and
+asks you to confirm it still applies. Do not edit the progress file or run
+multiple wizards against it simultaneously. Start a new file to redo a review;
+the wizard does not support editing completed ratings.
+
+Add `--held-out` only when starting the held-out split. Its progress file
+identifies that split on resume. The wizard records the current **source**
+knowledge revision, dirty flag and digest, not a verification of what the
+installed agent actually used. Enter the installed package version, disposable
+workspace revision, host, model, date and configuration accurately. Preserve
+the same setup and independently verify comparability between runs.
+
+Generate a JSON report, or compare two _complete_ compatible reviews:
+
+```sh
+pnpm exec tsx packages/knowledge-agent/eval/human-review-cli.ts --file ../review.json --report --output ../report.json
+pnpm exec tsx packages/knowledge-agent/eval/human-review-cli.ts --file ../candidate.json --report --compare ../baseline.json --output ../comparison.json
+```
+
+Without `--output`, the report is printed to stdout; output files are never
+overwritten. Partial reports show pending ratings separately. Reports include
+scenario-level judgments and notes, counts by dimension and task type (task
+type counts exclude overall outcomes), and, for comparisons, the earlier
+rating for every judgment and both recorded contexts. Comparisons reject
+different fixtures, splits or rubrics and incomplete runs, but cannot verify
+matching hosts, models, packages, workspaces, configuration or independent
+agent runs. Check these manually before interpreting a comparison.
+
+The wizard neither redacts nor automatically collects or transmits data; all
+entered text is stored locally in plaintext, including in generated reports.
+The reviewer is responsible for sanitizing notes and following the privacy
+requirements below. Protect and dispose of local files according to applicable
+policy; terminal history, backups and storage permissions may also expose
+their contents. Ratings are human judgments, not automated grading.
+
 Two checked-in scenarios are reserved under `held-out` and excluded by default.
 Run `pnpm exec tsx packages/knowledge-agent/eval/cli.ts --held-out` only after
 baseline development, and review their prompts in a fresh agent context.
