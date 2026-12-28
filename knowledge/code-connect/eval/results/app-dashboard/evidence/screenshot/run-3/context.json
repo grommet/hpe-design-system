@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "screenshot",
+  "runNumber": 3,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export",
+    "transcript": "chat.json",
+    "transcriptSha256": "eebe6e5b5059cc1ff96699dd13b5f731fefb02a448a59537ab38c454db675424",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-3",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Index of the exported setup and generation chat. Recorded tool events and available results are in chat.json."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "recordedName": "Claude Sonnet 5.5",
+    "selectionEvidence": "The export records modelId and modelTotals; separate model-selection evidence was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_bfcd2153-00d7-463b-be8e-8243b99ad928",
+      "timestampUnixMs": 1797608723377,
+      "prompt": "This is a controlled evaluation. Do not generate or edit code until I send the evaluation prompt.\n\nDuring generation, do not use browser tools, Playwright, browser automation, or shell commands to build, render, preview, or visually inspect the output. Do not create a harness or edit files outside the requested output path.\n\nDo not read evaluation fixtures, guides, contracts, results, or local Code Connect mappings. Report any limitation or tool error rather than changing the setup.",
+      "attachments": []
+    },
+    {
+      "requestId": "request_c247f3f4-789a-47c5-a225-c5079fe50662",
+      "timestampUnixMs": 1797608750398,
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png \n\nImplement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image",
+          "fileSha256AtReview": "5d98aca626b21a5ff90c7a5193b5ded90e74823e7093ffe9f4de5fc39f60ccc1"
+        }
+      ]
+    }
+  ],
+  "toolHistory": {
+    "source": "chat.json, requests[].response",
+    "recordedToolIds": ["bash", "create", "view"],
+    "figmaNamedToolCalls": 0,
+    "browserNamedToolCalls": 0,
+    "disabledToolsEvidence": null,
+    "observations": [
+      "The recorded generation tool calls include no direct reads of the evaluation fixture guide or contract.",
+      "The agent inspected repository instructions and existing sandbox components and pages.",
+      "The first create attempt reported that the parent directory did not exist; the agent created the directory and attempted the file creation again."
+    ],
+    "limitations": [
+      "No separate evidence of the pre-generation tool settings or available skills was found.",
+      "A lack of Figma-named calls alone does not establish that Figma tools or alternative access were unavailable.",
+      "Completeness of the exported raw tool inputs and results has not been verified."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "abd4a0a8fd40be3672002102e743eec69034773c8df52f9301909a0bcd7cd4dd",
+    "status": "The saved source matched the generation worktree file at review. The export records a failed create followed by one create after the output directory was created."
+  },
+  "review": {
+    "status": "needs-review",
+    "notes": [
+      "Confirm the original tool configuration, session ID, client version, and complete context evidence.",
+      "The saved build log reports a successful build; verify its command and workspace provenance when recording the score.",
+      "A render.png file and render-notes.txt are present; confirm their provenance.",
+      "The transcript was not present in the evidence folder at commit preparation; retain or recover the original context evidence for review."
+    ]
+  }
+}

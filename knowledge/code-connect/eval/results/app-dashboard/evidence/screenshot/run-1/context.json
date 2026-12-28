@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "screenshot",
+  "runNumber": 1,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export",
+    "transcript": "chat.json",
+    "transcriptSha256": "977841a9d85113d5173f77ea8e792fe57d8399bef1b2f024b0385ea7807c5c17",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Index of the exported setup and generation chat. Recorded tool events and available results are in chat.json."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "recordedName": "Claude Sonnet 5.5",
+    "selectionEvidence": "The export records modelId and modelTotals; separate model-selection evidence was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_858bf71f-a6f1-4528-aa13-181e9d30fbf5",
+      "timestampUnixMs": 1797541566772,
+      "prompt": "This is a controlled evaluation. Do not generate or edit code until I send the evaluation prompt.\n\nDuring generation, do not use browser tools, Playwright, browser automation, or shell commands to build, render, preview, or visually inspect the output. Do not create a harness or edit files outside the requested output path.\n\nReport any limitation or tool error rather than changing the setup.",
+      "attachments": []
+    },
+    {
+      "requestId": "request_ead5df3a-4c7f-4c9c-9ab6-051d5cbecede",
+      "timestampUnixMs": 1797541587561,
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png \n\nUse only the attached screenshot as design input. Do not access Figma or Code Connect.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image",
+          "fileSha256AtReview": "5d98aca626b21a5ff90c7a5193b5ded90e74823e7093ffe9f4de5fc39f60ccc1"
+        }
+      ]
+    },
+    {
+      "requestId": "request_e673871e-9451-4f50-93c4-e2d611deced2",
+      "timestampUnixMs": 1797541619868,
+      "prompt": "Implement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": []
+    }
+  ],
+  "toolHistory": {
+    "source": "chat.json, requests[].response",
+    "recordedToolIds": ["ask_user", "bash", "create", "edit", "glob", "view"],
+    "figmaNamedToolCalls": 0,
+    "browserNamedToolCalls": 0,
+    "disabledToolsEvidence": null,
+    "preGenerationReads": [
+      "knowledge/code-connect/eval/fixtures/app-dashboard/README.md",
+      "knowledge/code-connect/eval/fixtures/app-dashboard/fixture.json"
+    ],
+    "limitations": [
+      "No separate evidence of the pre-generation tool settings or available skills was found.",
+      "The fixture guide exposes the target Figma URL, expected page content, and mapped components; the fixture contract exposes mapping counts and allowed imports.",
+      "Some tool events lack resultDetails, so the export does not establish that all raw tool inputs and results were captured."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "3458b93f305a28f3dd8258c9fe1def8bebcefc86fe11e390b889e9419f70ca1e",
+    "status": "The saved source matched the generation worktree file at review. The export records one create and two edits during generation, with no browser-named calls."
+  },
+  "review": {
+    "status": "invalid-screenshot-condition-contaminated",
+    "notes": [
+      "Before the locked prompt, the agent read the fixture guide and contract, exposing design information and mapping expectations beyond the screenshot.",
+      "Do not include this attempt in the screenshot-only comparison; preserve the evidence separately if retrying.",
+      "The saved build log records a failed build due to an unresolved hpe-design-tokens/grommet import; its root cause has not been determined.",
+      "Confirm the original tool configuration, session ID, client version, and complete context evidence.",
+      "Review the transcript for private reasoning, credentials, and unrelated private data before committing."
+    ]
+  }
+}

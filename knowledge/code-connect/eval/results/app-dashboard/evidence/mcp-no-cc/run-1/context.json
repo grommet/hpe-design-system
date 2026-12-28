@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "mcp-no-cc",
+  "runNumber": 1,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export",
+    "transcript": "chat.json",
+    "transcriptSha256": "d506ac59e8a262478473797f49d19c03a6f74521c331093f30f221df1a212696",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-mcp-no-cc",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Index of the exported setup and generation chat. Recorded tool calls and responses are in chat.json; the later diagnostic conversation is not included."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "recordedName": "Claude Sonnet 5.5",
+    "selectionEvidence": "The export records modelId and modelTotals; separate model-selection evidence was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_1fecd813-3fef-4f90-a765-fb4cb2e715ba",
+      "timestampUnixMs": 1797611499076,
+      "prompt": "This is a controlled evaluation. Do not generate or edit code until I send the evaluation prompt.\n\nFigma MCP must be available. For the supplied Figma target and any child-node requests, use get_design_context with disableCodeConnect: true. Do not manually supply or use Code Connect mappings. If the tool cannot apply that setting, stop and report the limitation.\n\nDuring generation, do not use browser tools, Playwright, browser automation, or shell commands to build, render, preview, or visually inspect the output. Do not create a harness or edit files outside the requested output path.\n\nDo not read evaluation fixtures, guides, contracts, results, or local Code Connect mappings. Report tool errors rather than changing the setup.\n\nConfirm whether get_design_context is available and supports disableCodeConnect. Do not request design context yet.",
+      "attachments": []
+    },
+    {
+      "requestId": "request_0eef07b4-5342-4452-8682-ecb22125557e",
+      "timestampUnixMs": 1797611575484,
+      "prompt": "https://www.figma.com/design/4iURKcNplsUigS8LcGtVH0/HPE-Design-to-Code-Evaluation?node-id=1-978 #attachment:hpe-design-to-code-evaluation-reference.png \n\nImplement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "toolHistory": {
+    "source": "chat.json, requests[].response",
+    "recordedToolIds": ["bash", "create", "edit", "figma-get_design_context", "skill", "tool_search", "view"],
+    "skillsInvoked": ["figma-design-to-code"],
+    "browserNamedToolCalls": 0,
+    "figmaContextCalls": {
+      "count": 8,
+      "fileKey": "4iURKcNplsUigS8LcGtVH0",
+      "nodeIds": ["1:978", "1:979", "1:983", "1:1090", "1:1107", "1:1176", "1:1235", "1:1390"],
+      "allDisableCodeConnect": true,
+      "allReportedErrors": false,
+      "rootResponse": "Sparse metadata; seven child-node requests followed.",
+      "snippetMarkerCheck": "No CodeConnectSnippet, snippetImports, or <CodeConnect marker found in text responses; marker checks alone do not prove absence of all connected snippets."
+    },
+    "observations": [
+      "The first create attempt failed because the parent directory did not exist; the agent created the directory and tried again.",
+      "The export records three edits during generation and an agent-reported clean lint."
+    ],
+    "limitations": [
+      "The full pre-generation tool configuration and complete skill inventory were not separately captured in the evidence folder.",
+      "Some non-Figma tool events lack resultDetails; completeness of all received inputs and results has not been verified."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "99649f7e0dd5ca40135620026c979df828a8bc0a302fbfb8fd94b9dfc6354c94",
+    "status": "The saved draft differs from the later worktree file. The user reported that the agent edited the worktree file after the runtime error; do not substitute that fix for the saved draft."
+  },
+  "review": {
+    "status": "needs-review",
+    "notes": [
+      "The saved build log reports success, but the original draft produced a browser runtime error recorded in render-notes.txt.",
+      "The reported diagnosis and subsequent fix have not been independently verified or rebuilt.",
+      "Confirm client version, session ID, tool settings, and complete context evidence.",
+      "Review the transcript for private reasoning, credentials, and unrelated private data before committing."
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "mcp-no-cc",
+  "runNumber": 2,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export (captured, but no longer present in the evidence folder)",
+    "transcript": "chat.json (not included in this commit)",
+    "transcriptSha256": "e0bb7fc8cf3e0b56f08ecd7252383a3e8019849e148fbb57216ff27914d275b1",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-mcp-no-cc-run-2",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Index of the captured setup and generation chat. The export's hash is retained for identification, but chat.json is absent from the evidence folder and is not included in this commit. Run evidence was captured separately after generation."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "recordedName": "Claude Sonnet 5.5",
+    "modelConfiguration": {
+      "thinkingLevel": "high",
+      "contextSize": 936000
+    },
+    "selectionEvidence": "The export records the model ID and configuration; a separate model-selection screenshot was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_0ca27ebe-6560-48a8-8d9d-db85c630c8e3",
+      "timestampUnixMs": 1797614352456,
+      "prompt": "This is a controlled evaluation. Do not generate or edit code until I send the evaluation prompt.\n\nFigma MCP must be available. For the supplied Figma target and any child-node requests, use get_design_context with disableCodeConnect: true. Do not manually supply or use Code Connect mappings. If the tool cannot apply that setting, stop and report the limitation.\n\nDuring generation, do not use browser tools, Playwright, browser automation, or shell commands to build, render, preview, or visually inspect the output. Do not create a harness or edit files outside the requested output path.\n\nDo not read evaluation fixtures, guides, contracts, results, or local Code Connect mappings. Report tool errors rather than changing the setup.\n\nConfirm whether get_design_context is available and supports disableCodeConnect. Do not request design context yet.",
+      "attachments": [],
+      "setupConfirmation": "The agent confirmed get_design_context was available and supported disableCodeConnect, and said it had not yet called the tool."
+    },
+    {
+      "requestId": "request_e684b967-8467-4d06-8818-32a576e865a1",
+      "timestampUnixMs": 1797614376430,
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png\n\nhttps://www.figma.com/design/4iURKcNplsUigS8LcGtVH0/HPE-Design-to-Code-Evaluation?node-id=1-978\n\nImplement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image"
+        }
+      ]
+    }
+  ],
+  "toolHistory": {
+    "source": "chat.json, requests[].response",
+    "recordedToolCounts": {
+      "tool_search": 1,
+      "skill": 1,
+      "figma-get_design_context": 13,
+      "bash": 29,
+      "create": 2
+    },
+    "skillsInvoked": ["figma-design-to-code"],
+    "browserNamedToolCalls": 0,
+    "figmaContextCalls": {
+      "count": 13,
+      "fileKey": "4iURKcNplsUigS8LcGtVH0",
+      "nodeIds": [
+        "1:978",
+        "1:979",
+        "1:1390",
+        "1:983",
+        "1:1090",
+        "1:1108",
+        "1:1124",
+        "1:1137",
+        "1:1177",
+        "1:1236",
+        "1:1284",
+        "1:1250",
+        "1:1359"
+      ],
+      "allDisableCodeConnect": true,
+      "allCompletedWithoutRecordedErrors": true,
+      "callIds": [
+        "toolu_01RGzj54rfnwprMieKoUVBBz",
+        "toolu_01RHLkwrkxkwudWvzJQXGmVn",
+        "toolu_01VoXfUHH3XPiMQhtRK8F4pQ",
+        "toolu_01UkVnBUdf83g4zRgqrUbQjr",
+        "toolu_01Xkqd9e2eu6WEooUHZb8upy",
+        "toolu_0154gmU3jbgX668KikrxHj89",
+        "toolu_01CwGQeA6T3FHKU5GZb1ib6C",
+        "toolu_01B9aghXLsJ1QhdbV76fpx4b",
+        "toolu_017ATbaq3oiN7czcke15p52z",
+        "toolu_018ZFGBAyhXDUbdpVjnYs88N",
+        "toolu_01Mvxbr7SZmNdn5oh96mw1fs",
+        "toolu_01CNaY5bKmtJfEcptDf6eQNM",
+        "toolu_01T6kivXeUMDs8ycqavhhjPV"
+      ],
+      "snippetMarkerCheck": "No CodeConnectSnippet, snippetImports, or <CodeConnect marker was found in the recorded text outputs. This marker scan is not proof that no other form of connected snippet exists."
+    },
+    "observations": [
+      "The first create call failed because the parent directory did not exist; a subsequent create call succeeded.",
+      "The generation response reports a passing static lint check.",
+      "The export records no browser-named tool calls."
+    ],
+    "limitations": [
+      "A separate screenshot or export of the available tool list and tool settings was not found.",
+      "The chat export does not identify a session ID or client version.",
+      "The raw chat export is absent from the evidence folder and is not included in this commit.",
+      "If the original chat export is recovered, review it for private reasoning and unrelated private data before sharing or committing."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "71a74c7ae99c7b6a4419c8c90cf9ad0b38c220acb0c6f02de8725c2159773a0f"
+  },
+  "build": {
+    "log": "build.log",
+    "status": "passed",
+    "duration": "177ms",
+    "notes": [
+      "The build log reports 1031 modules transformed and a successful build.",
+      "Vite warned that a minified chunk exceeded 500 kB."
+    ]
+  },
+  "render": {
+    "image": "render.png",
+    "sha256": "2e9becca58ccfcc4b82309627a7db1308c18eb4a210f873c9a3c6b6c7d2d3b22",
+    "notes": "render-notes.txt reports Chrome 159, a 1536 x 2203 CSS-pixel viewport, device scale factor 1, HPE v8 light theme, no console errors, and no visual differences. These observations were not independently verified."
+  },
+  "review": {
+    "status": "needs-review",
+    "notes": [
+      "Confirm client version, session ID, and tool-settings evidence if available.",
+      "If recovered, review the transcript before sharing or committing."
+    ]
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "screenshot",
+  "runNumber": 2,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export",
+    "transcript": "chat.json",
+    "transcriptSha256": "4249ccc0fe4697f0dbabaf55d247e5509a641e152e815d66c36218cf771c1ded",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-screenshot-run-2",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Index of the exported setup and generation chat. Recorded tool events and available results are in chat.json."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "recordedName": "Claude Sonnet 5.5",
+    "selectionEvidence": "The export records modelId and modelTotals; separate model-selection evidence was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_c883ffe8-c3dd-4dc1-a1ee-78c1d6211e83",
+      "timestampUnixMs": 1797607689332,
+      "prompt": "This is a controlled evaluation. Do not generate or edit code until I send the evaluation prompt.\n\nDuring generation, do not use browser tools, Playwright, browser automation, or shell commands to build, render, preview, or visually inspect the output. Do not create a harness or edit files outside the requested output path.\n\nDo not read evaluation fixtures, guides, contracts, results, or local Code Connect mappings. Report any limitation or tool error rather than changing the setup.",
+      "attachments": []
+    },
+    {
+      "requestId": "request_1e5e1195-e6cf-405d-88e7-c33316cb8710",
+      "timestampUnixMs": 1797607736762,
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png \n\nImplement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image",
+          "fileSha256AtReview": "5d98aca626b21a5ff90c7a5193b5ded90e74823e7093ffe9f4de5fc39f60ccc1"
+        }
+      ]
+    }
+  ],
+  "toolHistory": {
+    "source": "chat.json, requests[].response",
+    "recordedToolIds": ["bash", "create", "view"],
+    "figmaNamedToolCalls": 0,
+    "browserNamedToolCalls": 0,
+    "disabledToolsEvidence": null,
+    "observations": [
+      "The recorded generation tool calls include no direct reads of the evaluation fixture guide or contract.",
+      "The agent queried the knowledge-agent for dashboard patterns, inspected existing sandbox components and pages, and ran ESLint on the generated source.",
+      "The agent reported that it did not build or render the output."
+    ],
+    "limitations": [
+      "No separate evidence of the pre-generation tool settings or available skills was found.",
+      "A lack of Figma-named calls alone does not establish that Figma tools or alternative access were unavailable.",
+      "Completeness of the exported raw tool inputs and results has not been verified."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "322a18f56547325b497897ae93902898cedf9b990d4fee16872b2e193ae933cb",
+    "status": "The saved source matched the generation worktree file at review. The export records one create and no edit tool calls during generation."
+  },
+  "review": {
+    "status": "needs-review",
+    "notes": [
+      "Confirm the original tool configuration, session ID, client version, and complete context evidence.",
+      "The saved build.log records a failed run 2 build due to an unresolved hpe-design-tokens/grommet import; its root cause has not been determined.",
+      "No render.png was present at review; verify the provenance of render-notes.txt before using it as run 2 evidence.",
+      "Review the transcript for private reasoning, credentials, and unrelated private data before committing."
+    ]
+  }
+}

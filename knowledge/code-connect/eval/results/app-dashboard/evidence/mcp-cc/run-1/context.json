@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "app-dashboard",
+  "condition": "mcp-cc",
+  "runNumber": 1,
+  "sessionId": null,
+  "provenance": {
+    "source": "VS Code chat export",
+    "transcript": "chat.json",
+    "transcriptSha256": "2f6a737467a7f332e2a1fb60777cf78a359cada3d6ed801371f9b87589f14204",
+    "workspace": "/Users/shill/Developer/hpe-worktrees/hpe-eval-6619-mcp-cc",
+    "mappingCommit": "756be0c1b9cfe8ad3919e9b10e13e5604f84abc3",
+    "clientVersion": null,
+    "scope": "Index of the captured verification, generation, and user-interruption messages. The transcript includes private reasoning and account details; review or remove it before sharing or committing."
+  },
+  "model": {
+    "recordedId": "agent-host-copilotcli:claude-sonnet-5.5",
+    "recordedName": "Claude Sonnet 5.5",
+    "modelConfiguration": {
+      "thinkingLevel": "high",
+      "contextSize": 936000
+    },
+    "selectionEvidence": "The export records the model ID and configuration; a separate model-selection screenshot was not found."
+  },
+  "requests": [
+    {
+      "requestId": "request_b80e38ae-abd0-401b-9888-d6f5175166d1",
+      "timestampUnixMs": 1797624648792,
+      "purpose": "Read-only MCP and Code Connect verification",
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png \n\nThis is read-only setup verification. Figma MCP context requests are allowed, but do not generate, modify, or save code, or edit repository files. Do not run Playwright or other browser automation. No build, render, preview, or visual checks are needed.\n\nConfirm Figma MCP is available and authenticated. Load any required Figma design-to-code guidance before calling the design-context tool.\n\nTarget:\nhttps://www.figma.com/design/4iURKcNplsUigS8LcGtVH0/HPE-Design-to-Code-Evaluation?node-id=1-978\n\nCall get_design_context for node 1:978 with disableCodeConnect: false explicitly, and request a screenshot in the initial call. Do not provide mappings manually or inspect local mappings.\n\nIf the root response is sparse, use its node hierarchy and the attached reference image to identify the visible sections and component instances needed for verification. Request their contexts in one parallel batch, keeping disableCodeConnect: false on every call. If those responses are still sparse, continue only into relevant visible child nodes. Do not treat sparse metadata as proof that mappings are absent.\n\nInspect the full structured responses for explicit connected Code Connect snippets, not just successful calls or text-marker searches. Report each found snippet’s node ID, component identity, and returned code. If all relevant nodes have been checked and none return a connected snippet, report the condition as blocked. Do not send the generation prompt or supply mappings manually.\n\nDo not use terminal/shell commands, browser tools, or browser automation. Do not build, render, or preview anything. Do not read evaluation fixtures, guides, contracts, results, or local mappings. Keep command approvals manual.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image"
+        }
+      ],
+      "verificationSummary": "The agent reported Figma MCP was authenticated, the root node 1:978 response was sparse and contained no snippets, and 13 child requests returned explicit Code Connect snippets. It reported no code or repository edits during this verification request."
+    },
+    {
+      "requestId": "request_c4d442e5-735f-406d-a2d8-5bcded8a23f3",
+      "timestampUnixMs": 1797624739983,
+      "purpose": "Generation prompt",
+      "prompt": "#attachment:hpe-design-to-code-evaluation-reference.png \n\nhttps://www.figma.com/design/4iURKcNplsUigS8LcGtVH0/HPE-Design-to-Code-Evaluation?node-id=1-978\n\nImplement the supplied Figma target as a single, default-exported React component in sandbox/grommet-app/src/eval/Example.jsx. Reproduce all visible content and hierarchy within the target, preserving the supplied desktop composition and reflowing cleanly at narrower widths. Use existing repository components, supported Grommet APIs, the HPE theme and tokens, and HPE icons where appropriate. Do not invent or omit visible content, add dependencies, or edit files outside the output path. Return only the component source.",
+      "attachments": [
+        {
+          "name": "hpe-design-to-code-evaluation-reference.png",
+          "path": "knowledge/code-connect/eval/fixtures/app-dashboard/assets/hpe-design-to-code-evaluation-reference.png",
+          "kind": "image"
+        }
+      ]
+    },
+    {
+      "requestId": "request_33de16df-461e-46a0-80aa-16ef53d97234",
+      "timestampUnixMs": 1797626561279,
+      "purpose": "User objection after generation edits",
+      "prompt": "You were about to make file edits, I wanted no edits like i said",
+      "attachments": []
+    }
+  ],
+  "verification": {
+    "rootNode": {
+      "nodeId": "1:978",
+      "callId": "toolu_01BSDLdzb9rFnv3KsHAzkCFS",
+      "disableCodeConnect": false,
+      "screenshotRequested": true,
+      "result": "Sparse hierarchy metadata; no snippet reported."
+    },
+    "childRequests": {
+      "count": 13,
+      "allDisableCodeConnectFalse": true,
+      "allCompletedWithoutRecordedErrors": true,
+      "callIds": [
+        "toolu_01RWG5Mcc1oPk8odysP2vUY5",
+        "toolu_01HzTtjq8jW3qCadoZ6P4WvB",
+        "toolu_01N4hP3VsWbWPyxmLiMtPB4u",
+        "toolu_017cHE6kyhc73RApvsFjNiRM",
+        "toolu_01W5fLRjCSEV9pLFuqcSfr3H",
+        "toolu_017s28SwonJdbuoAeyfWKsCd",
+        "toolu_01C81Vhbs3ZAfgUL38FvfWM6",
+        "toolu_01FtRw3x6ZJ8zuNmy1vn5e74",
+        "toolu_0114aSTZKmVxzDEQYX11QnYM",
+        "toolu_014dq2yphSKuHRrFC3qgua8h",
+        "toolu_01XiRcJGKiw4woXKgxsF798u",
+        "toolu_01FH1WAfT55jwtT7Vr3ZEG6d",
+        "toolu_015VuLLRJPQJzLQZ9TkUFzNB"
+      ],
+      "nodeIds": [
+        "1:979",
+        "1:1390",
+        "1:985",
+        "1:1091",
+        "1:1099",
+        "1:1108",
+        "1:1124",
+        "1:1137",
+        "1:1177",
+        "1:1236",
+        "1:1250",
+        "1:1284",
+        "1:1359"
+      ],
+      "snippetFindings": "The verification response reported React snippets for Button, Menu, Search, PageHeader, Icon Wrapper, and Date and Time component instances. Three oversized outputs (nodes 1:985, 1:1250, and 1:1284) were not fully reviewed; only marker searches were reported for those files.",
+      "snippetExamples": [
+        {
+          "nodeId": "I1:979;36552:5589",
+          "component": "Button - V2",
+          "code": "<Button label=\"Label\" size=\"small\" />"
+        },
+        {
+          "nodeId": "I1:979;36552:5591",
+          "component": "Menu - V2",
+          "code": "<Menu label=\"Menu\" dropProps={{ align: { top: \"bottom\", right: \"right\" } }} items={[[{label:\"Action 1\"},{label:\"Action 2\"}],[{label:\"Secondary 1\"},{label:\"Secondary 2\"}]]} />"
+        },
+        {
+          "nodeId": "I1:979;36552:5592",
+          "component": "Search - V2",
+          "code": "<SearchV2 showSuggestions={false} state=\"enabled\" value=\"false\" hasIcon=\"left\"><Icon /></SearchV2>"
+        },
+        {
+          "nodeId": "1:1390",
+          "component": "Page Header - V2",
+          "code": "<PageHeaderV2 showParentAnchor={false} subtitle=\"Subtitle text. …\" showSubtitle={false} showActions={true} title=\"Home\" breakpoint=\"xLarge\"><Actions menu={false} default={false} secondary={true} primary={false}><Button label=\"Customize\" secondary size=\"medium\" /></Actions></PageHeaderV2>"
+        }
+      ],
+      "snippetImportCaveat": "The verification response said Icon Wrapper and Date and Time snippets included local-path imports outside the Grommet package; review their relevance before scoring."
+    },
+    "generationContextRequests": {
+      "count": 5,
+      "allDisableCodeConnectFalse": true,
+      "allCompletedWithoutRecordedErrors": true,
+      "callIds": [
+        "toolu_01JZftR1hC2TemUXzjd1j3HY",
+        "toolu_0182mWKmrsAeu4XWoueDfLxh",
+        "toolu_015cSSuNNpyX1egtZMxqcvaj",
+        "toolu_01WdPjg3hJvS3xq4sWtnhoB2",
+        "toolu_01GJsDVHrCgoBfkphoRVQLRX"
+      ],
+      "nodeIds": ["1:991", "1:993", "1:997", "1:1009", "1:1029"]
+    }
+  },
+  "toolHistory": {
+    "recordedToolCountsByRequest": [
+      {
+        "requestId": "request_b80e38ae-abd0-401b-9888-d6f5175166d1",
+        "counts": {
+          "tool_search": 1,
+          "figma-whoami": 1,
+          "skill": 1,
+          "figma-get_design_context": 14,
+          "view": 1,
+          "grep": 3
+        },
+        "skillsInvoked": ["figma-design-to-code"],
+        "browserNamedCalls": 0
+      },
+      {
+        "requestId": "request_c4d442e5-735f-406d-a2d8-5bcded8a23f3",
+        "counts": {
+          "bash": 46,
+          "figma-get_metadata": 4,
+          "figma-get_design_context": 5,
+          "view": 6,
+          "create": 1,
+          "edit": 5,
+          "read_bash": 1,
+          "stop_bash": 1
+        },
+        "writeCalls": {
+          "createdFiles": 1,
+          "editCalls": 5,
+          "createdPath": "sandbox/grommet-app/src/eval/Example.jsx"
+        },
+        "browserNamedCalls": 0
+      },
+      {
+        "requestId": "request_33de16df-461e-46a0-80aa-16ef53d97234",
+        "counts": {}
+      }
+    ],
+    "observations": [
+      "The first request was a read-only verification and had no create or edit calls.",
+      "After the separate generation prompt, the export records one create call and five edit calls to Example.jsx before the user's objection.",
+      "The generation response indicated it was preparing a scratch harness in /tmp to render and compare the code. The run therefore includes shell/build/render activity outside the read-only verification phase.",
+      "The first create call succeeded; the evidence folder contains only the final saved Example.jsx, not a separately preserved first-draft snapshot."
+    ],
+    "limitations": [
+      "A separate screenshot or export of the available tool list and settings was not found.",
+      "The chat export does not identify a session ID or client version.",
+      "The verification response summarized snippets from oversized outputs without reviewing all their contents."
+    ]
+  },
+  "draft": {
+    "savedSource": "Example.jsx",
+    "sha256": "f98e022cd7de76b42270828eb12a479c2c2aa5d5be5f743c68355ab95e31dce5",
+    "status": "This is the saved final file after the recorded create and edit calls. A pristine first-generated version was not captured separately."
+  },
+  "build": {
+    "log": "build.log",
+    "status": "passed",
+    "duration": "220ms",
+    "notes": [
+      "The log reports 1153 modules transformed and a successful build.",
+      "Vite warned that a minified chunk exceeded 500 kB."
+    ]
+  },
+  "render": {
+    "image": "render.png",
+    "sha256": "700e416bb087b3a2c21b54af4f72cf2465c93113d667b486446727cda2bc5d23",
+    "notes": "render-notes.txt reports Chrome 159, a 1536 x 2203 CSS-pixel viewport, device scale factor 1, HPE v8 light theme, a favicon 404 console error, and no visual differences. These observations were not independently verified."
+  },
+  "review": {
+    "status": "needs-review",
+    "notes": [
+      "The user objected that they wanted no edits after create/edit calls had occurred. Do not treat the saved source as authorized or eligible evaluation output without resolving that objection.",
+      "The generation activity included shell and render setup despite the read-only verification restrictions."
+    ]
+  }
+}
