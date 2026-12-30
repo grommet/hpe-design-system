@@ -11,14 +11,14 @@ catalog:
   '@types/node': ^26.6.12
   '@types/react': ^19.3.4
   '@types/react-dom': ^19.3.0
-  '@vitejs/plugin-react': ^6.3.1
+  '@vitejs/plugin-react': ^6.4.0
   eslint: ^9.39.5
   eslint-config-prettier: ^10.2.0
   eslint-plugin-prettier: ^5.5.7
   eslint-plugin-react: ^7.37.5
   eslint-plugin-react-hooks: ^7.1.1
   eslint-plugin-react-refresh: ^0.5.8
-  globals: ^17.15.0
+  globals: ^17.15.1
   grommet: ^2.60.0
   grommet-icons: ^4.14.0
   grommet-theme-hpe: ^9.0.0
@@ -29,8 +29,8 @@ catalog:
   react-dom: ^19.3.1
   styled-components: ^6.7.0
   typescript: ^5.9.3
-  typescript-eslint: ^8.76.0
-  vite: ^8.4.5
+  typescript-eslint: ^8.77.0
+  vite: ^8.4.6
 catalogs:
   grommet-stable:
     # Pin the stable branch commit so frozen installs are reproducible.
